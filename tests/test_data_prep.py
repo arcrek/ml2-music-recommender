@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import shutil
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -213,6 +215,46 @@ def test_all_nine_artifacts_exist_and_match_manifest_sha256() -> None:
     for fname, expected_digest in manifest["artifacts_sha256"].items():
         actual_digest = compute_file_hash(DATA_PROCESSED_DIR / fname, algorithm="sha256")
         assert actual_digest == expected_digest, f"SHA-256 mismatch for {fname}"
+
+
+@pytest.fixture
+def eda_cache(tmp_path: Path):
+    # Release the matrix copies immediately, even when pytest retains temp directories.
+    with tempfile.TemporaryDirectory(dir=tmp_path) as directory:
+        yield Path(directory) / "processed"
+
+
+def test_eda_cache_validation(eda_cache: Path) -> None:
+    notebook = PROJECT_ROOT / "notebooks" / "01_eda_fma.ipynb"
+    cells = json.loads(notebook.read_text(encoding="utf-8"))["cells"]
+    cell = next(c for c in cells if c["id"] == "validate-cache")
+    namespace = {"json": json, "compute_file_hash": compute_file_hash}
+    exec("".join(cell["source"]), namespace)
+    validate = namespace["read_valid_manifest"]
+
+    cache = eda_cache
+    assert validate(cache, SEED) is None
+    shutil.copytree(DATA_PROCESSED_DIR, cache)
+    manifest = validate(cache, SEED)
+    assert manifest is not None
+    assert validate(cache, SEED + 1) is None
+
+    path = cache / "data_manifest.json"
+    path.write_text("{", encoding="utf-8")
+    assert validate(cache, SEED) is None
+    hashes = manifest["artifacts_sha256"]
+    digest = hashes.pop("X_pca.npy")
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert validate(cache, SEED) is None
+    hashes["X_pca.npy"] = digest
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert validate(cache, SEED) == manifest
+
+    pca = cache / "X_pca.npy"
+    pca.write_bytes(b"truncated")
+    assert validate(cache, SEED) is None
+    pca.unlink()
+    assert validate(cache, SEED) is None
 
 
 def test_feature_matrix_shapes_dtypes_and_numerical_sanity() -> None:
