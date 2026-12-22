@@ -38,7 +38,7 @@ Include both **fast synthetic unit tests** (no raw zip required) and **real `dat
   - Leak check: `"genre_top"` never appears in `feature_names_bi.json` or any numeric matrix.
 
 ### 2. `notebooks/01_eda_fma.ipynb` (Colab Pro "Restart & Run All" Ready)
-- **Cell 1 (Bootstrap):** Run `colab_bootstrap()` + idempotent `python -m src.data_prep --seed 42` if `data/processed/data_manifest.json` is missing.
+- **Bootstrap:** On Colab, clone the pinned preprocessing revision if the checkout is absent and install dependencies before project imports. Run `colab_bootstrap()`, validate the seed and all eight SHA-256 digests, and rebuild and recheck invalid processed data before loading.
 - **Section 1 (Dataset Funnel & Splits):** Verify `106,574 → 13,129` intersection, `9,355` labeled / `3,774` unlabeled (`28.7%`), and artist-disjoint native FMA splits (`7,620 training / 886 validation / 849 test`).
 - **Section 2 (Genre Imbalance):** Bar chart of 12 `genre_top` classes highlighting dominance (`Rock` 3,892) and tail (`Experimental` 17).
 - **Section 3 (Audio/BPM Distributions):** Boxplots of raw `tempo` (BPM) and `instrumentalness` across genres from `tracks_meta.parquet`.
