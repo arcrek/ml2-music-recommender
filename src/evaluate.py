@@ -91,15 +91,18 @@ def _compute_internal_metrics(
         silhouette = float("nan")
     else:
         davies_bouldin = float(davies_bouldin_score(X, y))
-        silhouette = float(
-            silhouette_score(
-                X,
-                y,
-                metric="cosine",
-                sample_size=min(3000, n_samples),
-                random_state=SEED,
+        try:
+            silhouette = float(
+                silhouette_score(
+                    X,
+                    y,
+                    metric="cosine",
+                    sample_size=min(3000, n_samples),
+                    random_state=SEED,
+                )
             )
-        )
+        except ValueError:
+            silhouette = float("nan")
 
     return {
         "davies_bouldin": davies_bouldin,
@@ -163,6 +166,17 @@ def _compute_external_metrics(
     }
 
 
+def _validate_tracks_meta_alignment(tracks_meta: pd.DataFrame) -> None:
+    """Ensure tracks_meta follows canonical 0..N-1 row_idx ordering when row_idx is present."""
+    if "row_idx" in tracks_meta.columns:
+        expected = np.arange(len(tracks_meta), dtype=np.int64)
+        actual = tracks_meta["row_idx"].to_numpy(dtype=np.int64)
+        if not np.array_equal(actual, expected):
+            raise ValueError(
+                "tracks_meta['row_idx'] must be canonically ordered 0..N-1 to align with feature matrices."
+            )
+
+
 def evaluate_predictions(
     preds: dict[int, list[int]],
     tracks_meta: pd.DataFrame,
@@ -176,6 +190,7 @@ def evaluate_predictions(
     if not preds:
         raise ValueError("preds must be a non-empty mapping.")
 
+    _validate_tracks_meta_alignment(tracks_meta)
     n_tracks = len(tracks_meta)
     X_cos = np.asarray(X_eval_cosine)
     if X_cos.ndim != 2 or X_cos.shape[0] != n_tracks:
@@ -257,6 +272,22 @@ def evaluate_predictions(
     }
 
 
+def _validate_prediction_keys(
+    preds: dict[int, list[int]],
+    expected_queries: set[int],
+    pass_name: str,
+) -> None:
+    """Verify recommendation dict covers the exact set of requested query indices."""
+    returned_keys = {int(q) for q in preds.keys()}
+    if len(preds) != len(returned_keys) or returned_keys != expected_queries:
+        missing = sorted(expected_queries - returned_keys)
+        extra = sorted(returned_keys - expected_queries)
+        raise ValueError(
+            f"{pass_name} prediction keys do not match query_indices "
+            f"(missing={missing[:5]}, extra={extra[:5]})."
+        )
+
+
 def evaluate_model(
     model: BaseRecommender,
     X_fit: np.ndarray,
@@ -273,10 +304,29 @@ def evaluate_model(
     min_genre_support: int = 50,
 ) -> dict[str, Any]:
     """Fit and evaluate a recommender across Internal, External, and RecSys layers."""
+    _validate_tracks_meta_alignment(tracks_meta)
+    n_tracks = len(tracks_meta)
+
+    for name, mat in (
+        ("X_fit", X_fit),
+        ("X_eval_internal", X_eval_internal),
+        ("X_eval_cosine", X_eval_cosine),
+    ):
+        arr = np.asarray(mat)
+        if arr.ndim != 2 or arr.shape[0] != n_tracks:
+            raise ValueError(
+                f"{name} shape {arr.shape} does not match tracks_meta rows ({n_tracks})."
+            )
+
     q_arr = np.asarray(query_indices, dtype=np.int64)
     if q_arr.ndim != 1 or len(q_arr) == 0:
         raise ValueError("query_indices must be a non-empty 1D array.")
+    if len(np.unique(q_arr)) != len(q_arr):
+        raise ValueError("query_indices must not contain duplicates.")
+    if np.any(q_arr < 0) or np.any(q_arr >= n_tracks):
+        raise ValueError(f"query_indices must be in [0, {n_tracks}).")
 
+    expected_queries = {int(q) for q in q_arr.tolist()}
     artist_ids = tracks_meta["artist_id"].to_numpy()
 
     fit_start = time.perf_counter()
@@ -292,6 +342,7 @@ def evaluate_model(
         q_arr, k=k, artist_ids=artist_ids, exclude_same_artist=False
     )
     query_ms_per_track = float((time.perf_counter() - query_start) * 1000.0 / len(q_arr))
+    _validate_prediction_keys(preds, expected_queries, "Standard")
 
     recsys = evaluate_predictions(
         preds=preds,
@@ -304,6 +355,7 @@ def evaluate_model(
     preds_no_artist = model.recommend(
         q_arr, k=k, artist_ids=artist_ids, exclude_same_artist=True
     )
+    _validate_prediction_keys(preds_no_artist, expected_queries, "Artist-excluded")
     recsys_no_artist = evaluate_predictions(
         preds=preds_no_artist,
         tracks_meta=tracks_meta,
@@ -311,20 +363,20 @@ def evaluate_model(
         k=k,
         min_genre_support=min_genre_support,
     )
+    if recsys_no_artist["same_artist_rate@10"] > 0.0:
+        raise ValueError(
+            "Model violated exclude_same_artist=True "
+            f"(same_artist_rate@10={recsys_no_artist['same_artist_rate@10']:.4f})."
+        )
 
-    return {
+    row: dict[str, Any] = {
         "model": model_name,
         "family": family,
         "feature_set": feature_set,
         "n_clusters": n_clusters,
         "n_col_clusters": n_col_clusters,
-        "davies_bouldin": internal["davies_bouldin"],
-        "quantization_error": internal["quantization_error"],
-        "silhouette": internal["silhouette"],
-        "purity": external["purity"],
-        "rand_index": external["rand_index"],
-        "ari": external["ari"],
-        "jaccard": external["jaccard"],
+        **internal,
+        **external,
         "genre_precision@10": recsys["genre_precision@10"],
         "macro_genre_precision@10": recsys["macro_genre_precision@10"],
         "artist_excl_genre_p10": recsys_no_artist["genre_precision@10"],
@@ -335,6 +387,7 @@ def evaluate_model(
         "fit_time_s": fit_time_s,
         "query_ms_per_track": query_ms_per_track,
     }
+    return {col: row[col] for col in EVAL_COLUMNS}
 
 
 def _validate_best_configs(configs: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -352,6 +405,9 @@ def _validate_best_configs(configs: dict[str, Any]) -> dict[str, dict[str, Any]]
         missing = _REQUIRED_CONFIG_KEYS - set(entry.keys())
         if missing:
             raise ValueError(f"Config for '{model_key}' is missing keys: {sorted(missing)}")
+        extra = set(entry.keys()) - _REQUIRED_CONFIG_KEYS
+        if extra:
+            raise ValueError(f"Config for '{model_key}' has unexpected keys: {sorted(extra)}")
 
         feature_set = entry["feature_set"]
         if not isinstance(feature_set, str) or feature_set not in _VALID_FEATURE_SETS:
@@ -385,11 +441,12 @@ def _validate_best_configs(configs: dict[str, Any]) -> dict[str, dict[str, Any]]
 
 
 def save_best_config(path: Path | str, configs: dict[str, dict[str, Any]]) -> Path:
-    """Validate and save model selection configs as formatted JSON."""
+    """Validate and save model selection configs as strict JSON (no NaN/Inf)."""
     validated = _validate_best_configs(configs)
+    serialized = json.dumps(validated, indent=2, allow_nan=False) + "\n"
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(validated, indent=2) + "\n", encoding="utf-8")
+    target.write_text(serialized, encoding="utf-8")
     return target
 
 
@@ -399,7 +456,13 @@ def load_best_config(path: Path | str) -> dict[str, dict[str, Any]]:
     if not target.is_file():
         raise FileNotFoundError(f"Config file not found: {target}")
     try:
-        data = json.loads(target.read_text(encoding="utf-8"))
+        def _reject_non_finite_constant(token: str) -> Any:
+            raise ValueError(f"Non-finite JSON constant {token!r} is not allowed in {target}")
+
+        data = json.loads(
+            target.read_text(encoding="utf-8"),
+            parse_constant=_reject_non_finite_constant,
+        )
     except json.JSONDecodeError as exc:
         raise ValueError(f"Invalid JSON in {target}: {exc}") from exc
     return _validate_best_configs(data)

@@ -82,21 +82,26 @@ def test_external_metrics_ignore_unlabeled_tracks() -> None:
 
 
 def test_internal_metrics_exact_hand_calculation_and_edge_cases() -> None:
-    """Check hand-calculated Quantization Error, Davies-Bouldin, and Silhouette."""
+    """Check hand-calculated Quantization Error (unsquared L2), Davies-Bouldin, and Silhouette."""
+    # Cluster 0: (0,0), (6,0) -> centroid=(3,0), intra distances=[3,3], mu_0=3.0
+    # Cluster 1: (0,10), (2,10) -> centroid=(1,10), intra distances=[1,1], mu_1=1.0
+    # Mean unsquared quantization error = (3 + 3 + 1 + 1) / 4 = 2.0 (squared would be 5.0)
+    # Centroid distance d(w0, w1) = sqrt((3-1)^2 + (0-10)^2) = sqrt(104)
+    # Standard Davies-Bouldin = (mu_0 + mu_1) / d(w0, w1) = 4 / sqrt(104)
     X = np.array(
         [
-            [1.0, 0.0],
-            [3.0, 0.0],
-            [0.0, 1.0],
-            [0.0, 3.0],
+            [0.0, 0.0],
+            [6.0, 0.0],
+            [0.0, 10.0],
+            [2.0, 10.0],
         ],
         dtype=np.float64,
     )
     labels = np.array([0, 0, 1, 1])
 
     metrics = _compute_internal_metrics(X, labels)
-    # Cluster 0 centroid=(2,0), distances=[1,1]; Cluster 1 centroid=(0,2), distances=[1,1]
-    assert metrics["quantization_error"] == pytest.approx(1.0)
+    assert metrics["quantization_error"] == pytest.approx(2.0)
+    assert metrics["davies_bouldin"] == pytest.approx(4.0 / np.sqrt(104.0))
     assert metrics["davies_bouldin"] == pytest.approx(davies_bouldin_score(X, labels))
     assert metrics["silhouette"] == pytest.approx(
         silhouette_score(X, labels, metric="cosine", sample_size=4, random_state=SEED)
@@ -108,13 +113,23 @@ def test_internal_metrics_exact_hand_calculation_and_edge_cases() -> None:
     assert np.isnan(single["davies_bouldin"])
     assert np.isnan(single["silhouette"])
 
+    # Degenerate sampled silhouette (1 minority member missed by sample_size=3000) returns NaN cleanly
+    X_big = np.ones((4000, 2), dtype=np.float64)
+    X_big[1] = np.array([-1.0, 2.0])
+    y_big = np.zeros(4000, dtype=np.int32)
+    y_big[1] = 1
+    big_metrics = _compute_internal_metrics(X_big, y_big)
+    assert np.isfinite(big_metrics["quantization_error"])
+    assert np.isfinite(big_metrics["davies_bouldin"])
+    assert np.isnan(big_metrics["silhouette"]) or np.isfinite(big_metrics["silhouette"])
+
     # None labels: all internal metrics are NaN
     none_metrics = _compute_internal_metrics(X, None)
     assert all(np.isnan(v) for v in none_metrics.values())
 
 
-def test_evaluate_predictions_n_labeled_zero_guard() -> None:
-    """When all Top-10 recs are unlabeled, genre_precision@10 must be 0.0 (never NaN)."""
+def test_evaluate_predictions_n_labeled_zero_guard_and_mixed_list() -> None:
+    """Check both all-unlabeled (0.0, never NaN) and mixed labeled/unlabeled Option A math."""
     genres: list[str | None] = ["Rock"] + [None] * 10
     meta = _make_tracks_meta(genres)
     X_cos = np.eye(11, dtype=np.float32)
@@ -125,6 +140,17 @@ def test_evaluate_predictions_n_labeled_zero_guard() -> None:
     assert np.isfinite(res["genre_precision@10"])
     assert res["unlabeled_rate@10"] == pytest.approx(1.0)
     assert res["coverage@10"] == pytest.approx(10 / 11)
+
+    # Mixed Top-10: 4 labeled hits + 2 labeled misses + 4 unlabeled -> P@10 = 0.4, unlabeled = 0.4
+    mixed_genres: list[str | None] = (
+        ["Rock"] + ["Rock"] * 4 + ["Jazz"] * 2 + [None] * 4
+    )
+    mixed_meta = _make_tracks_meta(mixed_genres)
+    res_mixed = evaluate_predictions(
+        {0: list(range(1, 11))}, mixed_meta, X_cos, k=10, min_genre_support=1
+    )
+    assert res_mixed["genre_precision@10"] == pytest.approx(0.4)
+    assert res_mixed["unlabeled_rate@10"] == pytest.approx(0.4)
 
 
 def test_evaluate_predictions_validation_guards() -> None:
@@ -220,13 +246,25 @@ def test_evaluate_model_schema_and_artist_excl_p10() -> None:
     # Tracks 0..10 share artist 1 (all Rock); tracks 11..23 have unique artists
     artist_ids = [1] * 11 + list(range(10, 23))
     meta = _make_tracks_meta(genres, artist_ids=artist_ids)
-    X_fit = np.vstack([np.ones((12, 3)) + 0.05 * np.arange(12)[:, None], -np.ones((12, 3)) - 0.05 * np.arange(12)[:, None]])
+    # Distinct spaces to verify internal uses X_eval_internal and cosine uses X_eval_cosine
+    X_fit = np.ones((24, 2), dtype=np.float64)
+    X_eval_internal = np.vstack(
+        [
+            np.tile(np.array([0.0, 0.0]), (6, 1)),
+            np.tile(np.array([6.0, 0.0]), (6, 1)),
+            np.tile(np.array([0.0, 10.0]), (6, 1)),
+            np.tile(np.array([2.0, 10.0]), (6, 1)),
+        ]
+    )
+    X_eval_cosine = np.zeros((24, 2), dtype=np.float64)
+    X_eval_cosine[:12, 0] = 1.0  # Query 0 and recs 1..10 have exact cosine sim = 1.0
+    X_eval_cosine[12:, 1] = 1.0
 
     row = evaluate_model(
         model=_DummyClusterRecommender(),
         X_fit=X_fit,
-        X_eval_internal=X_fit,
-        X_eval_cosine=X_fit,
+        X_eval_internal=X_eval_internal,
+        X_eval_cosine=X_eval_cosine,
         tracks_meta=meta,
         query_indices=np.array([0]),
         model_name="dummy_km",
@@ -242,6 +280,8 @@ def test_evaluate_model_schema_and_artist_excl_p10() -> None:
     assert len(row) == 21
     assert row["n_clusters"] == 2
     assert row["n_col_clusters"] is None
+    assert row["quantization_error"] == pytest.approx(2.0)
+    assert row["mean_cosine_sim@10"] == pytest.approx(1.0)
     assert row["purity"] == pytest.approx(1.0)
     assert row["ari"] == pytest.approx(1.0)
     # Without artist exclusion: recs are 1..10 (all Rock, all artist 1) -> P@10 = 1.0, same_artist=1.0
@@ -251,6 +291,118 @@ def test_evaluate_model_schema_and_artist_excl_p10() -> None:
     assert row["artist_excl_genre_p10"] == pytest.approx(0.1)
     assert row["fit_time_s"] >= 0.0
     assert row["query_ms_per_track"] >= 0.0
+
+    # Misaligned row_idx and mismatched X_fit rows must raise ValueError
+    with pytest.raises(ValueError, match="row_idx"):
+        evaluate_model(
+            model=_DummyClusterRecommender(),
+            X_fit=X_fit,
+            X_eval_internal=X_eval_internal,
+            X_eval_cosine=X_eval_cosine,
+            tracks_meta=meta.iloc[::-1],
+            query_indices=np.array([0]),
+            model_name="dummy_km",
+            family="clustering",
+            feature_set="pca",
+        )
+    with pytest.raises(ValueError, match="X_fit"):
+        evaluate_model(
+            model=_DummyClusterRecommender(),
+            X_fit=X_fit[:10],
+            X_eval_internal=X_eval_internal,
+            X_eval_cosine=X_eval_cosine,
+            tracks_meta=meta,
+            query_indices=np.array([0]),
+            model_name="dummy_km",
+            family="clustering",
+            feature_set="pca",
+        )
+
+
+def test_evaluate_model_rejects_query_mismatch_duplicates_and_artist_violation() -> None:
+    """Regression tests for B1 (query-set match & duplicates) and B2 (artist exclusion check)."""
+    genres: list[str | None] = ["Rock"] * 12 + ["Jazz"] * 12
+    artist_ids = [1] * 11 + list(range(10, 23))
+    meta = _make_tracks_meta(genres, artist_ids=artist_ids)
+    X = np.ones((24, 3), dtype=np.float32)
+
+    class _ConfigurableBrokenRecommender(BaseRecommender):
+        def __init__(self, mode: str) -> None:
+            self.mode = mode
+
+        def fit(self, X: np.ndarray) -> _ConfigurableBrokenRecommender:
+            return self
+
+        def get_labels(self) -> np.ndarray | None:
+            return None
+
+        def recommend(
+            self,
+            query_indices: np.ndarray,
+            k: int = 10,
+            artist_ids: np.ndarray | None = None,
+            exclude_same_artist: bool = False,
+        ) -> dict[int, list[int]]:
+            qs = [int(q) for q in query_indices]
+            if self.mode == "omit_standard" and not exclude_same_artist:
+                qs = qs[:1]
+            elif self.mode == "extra_standard" and not exclude_same_artist:
+                qs = qs + [23]
+            elif self.mode == "omit_artist_excl" and exclude_same_artist:
+                qs = qs[:1]
+
+            out: dict[int, list[int]] = {}
+            for q in qs:
+                if exclude_same_artist and self.mode != "ignore_artist_excl":
+                    assert artist_ids is not None
+                    cands = [i for i in range(24) if i != q and artist_ids[i] != artist_ids[q]]
+                else:
+                    cands = [i for i in range(24) if i != q]
+                out[q] = cands[:k]
+            return out
+
+    # Duplicate query_indices rejected before fitting
+    with pytest.raises(ValueError, match="duplicates"):
+        evaluate_model(
+            model=_ConfigurableBrokenRecommender("ok"),
+            X_fit=X,
+            X_eval_internal=X,
+            X_eval_cosine=X,
+            tracks_meta=meta,
+            query_indices=np.array([0, 0]),
+            model_name="m",
+            family="baseline",
+            feature_set="pca",
+        )
+
+    # Missing, extra, and mismatched artist-excluded query keys all raise ValueError
+    for mode in ("omit_standard", "extra_standard", "omit_artist_excl"):
+        with pytest.raises(ValueError, match="do not match query_indices"):
+            evaluate_model(
+                model=_ConfigurableBrokenRecommender(mode),
+                X_fit=X,
+                X_eval_internal=X,
+                X_eval_cosine=X,
+                tracks_meta=meta,
+                query_indices=np.array([0, 12]),
+                model_name="m",
+                family="baseline",
+                feature_set="pca",
+            )
+
+    # B2: Ignoring exclude_same_artist=True must raise ValueError
+    with pytest.raises(ValueError, match="violated exclude_same_artist=True"):
+        evaluate_model(
+            model=_ConfigurableBrokenRecommender("ignore_artist_excl"),
+            X_fit=X,
+            X_eval_internal=X,
+            X_eval_cosine=X,
+            tracks_meta=meta,
+            query_indices=np.array([0]),
+            model_name="m",
+            family="baseline",
+            feature_set="pca",
+        )
 
 
 def test_save_and_load_best_config_roundtrip_and_validation(tmp_path: Path) -> None:
@@ -299,6 +451,31 @@ def test_save_and_load_best_config_roundtrip_and_validation(tmp_path: Path) -> N
     bad_params = {"m": {"feature_set": "pca", "params": [1, 2], "val_genre_p10": 0.2, "val_query_ms": 0.1}}
     with pytest.raises(ValueError, match="params"):
         save_best_config(cfg_path, bad_params)
+
+    # Unexpected extra key rejected
+    bad_extra = {
+        "m": {
+            "feature_set": "pca",
+            "params": {},
+            "val_genre_p10": 0.2,
+            "val_query_ms": 0.1,
+            "typo_key": 123,
+        }
+    }
+    with pytest.raises(ValueError, match="unexpected keys"):
+        save_best_config(cfg_path, bad_extra)
+
+    # Nested NaN inside params rejected by strict JSON allow_nan=False
+    bad_nested_nan = {
+        "m": {
+            "feature_set": "pca",
+            "params": {"alpha": float("nan")},
+            "val_genre_p10": 0.2,
+            "val_query_ms": 0.1,
+        }
+    }
+    with pytest.raises(ValueError):
+        save_best_config(cfg_path, bad_nested_nan)
 
     # Missing file on load
     with pytest.raises(FileNotFoundError):

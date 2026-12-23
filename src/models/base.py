@@ -47,6 +47,8 @@ class BaseRecommender(ABC):
 
 def _l2_normalize_rows(X: np.ndarray) -> np.ndarray:
     """L2-normalize matrix rows while keeping zero-norm rows as zeros (never NaN)."""
+    if not np.isfinite(X).all():
+        raise ValueError("Input feature matrix must contain only finite values.")
     norms = np.linalg.norm(X, axis=1, keepdims=True)
     safe_norms = np.where(norms > 0.0, norms, 1.0)
     return X / safe_norms
@@ -81,6 +83,10 @@ def _top_k_cosine_from_normalized(
         raise ValueError("query_indices length must match X_query row count.")
     if c_idx.ndim != 1 or len(c_idx) != C_norm.shape[0]:
         raise ValueError("cand_indices length must match X_cand row count.")
+    if len(np.unique(q_idx)) != len(q_idx):
+        raise ValueError("query_indices must not contain duplicates.")
+    if len(np.unique(c_idx)) != len(c_idx):
+        raise ValueError("cand_indices must not contain duplicates.")
 
     if exclude_same_artist:
         if artist_ids is None:

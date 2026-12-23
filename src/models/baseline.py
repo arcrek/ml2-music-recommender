@@ -25,16 +25,16 @@ class CosineKNNBaseline(BaseRecommender):
         if batch_size <= 0:
             raise ValueError(f"batch_size must be positive, got {batch_size}")
         self.batch_size = int(batch_size)
-        self._X: np.ndarray | None = None
         self._X_norm: np.ndarray | None = None
         self._all_indices: np.ndarray | None = None
 
     def fit(self, X: np.ndarray) -> CosineKNNBaseline:
-        """Store float32 feature matrix and zero-norm-safe L2-normalized vectors."""
-        arr = np.asarray(X, dtype=np.float32)
+        """Store zero-norm-safe L2-normalized vectors, preserving float64 when supplied."""
+        raw = np.asarray(X)
+        dtype = np.float64 if raw.dtype == np.float64 else np.float32
+        arr = raw.astype(dtype, copy=False)
         if arr.ndim != 2 or arr.shape[0] == 0 or arr.shape[1] == 0:
             raise ValueError(f"Expected non-empty 2D matrix, got shape {arr.shape}.")
-        self._X = arr
         self._X_norm = _l2_normalize_rows(arr)
         self._all_indices = np.arange(arr.shape[0], dtype=np.int64)
         return self

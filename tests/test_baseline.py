@@ -99,6 +99,37 @@ def test_cosine_knn_zero_norm_row_safety() -> None:
     assert preds[1][0] == 5
     assert set(preds[1]) == {5, 0, 2, 3}
 
+    # Non-finite values (NaN/Inf) are rejected at fit and top_k_cosine_neighbors boundaries
+    X_nan = X.copy()
+    X_nan[0, 0] = np.nan
+    with pytest.raises(ValueError, match="finite"):
+        CosineKNNBaseline().fit(X_nan)
+    with pytest.raises(ValueError, match="finite"):
+        top_k_cosine_neighbors(
+            X_query=X_nan[[0]],
+            X_cand=X,
+            cand_indices=np.arange(len(X)),
+            query_indices=np.array([0]),
+            k=3,
+        )
+
+    # Duplicate candidate or query indices are rejected
+    with pytest.raises(ValueError, match="cand_indices must not contain duplicates"):
+        top_k_cosine_neighbors(
+            X_query=X[[0]],
+            X_cand=X[[1, 1, 2, 3]],
+            cand_indices=np.array([1, 1, 2, 3]),
+            query_indices=np.array([0]),
+            k=2,
+        )
+    with pytest.raises(ValueError, match="query_indices must not contain duplicates"):
+        model.recommend(np.array([0, 0]), k=3)
+
+    # float64 precision is preserved when supplied
+    X64 = X.astype(np.float64)
+    m64 = CosineKNNBaseline().fit(X64)
+    assert m64._X_norm is not None and m64._X_norm.dtype == np.float64
+
 
 def test_cosine_knn_exclude_same_artist_and_batch_invariance() -> None:
     """exclude_same_artist=True removes same-artist tracks; batch size does not change results."""
@@ -214,9 +245,14 @@ def test_run_baseline_validation_writes_locked_csv(tmp_path: Path) -> None:
     proc_dir = tmp_path / "processed"
     proc_dir.mkdir()
 
-    X_std = rng.normal(size=(n, 12)).astype(np.float32)
-    X_pca = rng.normal(size=(n, 6)).astype(np.float32)
-    X_bi = rng.uniform(0.0, 1.0, size=(n, 8)).astype(np.float32)
+    # Make val_queries (100..109, Pop) match Pop vectors (P@10 = 1.0) while
+    # test_queries (110..119, Pop) match Rock vectors (P@10 = 0.0) to prove val-only evaluation.
+    X_std = np.zeros((n, 12), dtype=np.float32)
+    X_std[:60, 0] = 1.0      # Rock training tracks
+    X_std[60:110, 1] = 1.0   # Pop training + val_queries (100..109) -> all match Pop
+    X_std[110:120, 0] = 1.0  # test_queries (110..119) labeled Pop but placed in Rock cluster
+    X_pca = X_std[:, :6].copy()
+    X_bi = np.clip(X_std[:, :8], 0.0, 1.0).copy()
     X_echo_std = rng.normal(size=(n, 8)).astype(np.float32)
     X_echo_mm = rng.uniform(0.0, 1.0, size=(n, 8)).astype(np.float32)
 
@@ -270,3 +306,5 @@ def test_run_baseline_validation_writes_locked_csv(tmp_path: Path) -> None:
     assert list(reloaded["model"]) == ["cosine_knn", "cosine_knn", "cosine_knn"]
     assert list(reloaded["family"]) == ["baseline", "baseline", "baseline"]
     assert len(df) == 3
+    # Proves val_queries (P@10=1.0) were evaluated rather than test_queries (P@10=0.0)
+    assert np.allclose(reloaded["genre_precision@10"].to_numpy(), 1.0)
