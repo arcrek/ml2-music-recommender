@@ -1,0 +1,36 @@
+{
+  "kmeans": {
+    "feature_set": "std_full",
+    "params": {
+      "n_clusters": 24,
+      "n_init": 10,
+      "normalize_l2": true,
+      "random_state": 42
+    },
+    "val_genre_p10": 0.5094808126410835,
+    "val_query_ms": 0.06879469526024498
+  },
+  "minibatch_kmeans": {
+    "feature_set": "std_full",
+    "params": {
+      "n_clusters": 16,
+      "batch_size": 1024,
+      "n_init": 10,
+      "normalize_l2": true,
+      "random_state": 42
+    },
+    "val_genre_p10": 0.5145598194130925,
+    "val_query_ms": 0.06815496613098095
+  },
+  "agglomerative": {
+    "feature_set": "std_full",
+    "params": {
+      "n_clusters": 8,
+      "linkage": "ward",
+      "metric": "euclidean",
+      "n_neighbors_conn": 20
+    },
+    "val_genre_p10": 0.5413092550790067,
+    "val_query_ms": 0.08034130924173187
+  }
+}
