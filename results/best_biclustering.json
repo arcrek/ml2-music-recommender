@@ -1,0 +1,13 @@
+{
+  "nmf_soft_biclustering": {
+    "feature_set": "bi_minmax",
+    "params": {
+      "n_components": 24,
+      "alpha_W": 0.01,
+      "max_iter": 300,
+      "random_state": 42
+    },
+    "val_genre_p10": 0.458352144469526,
+    "val_query_ms": 0.05123419864616292
+  }
+}
