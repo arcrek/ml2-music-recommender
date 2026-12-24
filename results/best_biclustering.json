@@ -1,4 +1,26 @@
 {
+  "spectral_biclustering": {
+    "feature_set": "bi_minmax",
+    "params": {
+      "n_row_clusters": 12,
+      "n_col_clusters": 6,
+      "method": "scale",
+      "n_init": 10,
+      "random_state": 42
+    },
+    "val_genre_p10": 0.4645598194130925,
+    "val_query_ms": 0.0519799097066269
+  },
+  "spectral_coclustering": {
+    "feature_set": "bi_minmax",
+    "params": {
+      "n_clusters": 16,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "val_genre_p10": 0.4791196388261851,
+    "val_query_ms": 0.05092076749392915
+  },
   "nmf_soft_biclustering": {
     "feature_set": "bi_minmax",
     "params": {
