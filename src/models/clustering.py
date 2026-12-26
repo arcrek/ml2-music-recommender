@@ -73,6 +73,12 @@ def _recommend_single_query_fallback(
         if len(selected) >= k:
             break
 
+    if len(selected) < k:
+        raise ValueError(
+            f"Fewer than k={k} eligible candidates remain for query {q} "
+            f"(found {len(selected)})."
+        )
+
     return selected[:k]
 
 
@@ -86,12 +92,32 @@ def _recommend_within_cluster(
     exclude_same_artist: bool = False,
 ) -> dict[int, list[int]]:
     """Recommend Top-k tracks within query's cluster using batched cosine search with fallback."""
-    if exclude_same_artist and artist_ids is None:
-        raise ValueError("artist_ids must be provided when exclude_same_artist=True")
+    if isinstance(k, bool) or not isinstance(k, (int, np.integer)) or int(k) <= 0:
+        raise ValueError(f"k must be a positive integer, got {k!r}.")
+    k = int(k)
 
-    q_arr = np.asarray(query_indices, dtype=np.int64)
-    if q_arr.size == 0:
+    n_tracks = X_norm.shape[0]
+    if exclude_same_artist:
+        if artist_ids is None:
+            raise ValueError("artist_ids must be provided when exclude_same_artist=True")
+        if len(artist_ids) != n_tracks:
+            raise ValueError(
+                f"artist_ids length ({len(artist_ids)}) must match X_norm rows ({n_tracks})."
+            )
+
+    q_raw_arr = np.asarray(query_indices)
+    if q_raw_arr.ndim != 1:
+        raise ValueError("query_indices must be a 1D array.")
+    if q_raw_arr.size == 0:
         return {}
+    if not np.issubdtype(q_raw_arr.dtype, np.integer):
+        raise ValueError(f"query_indices must contain integers, got dtype {q_raw_arr.dtype}.")
+
+    q_arr = q_raw_arr.astype(np.int64, copy=False)
+    if np.any(q_arr < 0) or np.any(q_arr >= n_tracks):
+        raise ValueError(f"query_indices must be in [0, {n_tracks}).")
+    if len(np.unique(q_arr)) != len(q_arr):
+        raise ValueError("query_indices must not contain duplicates.")
 
     n_clusters = centroids.shape[0]
     cluster_members: dict[int, np.ndarray] = {
@@ -118,8 +144,9 @@ def _recommend_within_cluster(
                 )
                 recommendations.update(batch_recs)
                 continue
-            except ValueError:
-                pass
+            except ValueError as exc:
+                if "Fewer than k=" not in str(exc):
+                    raise
 
         for q_raw in q_in_cid:
             q = int(q_raw)
@@ -135,6 +162,41 @@ def _recommend_within_cluster(
             )
 
     return {int(q): recommendations[int(q)] for q in q_arr}
+
+
+def select_best_pareto(
+    df,
+    model_names: list[str],
+    baseline_ms: dict[str, float],
+    latency_ratio: float = 0.25,
+    min_coverage: float = 0.30,
+):
+    """Select best Pareto-valid config for model_names; raise ValueError if none satisfy bounds."""
+    sub = df[df["model"].isin(model_names)].copy()
+    if sub.empty:
+        raise ValueError(f"No validation rows found for model(s) {model_names}.")
+
+    missing_fs = sorted(set(sub["feature_set"].astype(str)) - set(baseline_ms.keys()))
+    if missing_fs:
+        raise ValueError(f"Missing baseline latency for feature_set(s): {missing_fs}.")
+
+    ceilings = {fs: round(latency_ratio * float(baseline_ms[fs]), 6) for fs in sorted(set(sub["feature_set"].astype(str)))}
+    sub["latency_ceiling_ms"] = sub["feature_set"].map(lambda fs: latency_ratio * float(baseline_ms[fs]))
+    valid = sub[
+        (sub["query_ms_per_track"] <= sub["latency_ceiling_ms"])
+        & (sub["coverage@10"] >= min_coverage)
+    ]
+    if valid.empty:
+        raise ValueError(
+            f"No Pareto-valid configuration found for model(s) {model_names}: "
+            f"require query_ms_per_track <= {latency_ratio:.2f} * baseline_ms ({ceilings}) "
+            f"and coverage@10 >= {min_coverage:.2f}."
+        )
+
+    return valid.sort_values(
+        by=["artist_excl_genre_p10", "genre_precision@10", "query_ms_per_track"],
+        ascending=[False, False, True],
+    ).iloc[0]
 
 
 class _BaseOneWayClusteringRecommender(BaseRecommender):

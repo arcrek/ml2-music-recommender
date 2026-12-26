@@ -10,6 +10,7 @@ from src.models.clustering import (
     KMeansRecommender,
     MiniBatchKMeansRecommender,
     _recommend_within_cluster,
+    select_best_pareto,
 )
 
 
@@ -118,3 +119,88 @@ def test_recommend_before_fit_raises() -> None:
         model.get_labels()
     with pytest.raises(RuntimeError):
         model.recommend(np.array([0]))
+
+
+def test_recommend_validation_guards_issue_8() -> None:
+    X = np.arange(1, 17, dtype=np.float32).reshape(8, 2)
+    model = KMeansRecommender(n_clusters=2, n_init=10, random_state=42).fit(X)
+
+    # Fewer than k eligible tracks across all clusters must raise ValueError.
+    with pytest.raises(ValueError, match="Fewer than k=10"):
+        model.recommend(np.array([0]), k=10)
+
+    # Negative / out-of-range / duplicate query indices must raise ValueError.
+    with pytest.raises(ValueError, match="query_indices must be in"):
+        model.recommend(np.array([-1]), k=3)
+    with pytest.raises(ValueError, match="query_indices must be in"):
+        model.recommend(np.array([8]), k=3)
+    with pytest.raises(ValueError, match="duplicates"):
+        model.recommend(np.array([0, 0]), k=1)
+
+    # Non-positive k must raise ValueError.
+    with pytest.raises(ValueError, match="positive integer"):
+        model.recommend(np.array([0]), k=0)
+    with pytest.raises(ValueError, match="positive integer"):
+        model.recommend(np.array([0]), k=-2)
+
+    # All tracks sharing the same artist with exclude_same_artist=True must raise ValueError.
+    same_artist = np.zeros(8, dtype=np.int64)
+    with pytest.raises(ValueError, match="Fewer than k=1"):
+        model.recommend(np.array([0]), k=1, artist_ids=same_artist, exclude_same_artist=True)
+
+
+def test_select_best_pareto_issue_10() -> None:
+    import pandas as pd
+
+    baseline_ms = {"std_full": 0.40}
+
+    # Case 1: Empty valid set (all > 0.10 ms or coverage < 0.30) must raise ValueError.
+    invalid_df = pd.DataFrame(
+        [
+            {
+                "model": "kmeans",
+                "feature_set": "std_full",
+                "n_clusters": 8,
+                "query_ms_per_track": 0.15,
+                "coverage@10": 0.35,
+                "artist_excl_genre_p10": 0.50,
+                "genre_precision@10": 0.55,
+            },
+            {
+                "model": "kmeans",
+                "feature_set": "std_full",
+                "n_clusters": 16,
+                "query_ms_per_track": 0.05,
+                "coverage@10": 0.25,
+                "artist_excl_genre_p10": 0.52,
+                "genre_precision@10": 0.56,
+            },
+        ]
+    )
+    with pytest.raises(ValueError, match="No Pareto-valid configuration.*kmeans"):
+        select_best_pareto(invalid_df, ["kmeans"], baseline_ms)
+
+    # Case 2: Valid rows exist -> pick highest artist_excl_genre_p10 inside Pareto bounds.
+    valid_df = pd.concat(
+        [
+            invalid_df,
+            pd.DataFrame(
+                [
+                    {
+                        "model": "kmeans",
+                        "feature_set": "std_full",
+                        "n_clusters": 24,
+                        "query_ms_per_track": 0.08,
+                        "coverage@10": 0.35,
+                        "artist_excl_genre_p10": 0.48,
+                        "genre_precision@10": 0.52,
+                    }
+                ]
+            ),
+        ],
+        ignore_index=True,
+    )
+    best = select_best_pareto(valid_df, ["kmeans"], baseline_ms)
+    assert int(best["n_clusters"]) == 24
+    assert float(best["query_ms_per_track"]) <= 0.10
+    assert float(best["coverage@10"]) >= 0.30
