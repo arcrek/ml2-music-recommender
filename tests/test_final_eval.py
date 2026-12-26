@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
+import json
+import re
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from src.config import RESULTS_DIR
+from src.config import PROJECT_ROOT, RESULTS_DIR
 from src.evaluate import EVAL_COLUMNS
 from src.figures import (
+    FIGURE_FILES,
     plot_ablation_and_genres,
+    plot_ahc_dendrogram,
     plot_cocluster_heatmap,
     plot_k_sensitivity,
     plot_test_model_comparison,
@@ -67,6 +71,28 @@ def test_figure_renderers_produce_non_empty_pngs(tmp_path: Path) -> None:
         {"n_clusters": 4, "n_init": 5, "random_state": 42},
         tmp_path / "f3.png",
     )
+    p5 = plot_ahc_dendrogram(
+        X_syn,
+        meta_syn,
+        {"n_clusters": 4, "linkage": "ward"},
+        tmp_path / "f5.png",
+    )
 
-    for path in (p1, p2, p3, p4):
+    assert len(FIGURE_FILES) == 5
+    for path in (p1, p2, p3, p4, p5):
         assert path.is_file() and path.stat().st_size > 10_000
+
+
+def test_figure_labels_contain_no_lecture_denotations() -> None:
+    lecture_tag_re = re.compile(r"\b(?:DM\s*\d(?:\.\d)?|TD\s*\d|Slide\s*\d)\b", re.IGNORECASE)
+    fig_src = (PROJECT_ROOT / "src" / "figures.py").read_text(encoding="utf-8")
+    assert not lecture_tag_re.search(fig_src)
+
+    for nb_path in sorted((PROJECT_ROOT / "notebooks").glob("*.ipynb")):
+        nb = json.loads(nb_path.read_text(encoding="utf-8"))
+        for idx, cell in enumerate(nb["cells"]):
+            if cell.get("cell_type") == "code":
+                code_text = "".join(cell.get("source", []))
+                assert not lecture_tag_re.search(code_text), (
+                    f"Lecture tag found in {nb_path.name} code cell {idx}"
+                )

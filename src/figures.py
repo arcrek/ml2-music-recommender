@@ -4,14 +4,18 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from typing import Any
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
+from scipy.cluster.hierarchy import dendrogram
+from sklearn.cluster import AgglomerativeClustering
 
 from src.config import DATA_PROCESSED_DIR, FIGURES_DIR, RESULTS_DIR
 from src.data_prep import load_processed_data
@@ -23,6 +27,7 @@ FIGURE_FILES: tuple[str, ...] = (
     "fig2_k_sensitivity.png",
     "fig3_cocluster_heatmap.png",
     "fig4_ablation_and_genres.png",
+    "fig5_ahc_dendrogram.png",
 )
 
 MODEL_COLORS: dict[str, str] = {
@@ -238,12 +243,161 @@ def plot_ablation_and_genres(
     return target
 
 
+def plot_ahc_dendrogram(
+    X_pca: np.ndarray,
+    tracks_meta: pd.DataFrame,
+    ahc_params: dict[str, Any],
+    out_path: Path,
+) -> Path:
+    """Fig 5: Truncated Hierarchical Clustering Ward dendrogram cut at optimal k."""
+    X_arr = np.asarray(X_pca, dtype=np.float32)
+    k_clusters = int(ahc_params.get("n_clusters", 12))
+    linkage_name = str(ahc_params.get("linkage", "ward"))
+
+    model = AgglomerativeClustering(
+        n_clusters=k_clusters,
+        linkage=linkage_name,
+        compute_distances=True,
+    ).fit(X_arr)
+
+    n_samples = X_arr.shape[0]
+    counts = np.zeros(model.children_.shape[0], dtype=np.float64)
+    for i, (left_id, right_id) in enumerate(model.children_):
+        c_left = 1.0 if left_id < n_samples else counts[left_id - n_samples]
+        c_right = 1.0 if right_id < n_samples else counts[right_id - n_samples]
+        counts[i] = c_left + c_right
+    linkage_matrix = np.column_stack([model.children_, model.distances_, counts]).astype(np.float64)
+
+    labels = np.asarray(model.labels_, dtype=np.int32)
+    cluster_caption: dict[int, str] = {}
+    for cid in range(k_clusters):
+        members = np.flatnonzero(labels == cid)
+        sub_lbl = tracks_meta.iloc[members].loc[lambda d: d["is_labeled"], "genre_top"]
+        if not sub_lbl.empty:
+            vc = sub_lbl.value_counts()
+            dom = str(vc.index[0])
+            purity = float(vc.iloc[0] / len(sub_lbl))
+            short_dom = "Old-Time" if dom == "Old-Time / Historic" else dom
+            cluster_caption[cid] = f"C{cid:02d} {short_dom} (n={members.size}, {purity:.0%})"
+        else:
+            cluster_caption[cid] = f"C{cid:02d} Mixed (n={members.size})"
+
+    def _rep_cluster_id(node_id: int) -> int:
+        curr = int(node_id)
+        while curr >= n_samples:
+            curr = int(model.children_[curr - n_samples, 0])
+        return int(labels[curr])
+
+    fig, ax = plt.subplots(figsize=(10.2, 5.2))
+    dendro_info = dendrogram(
+        linkage_matrix,
+        truncate_mode="lastp",
+        p=k_clusters,
+        leaf_rotation=35.0,
+        leaf_font_size=8.8,
+        leaf_label_func=lambda node_id: cluster_caption[_rep_cluster_id(int(node_id))],
+        link_color_func=lambda _: "#2B5B84",
+        ax=ax,
+    )
+
+    for lbl in ax.get_xticklabels():
+        lbl.set_horizontalalignment("right")
+
+    leaf_xs = [5.0 + 10.0 * idx for idx in range(len(dendro_info["leaves"]))]
+    ax.scatter(
+        leaf_xs,
+        np.zeros(len(leaf_xs)),
+        color=MODEL_COLORS["agglomerative"],
+        edgecolor="#1A1A1A",
+        s=52,
+        zorder=6,
+        clip_on=False,
+    )
+
+    if k_clusters > 1 and linkage_matrix.shape[0] >= k_clusters:
+        lower_merge = float(linkage_matrix[-k_clusters, 2])
+        upper_merge = float(linkage_matrix[-(k_clusters - 1), 2])
+        cut_height = 0.5 * (lower_merge + upper_merge)
+    else:
+        cut_height = float(linkage_matrix[-1, 2]) * 0.5
+
+    ax.axhline(cut_height, color="#D62728", linestyle="--", linewidth=1.6, zorder=5)
+
+    # Annotate top-level merge distances above the cut threshold for readability
+    merges = sorted(
+        zip(dendro_info["icoord"], dendro_info["dcoord"]),
+        key=lambda pair: pair[1][1],
+        reverse=True,
+    )
+    max_y = float(linkage_matrix[-1, 2])
+    for xs, ys in merges[: min(5, len(merges))]:
+        merge_y = float(ys[1])
+        if merge_y > cut_height:
+            mid_x = 0.5 * (float(xs[1]) + float(xs[2]))
+            ax.text(
+                mid_x,
+                merge_y + max_y * 0.012,
+                f"{merge_y:.1f}",
+                ha="center",
+                va="bottom",
+                fontsize=8.2,
+                color="#2B5B84",
+                fontweight="bold",
+                zorder=7,
+                bbox={"boxstyle": "round,pad=0.16", "facecolor": "white", "edgecolor": "none", "alpha": 0.9},
+            )
+
+    ax.set_ylim(0.0, max_y * 1.10)
+    ax.set_xlabel("1-Way AHC Clusters at Cut Level (Dominant Genre, Track Count & Single-Label Purity)")
+    ax.set_ylabel("Ward Linkage Merge Distance (ΔSSE)")
+    ax.set_title(
+        f"1-Way Hierarchical Clustering ({linkage_name.capitalize()}, k={k_clusters}): "
+        f"Truncated Dendrogram ({X_arr.shape[1]}-D PCA)",
+        fontweight="bold",
+    )
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend(
+        handles=[
+            Line2D([0], [0], color="#2B5B84", lw=2.0, label="Hierarchical Merge Tree"),
+            Line2D(
+                [0],
+                [0],
+                color="#D62728",
+                lw=1.6,
+                ls="--",
+                label=f"Cut Threshold for k={k_clusters} (Distance = {cut_height:.1f})",
+            ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=MODEL_COLORS["agglomerative"],
+                markeredgecolor="#1A1A1A",
+                markersize=7,
+                label=f"Partitioned Track Clusters (k={k_clusters})",
+            ),
+        ],
+        loc="upper right",
+        fontsize=8.8,
+    )
+
+    fig.tight_layout()
+    target = Path(out_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(target, dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return target
+
+
 def render_all_figures(
     processed_dir: Path = DATA_PROCESSED_DIR,
     results_dir: Path = RESULTS_DIR,
     figures_dir: Path = FIGURES_DIR,
 ) -> list[Path]:
-    """Render all 4 streamlined 300-DPI evaluation figures from CSV results."""
+    """Render all 5 streamlined 300-DPI evaluation figures from CSV results."""
     res_dir, fig_dir = Path(results_dir), Path(figures_dir)
     fig_dir.mkdir(parents=True, exist_ok=True)
     data = load_processed_data(processed_dir)
@@ -274,11 +428,17 @@ def render_all_figures(
             fig_dir / FIGURE_FILES[2],
         ),
         plot_ablation_and_genres(ablation_df, genre_df, fig_dir / FIGURE_FILES[3]),
+        plot_ahc_dendrogram(
+            data["X_pca"],
+            data["tracks_meta"],
+            dict(best_clust["params"]),
+            fig_dir / FIGURE_FILES[4],
+        ),
     ]
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render 4 unified 300-DPI report & slide figures.")
+    parser = argparse.ArgumentParser(description="Render 5 unified 300-DPI report & slide figures.")
     parser.add_argument("--processed-dir", type=Path, default=DATA_PROCESSED_DIR)
     parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     parser.add_argument("--figures-dir", type=Path, default=FIGURES_DIR)
