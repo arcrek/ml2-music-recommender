@@ -1,19 +1,19 @@
 {
   "inputs": {
-    "best_clustering.json": "20167c4c9fe4c7e48ff22cb2ecfe39daebea985cd2b3a1175dec9745a3baa4ac",
-    "best_biclustering.json": "ba0aebba0176be3574c7a276e0b70c71c76a37eca7e43cf7d78942ab0e8fc99d",
-    "val_clustering.csv": "26440ab1db735a340970662d7798ee75912c9f442785e82611badb4e518bce68",
-    "val_biclustering.csv": "27bdd6f4113e48582d62564440e4bd2d8aee1b37ca2b09afbeb374427ba9dace"
+    "best_clustering.json": "29677fdee2a76b098e262aabcb721c15837a42d022c898ec5ac3ec73e9803c0c",
+    "best_biclustering.json": "736614c53d747dabdaf4e3c6d09f2af7091b5f2c3cdaa16ed7e884b341b94e13",
+    "val_clustering.csv": "ce47a2f607819d33ff31c7022b430ecd4def4fcc418290823f02e3c117a48566",
+    "val_biclustering.csv": "2ff576f163eb431dd7ebf915437a07c9c69d5f327cb68c2c6f8c015ebe5b2cce"
   },
   "artifacts": {
     "X_std_full.npy": "21124ac9b7239c16ca3605c420785db584d817a3bb172aac6ce84e896777f2c6",
-    "X_pca.npy": "98428b3e07eb0e78f46454bfa2c5fbb29f10ef7628ff76c15d8544993f0a669b",
+    "X_pca.npy": "e118bf14b1a40e050473b0ce01425fbb3e13abdfafba3e4cbe416e469e2b939f",
     "X_bi_minmax.npy": "f5370cf3e8675d637439699e45cf7c8551eba5fbe7477cf920bc0afe33031076",
     "X_echo_std.npy": "80ad866a7a287f129e00a51a47779b17d9ac346954a7940fbc801b376a2fb60b",
     "X_echo_minmax.npy": "af1572b2e4eebd27a3983fa83ff185504aeda99f0945cd8fcef03f3170c8e07f",
-    "feature_names_bi.json": "06b2858323673532af933aff7a05df681dbdda4e11088a3bead2ebf842a93951",
-    "tracks_meta.parquet": "ce2484978da2e8e13fef04b76c499be779c782a8a560302e48ebd3c273d57224",
-    "query_indices.json": "9057f44c72d9200793360f9549f1643036387560705f27eac568de39ef47eac2"
+    "feature_names_bi.json": "2f24b0fe75a38ad1655334f111c81d9824109972300a4ded0b2845e29bb6bd15",
+    "tracks_meta.parquet": "1421099c9d03568cb2acdea976b09c47fd2c0a0e4c29a4af95035a0f479e31f5",
+    "query_indices.json": "0f5d6fc050240beb2ca447dd45a636b3f3c699d12a90a5f637b290360c798946"
   },
   "seed": 42,
   "queries": 849,
@@ -47,29 +47,6 @@
       "warnings": []
     },
     {
-      "model": "kmeans",
-      "space": "std_full",
-      "params": {
-        "n_clusters": 24,
-        "n_init": 10,
-        "normalize_l2": true,
-        "random_state": 42
-      },
-      "warnings": []
-    },
-    {
-      "model": "minibatch_kmeans",
-      "space": "std_full",
-      "params": {
-        "n_clusters": 16,
-        "batch_size": 1024,
-        "n_init": 10,
-        "normalize_l2": true,
-        "random_state": 42
-      },
-      "warnings": []
-    },
-    {
       "model": "agglomerative",
       "space": "std_full",
       "params": {
@@ -81,34 +58,11 @@
       "warnings": []
     },
     {
-      "model": "spectral_biclustering",
-      "space": "bi_minmax",
-      "params": {
-        "n_row_clusters": 12,
-        "n_col_clusters": 6,
-        "method": "scale",
-        "n_init": 10,
-        "random_state": 42
-      },
-      "warnings": []
-    },
-    {
       "model": "spectral_coclustering",
       "space": "bi_minmax",
       "params": {
-        "n_clusters": 16,
+        "n_clusters": 12,
         "n_init": 10,
-        "random_state": 42
-      },
-      "warnings": []
-    },
-    {
-      "model": "nmf_soft_biclustering",
-      "space": "bi_minmax",
-      "params": {
-        "n_components": 24,
-        "alpha_W": 0.01,
-        "max_iter": 300,
         "random_state": 42
       },
       "warnings": []
@@ -120,29 +74,6 @@
       "warnings": []
     },
     {
-      "model": "kmeans",
-      "space": "echo_std",
-      "params": {
-        "n_clusters": 24,
-        "n_init": 10,
-        "normalize_l2": true,
-        "random_state": 42
-      },
-      "warnings": []
-    },
-    {
-      "model": "minibatch_kmeans",
-      "space": "echo_std",
-      "params": {
-        "n_clusters": 16,
-        "batch_size": 1024,
-        "n_init": 10,
-        "normalize_l2": true,
-        "random_state": 42
-      },
-      "warnings": []
-    },
-    {
       "model": "agglomerative",
       "space": "echo_std",
       "params": {
@@ -150,18 +81,6 @@
         "linkage": "ward",
         "metric": "euclidean",
         "n_neighbors_conn": 20
-      },
-      "warnings": []
-    },
-    {
-      "model": "spectral_biclustering",
-      "space": "echo_minmax",
-      "params": {
-        "n_row_clusters": 8,
-        "n_col_clusters": 4,
-        "method": "scale",
-        "n_init": 10,
-        "random_state": 42
       },
       "warnings": []
     },
@@ -174,24 +93,13 @@
         "random_state": 42
       },
       "warnings": []
-    },
-    {
-      "model": "nmf_soft_biclustering",
-      "space": "echo_minmax",
-      "params": {
-        "n_components": 6,
-        "alpha_W": 0.01,
-        "max_iter": 300,
-        "random_state": 42
-      },
-      "warnings": []
     }
   ],
   "threadpools": [
     {
       "internal_api": "openblas",
       "num_threads": 1,
-      "version": "0.3.31.188.0"
+      "version": "0.3.30"
     },
     {
       "internal_api": "openmp",
@@ -201,15 +109,15 @@
     {
       "internal_api": "openblas",
       "num_threads": 1,
-      "version": "0.3.30"
+      "version": "0.3.31.188.0"
     }
   ],
   "outputs": {
-    "ablation_features.csv": "51eafc4e03a60c25db92153a00e09db66d51ade6c0583d05f6c82d8648aa32bf",
-    "bicluster_export.npz": "ccb26568c556b462cdf772638e31a240070b21602446b35060c04501bf2e2577",
-    "bicluster_profiles.csv": "eee6204ec7a99ac94aabb641ebe08738aa007bbb180ef4c8278d0ff97cc81283",
-    "case_studies.csv": "fcc582fcd0631d5670064e9206c6a654ddea5816051766e8ebcb0b96fe2f7771",
-    "test_metrics_by_genre.csv": "9b05da566c902c7bfd0f46fd0a156fcc148721705951ffe57b19f83ceeb25b4b",
-    "test_metrics_overall.csv": "139b4b7aea1246167e82a883f87a1e200981a4427eeeafd28cdd40c19bc91dec"
+    "ablation_features.csv": "e282c9ff72b5806944c3d4b6f54a61b23c6ede6ace7674c7eb5a5a9d589f3845",
+    "bicluster_export.npz": "333ded7c9fb1ddc4154486278f7a7938c1b463b4d59a34e3e5fb57d6d812d841",
+    "bicluster_profiles.csv": "c6d34fd03b7196f167a1ba40c07fc9809a4a81dc260f7023a4169a42c2e65fe6",
+    "case_studies.csv": "700c09ca88c3aa007690e9f45290c3a945b047cc22f0fd914f3c41b41dfcba67",
+    "test_metrics_by_genre.csv": "44434d65bbdab598f5e3e2ea9212d8f0d96bf217e06b83c2e78e4b06a38bf6df",
+    "test_metrics_overall.csv": "ed5fc0d71d0c83bc4664938e2163df88653343d7d16b6b91863e506dabd43752"
   }
 }
