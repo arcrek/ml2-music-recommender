@@ -1,33 +1,29 @@
 # Clustering and Bi-clustering Approaches for Music Recommendation (FMA)
 
-Dự án **ML2** xây dựng và so sánh hệ thống **Content-Based Music Recommendation (Top-10)** dùng **1-Way Clustering** và **Bi-clustering** trên bộ dữ liệu **FMA (`fma_metadata.zip`)**.
+Dự án **ML2** xây dựng và so sánh hệ thống **Content-Based Music Recommendation (Top-10)** dùng **1-Way Hierarchical Clustering (AHC)** và **2-Way Spectral Co-clustering** trên bộ dữ liệu **FMA (`fma_metadata.zip`)**, bám sát chuỗi bài giảng *DM2 – DM2.5 – DM3* của TS. Đoàn Nhật Quang.
 
-## 1. Chốt Scope (Phạm vi dự án)
-- **Dataset:** Giao của `tracks.csv` ∩ `echonest.csv` ∩ `features.csv` (**13,129 bài hát**, trong đó **9,355 bài** có nhãn `genre_top` chuẩn thuộc 12 thể loại; gồm 8 đặc trưng EchoNest có **BPM `tempo` & `instrumentalness`** + 518 đặc trưng âm thanh `librosa`).
-- **In-Scope:**
-  - Tiền xử lý chuẩn bài giảng DM2–DM3: làm sạch, cắt ngoại lai (1%–99%), `StandardScaler` & `MinMaxScaler`, lọc tương quan (`|r| > 0.95`), giảm chiều **PCA** (85–90% phương sai).
-  - **Baseline:** Brute-force Cosine KNN trên toàn bộ tập đặc trưng.
-  - **1-Way Clustering:** K-Means (`n_init=10`), MiniBatchKMeans, AHC (`ward` / `average` cosine).
-  - **Bi-clustering:** `SpectralBiclustering` (checkerboard), `SpectralCoclustering`, Soft/Overlapping `NMF` trên ma trận `Tracks × Selected Audio Features`.
-  - **Đánh giá 3 lớp:** Internal (*Davies-Bouldin, Intra-class variance, Silhouette*), External (*Purity/Accuracy, ARI, Jaccard* so với `genre_top`), và RecSys (*Genre Precision@10, Intra-list Cosine Similarity, Coverage@10, Query Runtime*).
-- **Out-of-Scope:** Không xử lý file MP3 thô, không làm Deep Learning / GNN, không build web app deploy, không thu thập dữ liệu người dùng mới.
+## 1. Phạm vi & Kiến trúc hệ thống
+- **Dataset (`13,129` bài hát):** Giao của `tracks.csv` ∩ `genres.csv` ∩ `echonest.csv` ∩ `features.csv`:
+  - `9,355` bài có nhãn đơn `genre_top` thuộc 12 thể loại (tách biệt nghệ sĩ 100% giữa `886` truy vấn `validation` và `849` truy vấn `test`).
+  - `3,774` bài (`28.7%`) pha trộn đa thể loại (`genre_top = NaN`) được khôi phục **100% tập thể loại gốc `genres_top_all`** qua cây phân cấp `genres.csv['top_level']` (*DM2 Data Integration*), đưa `unlabeled_rate@10` về **`0.0%`**.
+  - Đặc trưng âm thanh: `8` đặc trưng mức cao EchoNest (gồm BPM `tempo` & `instrumentalness`) + `518` đặc trưng âm thanh `librosa`.
+- **Tiền xử lý (*DM2 – DM2.5 – DM3*):**
+  - Cắt ngoại lai phân vị `1%–99%` → loại bỏ 24 cột phương sai bằng 0 (`std == 0`) → lọc tương quan dư thừa (`|r| > 0.95`) → `StandardScaler` (`X_std_full`: `13,129 × 421`) & `MinMaxScaler([0, 1])` (`X_bi_minmax`: `13,129 × 155`) → giảm chiều **PCA** giữ `90.11%` phương sai (`X_pca`: `13,129 × 141`).
+- **3 Mô hình đối sánh trực tiếp:**
+  1. **Baseline (`CosineKNNBaseline`):** Tìm kiếm lân cận Cosine chính xác (*DM2 Data Similarity*).
+  2. **1-Way Clustering (`AgglomerativeRecommender`):** Phân cụm phân cấp AHC (`ward` / `average` với đồ thị kết nối k-NN, *DM3 Clustering*).
+  3. **2-Way Bi-clustering (`SpectralCoclusteringRecommender`):** Đồng phân cụm khối chéo **Bài hát × Đặc trưng** bằng chuẩn hóa ma trận + **SVD** + **K-Means** (*DM2 Normalization + DM3 SVD + DM3 K-Means*), kết hợp xếp hạng không gian con quy tâm Z-score tương phản hai phía (*DM3 Statistics*).
+- **Đánh giá 3 lớp:**
+  - **Internal** (trên không gian chung `X_pca`): *Davies-Bouldin, Quantization Error (Intra-class distance), Silhouette*.
+  - **External** (trên `9,355` bài đơn nhãn chuẩn): *Purity/Accuracy, Rand Index, ARI, Jaccard*.
+  - **RecSys** (trên tập truy vấn tách nghệ sĩ): *Multi-Label Genre Precision@10, Macro Genre Precision@10, Artist-Excluded Genre P@10, Mean Cosine Sim@10, Coverage@10, Query Latency (ms/track)*.
 
-## 2. Phân công 6 thành viên & Lịch trình (16/12 → 28/12)
-| Thành viên | Vai trò | Nhiệm vụ chính |
-|---|---|---|
-| **Member 1** | Data & Preprocessing Lead | Ghép `tracks`/`echonest`/`features`, làm sạch, scaling, lọc feature & PCA (`src/data_prep.py`, `01_eda_fma.ipynb`) |
-| **Member 2** | Evaluation & Baseline Lead | Bộ đo 3 lớp (DB/Silhouette, ARI/Jaccard/Purity, Precision@10/Runtime) + Cosine KNN baseline (`src/evaluate.py`, `src/models/baseline.py`) |
-| **Member 3** | 1-Way Clustering Lead | K-Means, MiniBatchKMeans, AHC + quét $k$ & so sánh trước/sau PCA (`src/models/clustering.py`, `02_one_way_clustering.ipynb`) |
-| **Member 4** | Bi-clustering Lead | `SpectralBiclustering`, `SpectralCoclustering`, `NMF` + gợi ý theo tập con đặc trưng (`src/models/biclustering.py`, `03_biclustering.ipynb`) |
-| **Member 5** | Ablation & Case-Study Lead | Chạy bảng tổng hợp tất cả mô hình, phân tích lỗi (genre mất cân bằng, EchoNest vs +Librosa), Demo Top-10 cho 4 bài mẫu (`notebooks/04_final_comparison_and_cases.ipynb`) |
-| **Member 6** | Report, Slides & QA Lead | Tổng hợp báo cáo `report/final_report.md`, làm slide thuyết trình, điều phối 3 vòng Test & kiểm tra Colab "Restart & Run All" |
-
-## 3. Các mốc Deadline & 3 Vòng Test (16/12 – 28/12)
-- **16/12 – 18/12:** Hoàn thiện Data Contract (Member 1) + Eval Harness & Baseline (Member 2) song song.
-- **18/12 (Tối) — Test Pass 1 (Contract & Unit Test):** Chạy `pytest`, kiểm tra ma trận sạch không `NaN`, xác nhận Cosine KNN baseline chạy xong trên Colab Pro.
-- **19/12 – 22/12:** Triển khai & tune song song 1-Way Clustering (Member 3) và Bi-clustering (Member 4); Member 5 & 6 dựng khung notebook so sánh và khung báo cáo.
-- **22/12 (Tối) — Test Pass 2 (Integration & Metric Sanity Test):** Chạy toàn bộ mô hình qua chung 1 `src/evaluate.py`, kiểm tra đủ bảng số liệu Internal/External/RecSys, chốt siêu tham số.
-- **23/12 – 25/12:** Chạy thí nghiệm cuối, vẽ biểu đồ, viết Case Study Top-10 & hoàn thiện Báo cáo + Slides (Member 5 & 6 chủ trì, cả nhóm hỗ trợ).
-- **26/12 — Test Pass 3 (Full Reproducibility QA & Dry-Run):** Chạy sạch **"Restart & Run All"** toàn bộ notebook trên Colab Pro mới tinh, kiểm tra khớp số liệu giữa code và báo cáo, tập thuyết trình thử.
-- **27/12:** Sửa lỗi nhỏ sau Dry-Run & đóng băng code (`Code Freeze`).
-- **28/12:** Nộp bài & sẵn sàng bảo vệ.
+## 2. Chạy tái lập toàn bộ Pipeline
+```bash
+python -m src.data_prep --seed 42
+python -m src.models.baseline
+python -m src.run_final_eval
+python -m src.phase5_figures
+python -m src.report_figures
+pytest -v
+```
