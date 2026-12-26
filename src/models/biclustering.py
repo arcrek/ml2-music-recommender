@@ -11,6 +11,7 @@ from src.models.base import (
     BaseRecommender,
     _l2_normalize_rows,
     _top_k_cosine_from_normalized,
+    _validate_recommend_inputs,
 )
 
 
@@ -221,15 +222,20 @@ class SpectralCoclusteringRecommender(BaseRecommender):
     ) -> dict[int, list[int]]:
         if self.X_centered_ is None or self.row_labels_ is None:
             raise RuntimeError("Model has not been fitted yet.")
-        if k <= 0:
-            raise ValueError(f"k must be positive, got {k}")
-        if exclude_same_artist and artist_ids is None:
-            raise ValueError("artist_ids must be provided when exclude_same_artist=True")
 
-        q_arr = np.asarray(query_indices, dtype=np.int64)
+        q_arr, k_int = _validate_recommend_inputs(
+            n_tracks=self.X_centered_.shape[0],
+            query_indices=query_indices,
+            k=k,
+            artist_ids=artist_ids,
+            exclude_same_artist=exclude_same_artist,
+        )
         if q_arr.size == 0:
             return {}
 
+        artist_arr = (
+            np.asarray(artist_ids) if (exclude_same_artist and artist_ids is not None) else None
+        )
         q_clusters = self.row_labels_[q_arr]
         recommendations: dict[int, list[int]] = {}
 
@@ -238,32 +244,49 @@ class SpectralCoclusteringRecommender(BaseRecommender):
             q_in_cid = q_arr[q_clusters == cid_int]
             members = self.cluster_members_.get(cid_int, np.empty(0, dtype=np.int64))
 
-            if members.size >= k + 1 and cid_int in self.cluster_weighted_norm_:
-                member_pos = np.searchsorted(members, q_in_cid)
+            if members.size == 0 or cid_int not in self.cluster_weighted_norm_:
+                fast_q = np.empty(0, dtype=np.int64)
+                fallback_q = q_in_cid
+            elif exclude_same_artist and artist_arr is not None:
+                member_artist_counts: dict[object, int] = {}
+                for artist_val in artist_arr[members].tolist():
+                    member_artist_counts[artist_val] = member_artist_counts.get(artist_val, 0) + 1
+                local_eligible = np.array(
+                    [
+                        members.size - member_artist_counts.get(artist_arr[int(q)], 0)
+                        for q in q_in_cid
+                    ],
+                    dtype=np.int64,
+                )
+                fast_q = q_in_cid[local_eligible >= k_int]
+                fallback_q = q_in_cid[local_eligible < k_int]
+            else:
+                local_eligible = np.full(q_in_cid.size, members.size - 1, dtype=np.int64)
+                fast_q = q_in_cid[local_eligible >= k_int]
+                fallback_q = q_in_cid[local_eligible < k_int]
+
+            if fast_q.size > 0:
+                member_pos = np.searchsorted(members, fast_q)
                 C_norm = self.cluster_weighted_norm_[cid_int]
                 Q_norm = C_norm[member_pos]
-                try:
-                    batch_recs = _top_k_cosine_from_normalized(
-                        Q_norm=Q_norm,
-                        C_norm=C_norm,
-                        cand_indices=members,
-                        query_indices=q_in_cid,
-                        k=k,
-                        artist_ids=artist_ids,
-                        exclude_same_artist=exclude_same_artist,
-                    )
-                    recommendations.update(batch_recs)
-                    continue
-                except ValueError:
-                    pass
+                batch_recs = _top_k_cosine_from_normalized(
+                    Q_norm=Q_norm,
+                    C_norm=C_norm,
+                    cand_indices=members,
+                    query_indices=fast_q,
+                    k=k_int,
+                    artist_ids=artist_arr,
+                    exclude_same_artist=exclude_same_artist,
+                )
+                recommendations.update(batch_recs)
 
-            for q_raw in q_in_cid:
+            for q_raw in fallback_q:
                 q = int(q_raw)
                 recommendations[q] = self._recommend_single_query_fallback(
                     q=q,
                     q_cluster=cid_int,
-                    k=k,
-                    artist_ids=artist_ids,
+                    k=k_int,
+                    artist_ids=artist_arr,
                     exclude_same_artist=exclude_same_artist,
                 )
 

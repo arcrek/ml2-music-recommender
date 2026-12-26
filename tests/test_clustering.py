@@ -104,3 +104,54 @@ def test_recommend_before_fit_raises() -> None:
         model.get_labels()
     with pytest.raises(RuntimeError):
         model.recommend(np.array([0]))
+
+
+def test_ahc_recommend_validation_guards_and_insufficient_candidates() -> None:
+    X = np.arange(1, 17, dtype=np.float32).reshape(8, 2)
+    model = AgglomerativeRecommender(n_clusters=2, n_neighbors_conn=3).fit(X)
+
+    # Empty query array returns empty dict.
+    assert model.recommend(np.array([], dtype=np.int64), k=3) == {}
+    assert model.recommend(np.array([]), k=3) == {}
+
+    # Fewer than k eligible tracks across all clusters must raise ValueError.
+    with pytest.raises(ValueError, match="Fewer than k=10"):
+        model.recommend(np.array([0]), k=10)
+
+    # Negative / out-of-range / duplicate / non-integer / 2D query_indices must raise ValueError.
+    with pytest.raises(ValueError, match="query_indices must be in"):
+        model.recommend(np.array([-1]), k=3)
+    with pytest.raises(ValueError, match="query_indices must be in"):
+        model.recommend(np.array([8]), k=3)
+    with pytest.raises(ValueError, match="duplicates"):
+        model.recommend(np.array([0, 0]), k=1)
+    with pytest.raises(ValueError, match="integers"):
+        model.recommend(np.array([0.5]), k=1)
+    with pytest.raises(ValueError, match="integers"):
+        model.recommend(np.array([True]), k=1)
+    with pytest.raises(ValueError, match="1D"):
+        model.recommend(np.array([[0, 1]]), k=1)
+
+    # Non-positive or boolean k must raise ValueError.
+    with pytest.raises(ValueError, match="positive integer"):
+        model.recommend(np.array([0]), k=0)
+    with pytest.raises(ValueError, match="positive integer"):
+        model.recommend(np.array([0]), k=-2)
+    with pytest.raises(ValueError, match="positive integer"):
+        model.recommend(np.array([0]), k=True)  # type: ignore[arg-type]
+
+    # artist_ids mismatch with exclude_same_artist=True must raise ValueError.
+    with pytest.raises(ValueError, match="artist_ids length"):
+        model.recommend(
+            np.array([0]),
+            k=1,
+            artist_ids=np.arange(4, dtype=np.int64),
+            exclude_same_artist=True,
+        )
+
+    # All tracks sharing the same artist with exclude_same_artist=True must raise ValueError.
+    same_artist = np.zeros(8, dtype=np.int64)
+    with pytest.raises(ValueError, match="Fewer than k=1"):
+        model.recommend(
+            np.array([0]), k=1, artist_ids=same_artist, exclude_same_artist=True
+        )

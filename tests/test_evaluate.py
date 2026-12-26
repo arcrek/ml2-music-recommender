@@ -15,7 +15,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.config import SEED, compute_file_hash
+from src.config import RESULTS_DIR, SEED, compute_file_hash
 from src.evaluate import (
     EVAL_COLUMNS,
     _compute_external_metrics,
@@ -24,6 +24,7 @@ from src.evaluate import (
     evaluate_predictions,
     load_best_config,
     save_best_config,
+    select_best_pareto,
 )
 from src.models.base import (
     EXPECTED_PROCESSED_ARTIFACTS,
@@ -494,6 +495,163 @@ def test_save_and_load_best_config_roundtrip_and_validation(tmp_path: Path) -> N
     # Missing file on load
     with pytest.raises(FileNotFoundError):
         load_best_config(tmp_path / "does_not_exist.json")
+
+    # Boundary checks for val_genre_p10 in [0, 1] and val_query_ms >= 0 (Issue #9)
+    boundary_zero = {
+        "m": {
+            "feature_set": "pca",
+            "params": {},
+            "val_genre_p10": 0.0,
+            "val_query_ms": 0.0,
+        }
+    }
+    boundary_one = {
+        "m": {
+            "feature_set": "std_full",
+            "params": {},
+            "val_genre_p10": 1.0,
+            "val_query_ms": 0.25,
+        }
+    }
+    save_best_config(cfg_path, boundary_zero)
+    assert load_best_config(cfg_path) == boundary_zero
+    save_best_config(cfg_path, boundary_one)
+    assert load_best_config(cfg_path) == boundary_one
+
+    for bad_p10 in (-1e-6, -0.1, 1.0 + 1e-6, 2):
+        bad_cfg = {
+            "m": {
+                "feature_set": "pca",
+                "params": {},
+                "val_genre_p10": bad_p10,
+                "val_query_ms": 0.1,
+            }
+        }
+        with pytest.raises(ValueError, match="val_genre_p10.*\\[0, 1\\]"):
+            save_best_config(cfg_path, bad_cfg)
+
+    for bad_ms in (-1e-6, -1):
+        bad_cfg = {
+            "m": {
+                "feature_set": "pca",
+                "params": {},
+                "val_genre_p10": 0.5,
+                "val_query_ms": bad_ms,
+            }
+        }
+        with pytest.raises(ValueError, match="val_query_ms.*>= 0"):
+            save_best_config(cfg_path, bad_cfg)
+
+    # Committed results/best_*.json files remain valid under the stricter bounds.
+    for committed_name in ("best_clustering.json", "best_biclustering.json"):
+        committed_path = RESULTS_DIR / committed_name
+        if committed_path.is_file():
+            loaded_committed = load_best_config(committed_path)
+            assert loaded_committed
+
+
+def test_select_best_pareto_strict_bounds_and_no_overwrite(tmp_path: Path) -> None:
+    """select_best_pareto raises before overwriting config when valid Pareto set is empty."""
+    baseline_ms = {"std_full": 0.40}
+
+    # Case 1 (Issue #10 repro): baseline 0.4ms -> ceiling 0.1ms; all rows >0.1ms or coverage <0.30.
+    invalid_df = pd.DataFrame(
+        [
+            {
+                "model": "agglomerative_ward",
+                "feature_set": "std_full",
+                "n_clusters": 8,
+                "query_ms_per_track": 0.15,
+                "coverage@10": 0.35,
+                "artist_excl_genre_p10": 0.50,
+                "genre_precision@10": 0.55,
+            },
+            {
+                "model": "agglomerative_ward",
+                "feature_set": "std_full",
+                "n_clusters": 16,
+                "query_ms_per_track": 0.05,
+                "coverage@10": 0.25,
+                "artist_excl_genre_p10": 0.52,
+                "genre_precision@10": 0.56,
+            },
+        ]
+    )
+
+    existing_path = tmp_path / "best_clustering.json"
+    sentinel_cfg = {
+        "agglomerative": {
+            "feature_set": "std_full",
+            "params": {"n_clusters": 8},
+            "val_genre_p10": 0.5,
+            "val_query_ms": 0.05,
+        }
+    }
+    save_best_config(existing_path, sentinel_cfg)
+    before_text = existing_path.read_text(encoding="utf-8")
+
+    with pytest.raises(
+        ValueError,
+        match="No Pareto-valid configuration.*agglomerative_ward.*0.25.*0.30",
+    ):
+        row = select_best_pareto(invalid_df, ["agglomerative_ward"], baseline_ms)
+        save_best_config(
+            existing_path,
+            {
+                "agglomerative": {
+                    "feature_set": row["feature_set"],
+                    "params": {},
+                    "val_genre_p10": float(row["genre_precision@10"]),
+                    "val_query_ms": float(row["query_ms_per_track"]),
+                }
+            },
+        )
+
+    # Existing config file must remain untouched.
+    assert existing_path.read_text(encoding="utf-8") == before_text
+
+    # Case 2: Valid rows exist -> selects highest artist_excl_genre_p10 inside Pareto bounds.
+    valid_df = pd.concat(
+        [
+            invalid_df,
+            pd.DataFrame(
+                [
+                    {
+                        "model": "agglomerative_ward",
+                        "feature_set": "std_full",
+                        "n_clusters": 24,
+                        "query_ms_per_track": 0.08,
+                        "coverage@10": 0.35,
+                        "artist_excl_genre_p10": 0.48,
+                        "genre_precision@10": 0.52,
+                    },
+                    {
+                        "model": "agglomerative_ward",
+                        "feature_set": "std_full",
+                        "n_clusters": 36,
+                        "query_ms_per_track": 0.06,
+                        "coverage@10": 0.31,
+                        "artist_excl_genre_p10": 0.48,
+                        "genre_precision@10": 0.52,
+                    },
+                ]
+            ),
+        ],
+        ignore_index=True,
+    )
+    best = select_best_pareto(valid_df, ["agglomerative_ward"], baseline_ms)
+    # Tie on precision -> faster query_ms_per_track wins (n_clusters=36 at 0.06ms < 0.08ms).
+    assert int(best["n_clusters"]) == 36
+    assert float(best["query_ms_per_track"]) <= 0.10
+    assert float(best["coverage@10"]) >= 0.30
+
+    # Invalid baseline_ms / missing model / missing feature_set are rejected.
+    with pytest.raises(ValueError, match="No validation rows"):
+        select_best_pareto(valid_df, ["nonexistent"], baseline_ms)
+    with pytest.raises(ValueError, match="Missing baseline latency"):
+        select_best_pareto(valid_df, ["agglomerative_ward"], {})
+    with pytest.raises(ValueError, match="finite and > 0"):
+        select_best_pareto(valid_df, ["agglomerative_ward"], {"std_full": 0.0})
 
 
 def test_verify_data_manifest_pass_and_tamper_checks(tmp_path: Path) -> None:

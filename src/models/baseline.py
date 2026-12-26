@@ -14,6 +14,7 @@ from src.models.base import (
     BaseRecommender,
     _l2_normalize_rows,
     _top_k_cosine_from_normalized,
+    _validate_recommend_inputs,
     verify_data_manifest,
 )
 
@@ -54,22 +55,22 @@ class CosineKNNBaseline(BaseRecommender):
         if self._X_norm is None or self._all_indices is None:
             raise RuntimeError("CosineKNNBaseline must be fitted before calling recommend().")
 
-        q_idx = np.asarray(query_indices, dtype=np.int64)
-        if q_idx.ndim != 1:
-            raise ValueError("query_indices must be a 1D array.")
-        if len(q_idx) == 0:
+        q_idx, k_int = _validate_recommend_inputs(
+            n_tracks=self._X_norm.shape[0],
+            query_indices=query_indices,
+            k=k,
+            artist_ids=artist_ids,
+            exclude_same_artist=exclude_same_artist,
+        )
+        if q_idx.size == 0:
             return {}
-        if np.any(q_idx < 0) or np.any(q_idx >= self._X_norm.shape[0]):
-            raise ValueError(
-                f"query_indices must be in [0, {self._X_norm.shape[0]})."
-            )
 
         return _top_k_cosine_from_normalized(
             Q_norm=self._X_norm[q_idx],
             C_norm=self._X_norm,
             cand_indices=self._all_indices,
             query_indices=q_idx,
-            k=k,
+            k=k_int,
             artist_ids=artist_ids,
             exclude_same_artist=exclude_same_artist,
             batch_size=self.batch_size,

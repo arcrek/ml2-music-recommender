@@ -6,7 +6,11 @@ import numpy as np
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.neighbors import kneighbors_graph
 
-from src.models.base import BaseRecommender, _top_k_cosine_from_normalized
+from src.models.base import (
+    BaseRecommender,
+    _top_k_cosine_from_normalized,
+    _validate_recommend_inputs,
+)
 
 
 def _l2_normalize_rows(X: np.ndarray) -> np.ndarray:
@@ -73,6 +77,12 @@ def _recommend_single_query_fallback(
         if len(selected) >= k:
             break
 
+    if len(selected) < k:
+        raise ValueError(
+            f"Fewer than k={k} eligible candidates remain for query {q} "
+            f"(found {len(selected)})."
+        )
+
     return selected[:k]
 
 
@@ -86,13 +96,18 @@ def _recommend_within_cluster(
     exclude_same_artist: bool = False,
 ) -> dict[int, list[int]]:
     """Recommend Top-k tracks within query's cluster using batched cosine search with fallback."""
-    if exclude_same_artist and artist_ids is None:
-        raise ValueError("artist_ids must be provided when exclude_same_artist=True")
-
-    q_arr = np.asarray(query_indices, dtype=np.int64)
+    n_tracks = X_norm.shape[0]
+    q_arr, k_int = _validate_recommend_inputs(
+        n_tracks=n_tracks,
+        query_indices=query_indices,
+        k=k,
+        artist_ids=artist_ids,
+        exclude_same_artist=exclude_same_artist,
+    )
     if q_arr.size == 0:
         return {}
 
+    artist_arr = np.asarray(artist_ids) if (exclude_same_artist and artist_ids is not None) else None
     n_clusters = centroids.shape[0]
     cluster_members: dict[int, np.ndarray] = {
         cid: np.flatnonzero(labels == cid) for cid in range(n_clusters)
@@ -105,23 +120,41 @@ def _recommend_within_cluster(
         q_in_cid = q_arr[q_clusters == cid_int]
         members = cluster_members.get(cid_int, np.empty(0, dtype=np.int64))
 
-        if members.size >= k + 1:
-            try:
-                batch_recs = _top_k_cosine_from_normalized(
-                    Q_norm=X_norm[q_in_cid],
-                    C_norm=X_norm[members],
-                    cand_indices=members,
-                    query_indices=q_in_cid,
-                    k=k,
-                    artist_ids=artist_ids,
-                    exclude_same_artist=exclude_same_artist,
-                )
-                recommendations.update(batch_recs)
-                continue
-            except ValueError:
-                pass
+        if members.size == 0:
+            fast_q = np.empty(0, dtype=np.int64)
+            fallback_q = q_in_cid
+        elif exclude_same_artist and artist_arr is not None:
+            member_artist_counts: dict[object, int] = {}
+            for artist_val in artist_arr[members].tolist():
+                member_artist_counts[artist_val] = member_artist_counts.get(artist_val, 0) + 1
+            local_eligible = np.array(
+                [members.size - member_artist_counts.get(artist_arr[int(q)], 0) for q in q_in_cid],
+                dtype=np.int64,
+            )
+            fast_q = q_in_cid[local_eligible >= k_int]
+            fallback_q = q_in_cid[local_eligible < k_int]
+        else:
+            pos = np.searchsorted(members, q_in_cid)
+            in_members = (pos < members.size) & (
+                members[np.minimum(pos, members.size - 1)] == q_in_cid
+            )
+            local_eligible = members.size - in_members.astype(np.int64)
+            fast_q = q_in_cid[local_eligible >= k_int]
+            fallback_q = q_in_cid[local_eligible < k_int]
 
-        for q_raw in q_in_cid:
+        if fast_q.size > 0:
+            batch_recs = _top_k_cosine_from_normalized(
+                Q_norm=X_norm[fast_q],
+                C_norm=X_norm[members],
+                cand_indices=members,
+                query_indices=fast_q,
+                k=k_int,
+                artist_ids=artist_arr,
+                exclude_same_artist=exclude_same_artist,
+            )
+            recommendations.update(batch_recs)
+
+        for q_raw in fallback_q:
             q = int(q_raw)
             recommendations[q] = _recommend_single_query_fallback(
                 X_norm=X_norm,
@@ -129,8 +162,8 @@ def _recommend_within_cluster(
                 centroids=centroids,
                 q=q,
                 q_cluster=cid_int,
-                k=k,
-                artist_ids=artist_ids,
+                k=k_int,
+                artist_ids=artist_arr,
                 exclude_same_artist=exclude_same_artist,
             )
 
@@ -200,7 +233,7 @@ class AgglomerativeRecommender(BaseRecommender):
             X_norm=self.X_norm_,
             labels=self.labels_,
             centroids=self.centroids_,
-            query_indices=np.asarray(query_indices, dtype=np.int64),
+            query_indices=query_indices,
             k=k,
             artist_ids=artist_ids,
             exclude_same_artist=exclude_same_artist,

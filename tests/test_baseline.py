@@ -172,6 +172,66 @@ def test_cosine_knn_exclude_same_artist_and_batch_invariance() -> None:
         )
 
 
+@pytest.mark.parametrize("exclude_same_artist", [False, True])
+def test_cosine_knn_batch_invariance_near_ties_rank_10_11(exclude_same_artist: bool) -> None:
+    """Near-collinear clones and rank 10-11 near-ties stay identical across all batch sizes."""
+    rng = np.random.default_rng(SEED)
+    n_tracks = 40
+    dim = 16
+    X = np.zeros((n_tracks, dim), dtype=np.float32)
+
+    base = rng.normal(size=dim).astype(np.float32)
+    base /= np.linalg.norm(base)
+    ortho = rng.normal(size=dim).astype(np.float32)
+    ortho -= float(np.dot(ortho, base)) * base
+    ortho /= np.linalg.norm(ortho)
+
+    X[0] = base
+    # Tracks 1..9: strictly closer to query 0 (same artist for track 1 to test exclusion shift)
+    for rank_i in range(1, 10):
+        theta = 0.02 * rank_i
+        X[rank_i] = np.float32(np.cos(theta)) * base + np.float32(np.sin(theta)) * ortho
+
+    # Tracks 10, 11, 12, 13: near-tied around the rank 10-11 boundary (with slight scale variance)
+    boundary_theta = 0.30
+    boundary_vec = (
+        np.float32(np.cos(boundary_theta)) * base
+        + np.float32(np.sin(boundary_theta)) * ortho
+    )
+    X[10] = boundary_vec * np.float32(1.01)
+    X[11] = boundary_vec * np.float32(0.99)
+    X[12] = boundary_vec * np.float32(1.02)
+    X[13] = boundary_vec * np.float32(0.98)
+
+    # Remaining tracks: lower similarity background
+    for idx in range(14, n_tracks):
+        theta = 0.50 + 0.03 * (idx - 14)
+        X[idx] = np.float32(np.cos(theta)) * base + np.float32(np.sin(theta)) * ortho
+
+    artist_ids = np.arange(n_tracks, dtype=np.int64)
+    # Force track 1 to share query 0's artist so exclude_same_artist shifts rank 10-11 boundary
+    artist_ids[1] = artist_ids[0]
+    queries = np.array([0, 3, 10, 15, 25, 39], dtype=np.int64)
+
+    batch_sizes = (1, 2, 3, 5, 7, 256)
+    outputs = [
+        CosineKNNBaseline(batch_size=bs)
+        .fit(X)
+        .recommend(
+            queries,
+            k=10,
+            artist_ids=artist_ids,
+            exclude_same_artist=exclude_same_artist,
+        )
+        for bs in batch_sizes
+    ]
+    for bs, out in zip(batch_sizes[1:], outputs[1:]):
+        assert out == outputs[0], f"Batch invariance violated for batch_size={bs}"
+        if exclude_same_artist:
+            assert 1 not in out[0]
+            assert all(artist_ids[r] != artist_ids[0] for r in out[0])
+
+
 def test_evaluate_model_with_cosine_knn_baseline() -> None:
     """evaluate_model produces NaN for Internal/External and finite values for RecSys metrics."""
     rng = np.random.default_rng(SEED)

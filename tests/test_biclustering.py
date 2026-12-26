@@ -137,3 +137,31 @@ def test_spectral_echonest8_ablation_and_npz_export(tmp_path) -> None:
     loaded = np.load(out_npz, allow_pickle=False)
     assert loaded["coclust_row_labels"].shape == (80,)
     assert loaded["coclust_col_labels"].shape == (8,)
+
+
+def test_spectral_recommend_validation_guards_and_insufficient_candidates() -> None:
+    X = np.arange(1, 17, dtype=np.float32).reshape(8, 2)
+    model = SpectralCoclusteringRecommender(n_clusters=2, random_state=42).fit(X)
+
+    assert model.recommend(np.array([], dtype=np.int64), k=3) == {}
+
+    with pytest.raises(ValueError, match="Fewer than k=10"):
+        model.recommend(np.array([0]), k=10)
+    with pytest.raises(ValueError, match="query_indices must be in"):
+        model.recommend(np.array([-1]), k=3)
+    with pytest.raises(ValueError, match="query_indices must be in"):
+        model.recommend(np.array([8]), k=3)
+    with pytest.raises(ValueError, match="duplicates"):
+        model.recommend(np.array([0, 0]), k=1)
+    with pytest.raises(ValueError, match="integers"):
+        model.recommend(np.array([0.5]), k=1)
+    with pytest.raises(ValueError, match="positive integer"):
+        model.recommend(np.array([0]), k=0)
+    with pytest.raises(ValueError, match="positive integer"):
+        model.recommend(np.array([0]), k=True)  # type: ignore[arg-type]
+
+    same_artist = np.zeros(8, dtype=np.int64)
+    with pytest.raises(ValueError, match="Fewer than k=1"):
+        model.recommend(
+            np.array([0]), k=1, artist_ids=same_artist, exclude_same_artist=True
+        )

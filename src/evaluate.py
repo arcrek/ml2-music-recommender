@@ -459,6 +459,17 @@ def _validate_best_configs(configs: dict[str, Any]) -> dict[str, dict[str, Any]]
                 raise ValueError(f"'{num_key}' for '{model_key}' must be finite, got {val!r}.")
             numeric_values[num_key] = fval
 
+        if not (0.0 <= numeric_values["val_genre_p10"] <= 1.0):
+            raise ValueError(
+                f"'val_genre_p10' for '{model_key}' must be in [0, 1], "
+                f"got {numeric_values['val_genre_p10']!r}."
+            )
+        if numeric_values["val_query_ms"] < 0.0:
+            raise ValueError(
+                f"'val_query_ms' for '{model_key}' must be >= 0, "
+                f"got {numeric_values['val_query_ms']!r}."
+            )
+
         validated[model_key] = {
             "feature_set": feature_set,
             "params": params,
@@ -467,6 +478,105 @@ def _validate_best_configs(configs: dict[str, Any]) -> dict[str, dict[str, Any]]
         }
 
     return validated
+
+
+def select_best_pareto(
+    df: pd.DataFrame,
+    model_names: list[str],
+    baseline_ms: dict[str, float],
+    latency_ratio: float = 0.25,
+    min_coverage: float = 0.30,
+) -> pd.Series:
+    """Select best validation config strictly within Pareto latency & coverage bounds.
+
+    Raises ValueError before any best_*.json overwrite if no candidate satisfies both
+    query_ms_per_track <= latency_ratio * baseline_ms[feature_set] and
+    coverage@10 >= min_coverage.
+    """
+    if (
+        isinstance(latency_ratio, bool)
+        or not isinstance(latency_ratio, (int, float, np.number))
+        or not math.isfinite(float(latency_ratio))
+        or float(latency_ratio) <= 0.0
+    ):
+        raise ValueError(f"latency_ratio must be finite and > 0, got {latency_ratio!r}.")
+    if (
+        isinstance(min_coverage, bool)
+        or not isinstance(min_coverage, (int, float, np.number))
+        or not math.isfinite(float(min_coverage))
+        or not (0.0 <= float(min_coverage) <= 1.0)
+    ):
+        raise ValueError(f"min_coverage must be finite and in [0, 1], got {min_coverage!r}.")
+    if not model_names:
+        raise ValueError("model_names must be a non-empty sequence.")
+
+    required_cols = {
+        "model",
+        "feature_set",
+        "query_ms_per_track",
+        "coverage@10",
+        "artist_excl_genre_p10",
+        "genre_precision@10",
+    }
+    missing_cols = sorted(required_cols - set(df.columns))
+    if missing_cols:
+        raise ValueError(f"Validation table is missing required columns: {missing_cols}.")
+
+    sub = df[df["model"].isin(model_names)].copy()
+    if sub.empty:
+        raise ValueError(f"No validation rows found for model(s) {model_names}.")
+
+    feature_sets = sorted(set(sub["feature_set"].astype(str)))
+    missing_fs = [fs for fs in feature_sets if fs not in baseline_ms]
+    if missing_fs:
+        raise ValueError(f"Missing baseline latency for feature_set(s): {missing_fs}.")
+
+    ceilings: dict[str, float] = {}
+    for fs in feature_sets:
+        base_val = baseline_ms[fs]
+        if (
+            isinstance(base_val, bool)
+            or not isinstance(base_val, (int, float, np.number))
+            or not math.isfinite(float(base_val))
+            or float(base_val) <= 0.0
+        ):
+            raise ValueError(
+                f"baseline_ms[{fs!r}] must be finite and > 0, got {base_val!r}."
+            )
+        ceilings[fs] = float(latency_ratio) * float(base_val)
+
+    sub["latency_ceiling_ms"] = sub["feature_set"].astype(str).map(ceilings)
+    latency_vals = pd.to_numeric(sub["query_ms_per_track"], errors="coerce")
+    coverage_vals = pd.to_numeric(sub["coverage@10"], errors="coerce")
+    artist_p10_vals = pd.to_numeric(sub["artist_excl_genre_p10"], errors="coerce")
+    genre_p10_vals = pd.to_numeric(sub["genre_precision@10"], errors="coerce")
+
+    finite_mask = (
+        np.isfinite(latency_vals)
+        & np.isfinite(coverage_vals)
+        & np.isfinite(artist_p10_vals)
+        & np.isfinite(genre_p10_vals)
+    )
+    valid = sub[
+        finite_mask
+        & (latency_vals <= sub["latency_ceiling_ms"])
+        & (coverage_vals >= float(min_coverage))
+    ]
+    if valid.empty:
+        rounded_ceilings = {fs: round(val, 6) for fs, val in ceilings.items()}
+        min_ms = float(latency_vals[np.isfinite(latency_vals)].min()) if np.any(np.isfinite(latency_vals)) else float("nan")
+        max_cov = float(coverage_vals[np.isfinite(coverage_vals)].max()) if np.any(np.isfinite(coverage_vals)) else float("nan")
+        raise ValueError(
+            f"No Pareto-valid configuration found for model(s) {model_names}: "
+            f"require query_ms_per_track <= {float(latency_ratio):.2f} * baseline_ms ({rounded_ceilings}) "
+            f"and coverage@10 >= {float(min_coverage):.2f} "
+            f"(observed min query_ms={min_ms:.6f}, max coverage@10={max_cov:.4f})."
+        )
+
+    return valid.sort_values(
+        by=["artist_excl_genre_p10", "genre_precision@10", "query_ms_per_track"],
+        ascending=[False, False, True],
+    ).iloc[0]
 
 
 def save_best_config(path: Path | str, configs: dict[str, dict[str, Any]]) -> Path:
