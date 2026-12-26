@@ -1,12 +1,12 @@
 {
   "spectral_coclustering": {
-    "feature_set": "bi_minmax",
+    "feature_set": "minmax",
     "params": {
       "n_clusters": 12,
       "n_init": 10,
       "random_state": 42
     },
-    "val_genre_p10": 0.6633182844243792,
-    "val_query_ms": 0.0231761500974129
+    "val_genre_p10": 0.6500000000000001,
+    "val_artist_excl_p10": 0.618510158013544
   }
 }
