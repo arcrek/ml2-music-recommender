@@ -145,10 +145,7 @@ def recommend_within_clusters(
     artist_arr = np.asarray(artist_ids) if (exclude_same_artist and artist_ids is not None) else None
     non_empty = [int(c) for c in np.unique(labels)]
     members_by_cluster = {c: np.flatnonzero(labels == c).astype(np.int64) for c in non_empty}
-    centroids = {
-        c: l2_normalize_rows(X_norm[members_by_cluster[c]].mean(axis=0, keepdims=True))[0]
-        for c in non_empty
-    }
+    centroids: dict[int, np.ndarray] | None = None
 
     recommendations: dict[int, list[int]] = {}
     q_clusters = labels[q_arr]
@@ -183,7 +180,14 @@ def recommend_within_clusters(
                 )
             )
 
+        if fallback_q.size > 0 and centroids is None:
+            centroids = {
+                c: l2_normalize_rows(X_norm[members_by_cluster[c]].mean(axis=0, keepdims=True))[0]
+                for c in non_empty
+            }
+
         for q in fallback_q.tolist():
+            assert centroids is not None
             q_vec = X_norm[q]
             others = [c for c in non_empty if c != cid_int]
             if others:
