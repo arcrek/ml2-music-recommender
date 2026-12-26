@@ -31,11 +31,9 @@ STREAMLINED_FIGURES: tuple[str, ...] = (
 )
 
 LABEL_MAP: dict[tuple[str, str], str] = {
-    ("cosine_knn", "std_full"): "Cosine KNN (std_full, 421d)",
-    ("cosine_knn", "pca"): "Cosine KNN (PCA-141, 90%)",
-    ("cosine_knn", "bi_minmax"): "Cosine KNN (bi_minmax, 155d)",
-    ("agglomerative", "std_full"): "1-Way AHC Ward (k=8)",
-    ("spectral_coclustering", "bi_minmax"): "2-Way Spectral Co-clustering (k=16)",
+    ("cosine_knn", "std_full"): "Baseline: Cosine KNN",
+    ("agglomerative", "std_full"): "1-Way: AHC Ward (k=8)",
+    ("spectral_coclustering", "bi_minmax"): "2-Way: Spectral Co-clustering (k=16)",
 }
 
 FAMILY_COLORS: dict[str, str] = {
@@ -63,9 +61,9 @@ def plot_test_model_comparison(overall_df: pd.DataFrame, out_path: Path) -> Path
         for _, r in plot_df.iterrows()
     ]
 
-    fig, ax = plt.subplots(figsize=(9.8, 4.4))
+    fig, ax = plt.subplots(figsize=(9.4, 3.6))
     y = np.arange(len(plot_df))
-    h = 0.36
+    h = 0.34
 
     ax.barh(
         y - h / 2,
@@ -99,12 +97,12 @@ def plot_test_model_comparison(overall_df: pd.DataFrame, out_path: Path) -> Path
         Patch(
             facecolor=FAMILY_COLORS["baseline"],
             alpha=0.92,
-            label="Baseline KNN — Standard P@10",
+            label="Baseline (Cosine KNN) — Standard P@10",
         ),
         Patch(
             facecolor=FAMILY_COLORS["one_way_clustering"],
             alpha=0.92,
-            label="1-Way AHC Ward (DM3) — Standard P@10",
+            label="1-Way Clustering (AHC Ward) — Standard P@10",
         ),
         Patch(
             facecolor=FAMILY_COLORS["biclustering"],
@@ -134,7 +132,7 @@ def plot_test_model_comparison(overall_df: pd.DataFrame, out_path: Path) -> Path
     ax.legend(
         handles=legend_handles,
         loc="upper center",
-        bbox_to_anchor=(0.5, -0.17),
+        bbox_to_anchor=(0.5, -0.22),
         ncol=2,
         fontsize=8.8,
         frameon=True,
