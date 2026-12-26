@@ -15,8 +15,9 @@ Bộ kết quả đánh giá thống nhất trên cùng **`155` đặc trưng â
 2. **2-Way Spectral Co-clustering (`k = 12`):** Nhờ phân rã **SVD + K-Means** (*DM3*), mô hình huấn luyện nhanh gấp **`3.4×`** so với AHC (`2.03s` vs `6.97s`), đạt độ cô đặc nội tại tốt nhất (`QE = 9.778`, `Davies-Bouldin = 3.499`), giữ được **99.2% độ chính xác khác nghệ sĩ của vét cạn KNN** (`54.92%` vs `55.36%`), truy vấn nhanh gấp **`3.6×`** và giải thích trực tiếp cấu trúc khối chéo **Cụm bài hát × Cụm đặc trưng âm thanh** qua độ lệch Z-score có dấu.
 3. **Ablation đặc trưng (`results/ablation_features.csv`):** Tích hợp `147` đặc trưng phổ/âm sắc `mean/std` của Librosa vào `8` đặc trưng EchoNest giúp tăng `Artist-Excluded P@10` thêm **`+8.0` đến `+8.5` điểm %** trên cả 3 mô hình (`46.5%–47.4%` → `54.9%–55.4%`).
 
-## Bốn biểu đồ 300-DPI thống nhất (`src/figures.py`)
+## Năm biểu đồ 300-DPI thống nhất (`src/figures.py`)
 1. `results/figures/fig1_test_model_comparison.png` — Đối sánh trực diện 3 mô hình trên tập Test (`Standard P@10`, `Artist-Excluded P@10`, `Query Latency`).
 2. `results/figures/fig2_k_sensitivity.png` — Đường cong quét Validation $k \in \{8, 12, 16, 24, 36, 48\}$ (cả hai mô hình phân cụm cùng đạt đỉnh tại `k = 12`).
 3. `results/figures/fig3_cocluster_heatmap.png` — Bản đồ nhiệt khối chéo `12 × 12` giữa Đồng cụm Bài hát và Đặc trưng âm thanh đặc trưng (Z-score).
 4. `results/figures/fig4_ablation_and_genres.png` — Ablation `8` EchoNest vs. `155` đặc trưng thống nhất và phân rã độ chính xác theo 12 thể loại FMA.
+5. `results/figures/fig5_ahc_dendrogram.png` — Cây phân cấp Ward Dendrogram cắt tại `k = 12` trên không gian `X_pca` (55 chiều) kèm thể loại ưu thế và độ tinh khiết từng cụm.

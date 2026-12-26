@@ -29,3 +29,7 @@ python -m src.run_final_eval
 python -m src.figures
 pytest -v
 ```
+
+## 3. Tài liệu tổng quan & Cheatsheet
+- [`docs/project-summary.md`](docs/project-summary.md) — Tóm tắt toàn diện về cấu trúc dataset, các lựa chọn kỹ thuật (*WHY*), ý tưởng cốt lõi của 3 phương pháp và kết quả đánh giá.
+- [`docs/cheatsheet.pdf`](docs/cheatsheet.pdf) (nguồn LaTeX: [`docs/cheatsheet.tex`](docs/cheatsheet.tex)) — Bản tóm tắt nhanh 1 trang (Cheatsheet PDF) phục vụ tra cứu và trình bày.

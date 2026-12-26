@@ -1,0 +1,337 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,top=4.5mm,bottom=4.5mm,left=5.5mm,right=5.5mm]{geometry}
+\usepackage[utf8]{inputenc}
+\newcommand{\vnchar}[1]{{\fontencoding{T5}\selectfont\symbol{#1}}}
+\IfFileExists{t5enc.def}{%
+  \usepackage[T5,T1]{fontenc}%
+}{%
+  \usepackage[T1]{fontenc}%
+  \makeatletter
+  \DeclareFontEncoding{T5}{}{}%
+  \DeclareFontSubstitution{T5}{qhv}{m}{n}%
+  \makeatother
+  \DeclareUnicodeCharacter{2013}{\vnchar{21}} \DeclareUnicodeCharacter{2014}{\vnchar{22}} \DeclareUnicodeCharacter{1EF6}{\vnchar{26}} \DeclareUnicodeCharacter{1EF7}{\vnchar{27}}
+  \DeclareUnicodeCharacter{1EF4}{\vnchar{28}} \DeclareUnicodeCharacter{1EF5}{\vnchar{29}} \DeclareUnicodeCharacter{0110}{\vnchar{30}} \DeclareUnicodeCharacter{0111}{\vnchar{31}}
+  \DeclareUnicodeCharacter{00C0}{\vnchar{128}} \DeclareUnicodeCharacter{00C1}{\vnchar{129}} \DeclareUnicodeCharacter{00C3}{\vnchar{130}} \DeclareUnicodeCharacter{1EA2}{\vnchar{131}}
+  \DeclareUnicodeCharacter{1EA0}{\vnchar{132}} \DeclareUnicodeCharacter{00C2}{\vnchar{133}} \DeclareUnicodeCharacter{1EA6}{\vnchar{134}} \DeclareUnicodeCharacter{1EA4}{\vnchar{135}}
+  \DeclareUnicodeCharacter{1EAA}{\vnchar{136}} \DeclareUnicodeCharacter{1EA8}{\vnchar{137}} \DeclareUnicodeCharacter{1EAC}{\vnchar{138}} \DeclareUnicodeCharacter{0102}{\vnchar{139}}
+  \DeclareUnicodeCharacter{1EB0}{\vnchar{140}} \DeclareUnicodeCharacter{1EAE}{\vnchar{141}} \DeclareUnicodeCharacter{1EB4}{\vnchar{142}} \DeclareUnicodeCharacter{1EB2}{\vnchar{143}}
+  \DeclareUnicodeCharacter{1EB6}{\vnchar{144}} \DeclareUnicodeCharacter{00C8}{\vnchar{145}} \DeclareUnicodeCharacter{00C9}{\vnchar{146}} \DeclareUnicodeCharacter{1EBC}{\vnchar{147}}
+  \DeclareUnicodeCharacter{1EBA}{\vnchar{148}} \DeclareUnicodeCharacter{1EB8}{\vnchar{149}} \DeclareUnicodeCharacter{00CA}{\vnchar{150}} \DeclareUnicodeCharacter{1EC0}{\vnchar{151}}
+  \DeclareUnicodeCharacter{1EBE}{\vnchar{152}} \DeclareUnicodeCharacter{1EC4}{\vnchar{153}} \DeclareUnicodeCharacter{1EC2}{\vnchar{154}} \DeclareUnicodeCharacter{1EC6}{\vnchar{155}}
+  \DeclareUnicodeCharacter{00CC}{\vnchar{156}} \DeclareUnicodeCharacter{00CD}{\vnchar{157}} \DeclareUnicodeCharacter{0128}{\vnchar{158}} \DeclareUnicodeCharacter{1EC8}{\vnchar{159}}
+  \DeclareUnicodeCharacter{00E0}{\vnchar{160}} \DeclareUnicodeCharacter{00E1}{\vnchar{161}} \DeclareUnicodeCharacter{00E3}{\vnchar{162}} \DeclareUnicodeCharacter{1EA3}{\vnchar{163}}
+  \DeclareUnicodeCharacter{1EA1}{\vnchar{164}} \DeclareUnicodeCharacter{00E2}{\vnchar{165}} \DeclareUnicodeCharacter{1EA7}{\vnchar{166}} \DeclareUnicodeCharacter{1EA5}{\vnchar{167}}
+  \DeclareUnicodeCharacter{1EAB}{\vnchar{168}} \DeclareUnicodeCharacter{1EA9}{\vnchar{169}} \DeclareUnicodeCharacter{1EAD}{\vnchar{170}} \DeclareUnicodeCharacter{0103}{\vnchar{171}}
+  \DeclareUnicodeCharacter{1EB1}{\vnchar{172}} \DeclareUnicodeCharacter{1EAF}{\vnchar{173}} \DeclareUnicodeCharacter{1EB5}{\vnchar{174}} \DeclareUnicodeCharacter{1EB3}{\vnchar{175}}
+  \DeclareUnicodeCharacter{1EB7}{\vnchar{176}} \DeclareUnicodeCharacter{00E8}{\vnchar{177}} \DeclareUnicodeCharacter{00E9}{\vnchar{178}} \DeclareUnicodeCharacter{1EBD}{\vnchar{179}}
+  \DeclareUnicodeCharacter{1EBB}{\vnchar{180}} \DeclareUnicodeCharacter{1EB9}{\vnchar{181}} \DeclareUnicodeCharacter{00EA}{\vnchar{182}} \DeclareUnicodeCharacter{1EC1}{\vnchar{183}}
+  \DeclareUnicodeCharacter{1EBF}{\vnchar{184}} \DeclareUnicodeCharacter{1EC5}{\vnchar{185}} \DeclareUnicodeCharacter{1EC3}{\vnchar{186}} \DeclareUnicodeCharacter{1EC7}{\vnchar{187}}
+  \DeclareUnicodeCharacter{00EC}{\vnchar{188}} \DeclareUnicodeCharacter{00ED}{\vnchar{189}} \DeclareUnicodeCharacter{0129}{\vnchar{190}} \DeclareUnicodeCharacter{1EC9}{\vnchar{191}}
+  \DeclareUnicodeCharacter{1ECA}{\vnchar{192}} \DeclareUnicodeCharacter{00D2}{\vnchar{193}} \DeclareUnicodeCharacter{00D3}{\vnchar{194}} \DeclareUnicodeCharacter{00D5}{\vnchar{195}}
+  \DeclareUnicodeCharacter{1ECE}{\vnchar{196}} \DeclareUnicodeCharacter{1ECC}{\vnchar{197}} \DeclareUnicodeCharacter{00D4}{\vnchar{198}} \DeclareUnicodeCharacter{1ED2}{\vnchar{199}}
+  \DeclareUnicodeCharacter{1ED0}{\vnchar{200}} \DeclareUnicodeCharacter{1ED6}{\vnchar{201}} \DeclareUnicodeCharacter{1ED4}{\vnchar{202}} \DeclareUnicodeCharacter{1ED8}{\vnchar{203}}
+  \DeclareUnicodeCharacter{01A0}{\vnchar{204}} \DeclareUnicodeCharacter{1EDC}{\vnchar{205}} \DeclareUnicodeCharacter{1EDA}{\vnchar{206}} \DeclareUnicodeCharacter{1EE0}{\vnchar{207}}
+  \DeclareUnicodeCharacter{1EDE}{\vnchar{208}} \DeclareUnicodeCharacter{1EE2}{\vnchar{209}} \DeclareUnicodeCharacter{00D9}{\vnchar{210}} \DeclareUnicodeCharacter{00DA}{\vnchar{211}}
+  \DeclareUnicodeCharacter{0168}{\vnchar{212}} \DeclareUnicodeCharacter{1EE6}{\vnchar{213}} \DeclareUnicodeCharacter{1EE4}{\vnchar{214}} \DeclareUnicodeCharacter{01AF}{\vnchar{215}}
+  \DeclareUnicodeCharacter{1EEA}{\vnchar{216}} \DeclareUnicodeCharacter{1EE8}{\vnchar{217}} \DeclareUnicodeCharacter{1EEE}{\vnchar{218}} \DeclareUnicodeCharacter{1EEC}{\vnchar{219}}
+  \DeclareUnicodeCharacter{1EF0}{\vnchar{220}} \DeclareUnicodeCharacter{1EF2}{\vnchar{221}} \DeclareUnicodeCharacter{00DD}{\vnchar{222}} \DeclareUnicodeCharacter{1EF8}{\vnchar{223}}
+  \DeclareUnicodeCharacter{1ECB}{\vnchar{224}} \DeclareUnicodeCharacter{00F2}{\vnchar{225}} \DeclareUnicodeCharacter{00F3}{\vnchar{226}} \DeclareUnicodeCharacter{00F5}{\vnchar{227}}
+  \DeclareUnicodeCharacter{1ECF}{\vnchar{228}} \DeclareUnicodeCharacter{1ECD}{\vnchar{229}} \DeclareUnicodeCharacter{00F4}{\vnchar{230}} \DeclareUnicodeCharacter{1ED3}{\vnchar{231}}
+  \DeclareUnicodeCharacter{1ED1}{\vnchar{232}} \DeclareUnicodeCharacter{1ED7}{\vnchar{233}} \DeclareUnicodeCharacter{1ED5}{\vnchar{234}} \DeclareUnicodeCharacter{1ED9}{\vnchar{235}}
+  \DeclareUnicodeCharacter{01A1}{\vnchar{236}} \DeclareUnicodeCharacter{1EDD}{\vnchar{237}} \DeclareUnicodeCharacter{1EDB}{\vnchar{238}} \DeclareUnicodeCharacter{1EE1}{\vnchar{239}}
+  \DeclareUnicodeCharacter{1EDF}{\vnchar{240}} \DeclareUnicodeCharacter{1EE3}{\vnchar{241}} \DeclareUnicodeCharacter{00F9}{\vnchar{242}} \DeclareUnicodeCharacter{00FA}{\vnchar{243}}
+  \DeclareUnicodeCharacter{0169}{\vnchar{244}} \DeclareUnicodeCharacter{1EE7}{\vnchar{245}} \DeclareUnicodeCharacter{1EE5}{\vnchar{246}} \DeclareUnicodeCharacter{01B0}{\vnchar{247}}
+  \DeclareUnicodeCharacter{1EEB}{\vnchar{248}} \DeclareUnicodeCharacter{1EE9}{\vnchar{249}} \DeclareUnicodeCharacter{1EEF}{\vnchar{250}} \DeclareUnicodeCharacter{1EED}{\vnchar{251}}
+  \DeclareUnicodeCharacter{1EF1}{\vnchar{252}} \DeclareUnicodeCharacter{1EF3}{\vnchar{253}} \DeclareUnicodeCharacter{00FD}{\vnchar{254}} \DeclareUnicodeCharacter{1EF9}{\vnchar{255}}
+}
+\input{glyphtounicode}
+  \pdfglyphtounicode{endash}{2013} \pdfglyphtounicode{emdash}{2014} \pdfglyphtounicode{Yhookabove}{1EF6} \pdfglyphtounicode{yhookabove}{1EF7}
+  \pdfglyphtounicode{Ydotbelow}{1EF4} \pdfglyphtounicode{ydotbelow}{1EF5} \pdfglyphtounicode{Dcroat}{0110} \pdfglyphtounicode{dcroat}{0111}
+  \pdfglyphtounicode{Agrave}{00C0} \pdfglyphtounicode{Aacute}{00C1} \pdfglyphtounicode{Atilde}{00C3} \pdfglyphtounicode{Ahookabove}{1EA2}
+  \pdfglyphtounicode{Adotbelow}{1EA0} \pdfglyphtounicode{Acircumflex}{00C2} \pdfglyphtounicode{Acircumflexgrave}{1EA6} \pdfglyphtounicode{Acircumflexacute}{1EA4}
+  \pdfglyphtounicode{Acircumflextilde}{1EAA} \pdfglyphtounicode{Acircumflexhookabove}{1EA8} \pdfglyphtounicode{Acircumflexdotbelow}{1EAC} \pdfglyphtounicode{Abreve}{0102}
+  \pdfglyphtounicode{Abrevegrave}{1EB0} \pdfglyphtounicode{Abreveacute}{1EAE} \pdfglyphtounicode{Abrevetilde}{1EB4} \pdfglyphtounicode{Abrevehookabove}{1EB2}
+  \pdfglyphtounicode{Abrevedotbelow}{1EB6} \pdfglyphtounicode{Egrave}{00C8} \pdfglyphtounicode{Eacute}{00C9} \pdfglyphtounicode{Etilde}{1EBC}
+  \pdfglyphtounicode{Ehookabove}{1EBA} \pdfglyphtounicode{Edotbelow}{1EB8} \pdfglyphtounicode{Ecircumflex}{00CA} \pdfglyphtounicode{Ecircumflexgrave}{1EC0}
+  \pdfglyphtounicode{Ecircumflexacute}{1EBE} \pdfglyphtounicode{Ecircumflextilde}{1EC4} \pdfglyphtounicode{Ecircumflexhookabove}{1EC2} \pdfglyphtounicode{Ecircumflexdotbelow}{1EC6}
+  \pdfglyphtounicode{Igrave}{00CC} \pdfglyphtounicode{Iacute}{00CD} \pdfglyphtounicode{Itilde}{0128} \pdfglyphtounicode{Ihookabove}{1EC8}
+  \pdfglyphtounicode{agrave}{00E0} \pdfglyphtounicode{aacute}{00E1} \pdfglyphtounicode{atilde}{00E3} \pdfglyphtounicode{ahookabove}{1EA3}
+  \pdfglyphtounicode{adotbelow}{1EA1} \pdfglyphtounicode{acircumflex}{00E2} \pdfglyphtounicode{acircumflexgrave}{1EA7} \pdfglyphtounicode{acircumflexacute}{1EA5}
+  \pdfglyphtounicode{acircumflextilde}{1EAB} \pdfglyphtounicode{acircumflexhookabove}{1EA9} \pdfglyphtounicode{acircumflexdotbelow}{1EAD} \pdfglyphtounicode{abreve}{0103}
+  \pdfglyphtounicode{abrevegrave}{1EB1} \pdfglyphtounicode{abreveacute}{1EAF} \pdfglyphtounicode{abrevetilde}{1EB5} \pdfglyphtounicode{abrevehookabove}{1EB3}
+  \pdfglyphtounicode{abrevedotbelow}{1EB7} \pdfglyphtounicode{egrave}{00E8} \pdfglyphtounicode{eacute}{00E9} \pdfglyphtounicode{etilde}{1EBD}
+  \pdfglyphtounicode{ehookabove}{1EBB} \pdfglyphtounicode{edotbelow}{1EB9} \pdfglyphtounicode{ecircumflex}{00EA} \pdfglyphtounicode{ecircumflexgrave}{1EC1}
+  \pdfglyphtounicode{ecircumflexacute}{1EBF} \pdfglyphtounicode{ecircumflextilde}{1EC5} \pdfglyphtounicode{ecircumflexhookabove}{1EC3} \pdfglyphtounicode{ecircumflexdotbelow}{1EC7}
+  \pdfglyphtounicode{igrave}{00EC} \pdfglyphtounicode{iacute}{00ED} \pdfglyphtounicode{itilde}{0129} \pdfglyphtounicode{ihookabove}{1EC9}
+  \pdfglyphtounicode{Idotbelow}{1ECA} \pdfglyphtounicode{Ograve}{00D2} \pdfglyphtounicode{Oacute}{00D3} \pdfglyphtounicode{Otilde}{00D5}
+  \pdfglyphtounicode{Ohookabove}{1ECE} \pdfglyphtounicode{Odotbelow}{1ECC} \pdfglyphtounicode{Ocircumflex}{00D4} \pdfglyphtounicode{Ocircumflexgrave}{1ED2}
+  \pdfglyphtounicode{Ocircumflexacute}{1ED0} \pdfglyphtounicode{Ocircumflextilde}{1ED6} \pdfglyphtounicode{Ocircumflexhookabove}{1ED4} \pdfglyphtounicode{Ocircumflexdotbelow}{1ED8}
+  \pdfglyphtounicode{Ohorn}{01A0} \pdfglyphtounicode{Ohorngrave}{1EDC} \pdfglyphtounicode{Ohornacute}{1EDA} \pdfglyphtounicode{Ohorntilde}{1EE0}
+  \pdfglyphtounicode{Ohornhookabove}{1EDE} \pdfglyphtounicode{Ohorndotbelow}{1EE2} \pdfglyphtounicode{Ugrave}{00D9} \pdfglyphtounicode{Uacute}{00DA}
+  \pdfglyphtounicode{Utilde}{0168} \pdfglyphtounicode{Uhookabove}{1EE6} \pdfglyphtounicode{Udotbelow}{1EE4} \pdfglyphtounicode{Uhorn}{01AF}
+  \pdfglyphtounicode{Uhorngrave}{1EEA} \pdfglyphtounicode{Uhornacute}{1EE8} \pdfglyphtounicode{Uhorntilde}{1EEE} \pdfglyphtounicode{Uhornhookabove}{1EEC}
+  \pdfglyphtounicode{Uhorndotbelow}{1EF0} \pdfglyphtounicode{Ygrave}{1EF2} \pdfglyphtounicode{Yacute}{00DD} \pdfglyphtounicode{Ytilde}{1EF8}
+  \pdfglyphtounicode{idotbelow}{1ECB} \pdfglyphtounicode{ograve}{00F2} \pdfglyphtounicode{oacute}{00F3} \pdfglyphtounicode{otilde}{00F5}
+  \pdfglyphtounicode{ohookabove}{1ECF} \pdfglyphtounicode{odotbelow}{1ECD} \pdfglyphtounicode{ocircumflex}{00F4} \pdfglyphtounicode{ocircumflexgrave}{1ED3}
+  \pdfglyphtounicode{ocircumflexacute}{1ED1} \pdfglyphtounicode{ocircumflextilde}{1ED7} \pdfglyphtounicode{ocircumflexhookabove}{1ED5} \pdfglyphtounicode{ocircumflexdotbelow}{1ED9}
+  \pdfglyphtounicode{ohorn}{01A1} \pdfglyphtounicode{ohorngrave}{1EDD} \pdfglyphtounicode{ohornacute}{1EDB} \pdfglyphtounicode{ohorntilde}{1EE1}
+  \pdfglyphtounicode{ohornhookabove}{1EDF} \pdfglyphtounicode{ohorndotbelow}{1EE3} \pdfglyphtounicode{ugrave}{00F9} \pdfglyphtounicode{uacute}{00FA}
+  \pdfglyphtounicode{utilde}{0169} \pdfglyphtounicode{uhookabove}{1EE7} \pdfglyphtounicode{udotbelow}{1EE5} \pdfglyphtounicode{uhorn}{01B0}
+  \pdfglyphtounicode{uhorngrave}{1EEB} \pdfglyphtounicode{uhornacute}{1EE9} \pdfglyphtounicode{uhorntilde}{1EEF} \pdfglyphtounicode{uhornhookabove}{1EED}
+  \pdfglyphtounicode{uhorndotbelow}{1EF1} \pdfglyphtounicode{ygrave}{1EF3} \pdfglyphtounicode{yacute}{00FD} \pdfglyphtounicode{ytilde}{1EF9}
+\pdfgentounicode=1
+\usepackage{lmodern}
+\usepackage[scale=0.94]{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\DeclareTextCommand{\textunderscore}{T5}{\char95}
+\AtBeginDocument{\fontencoding{T5}\selectfont}
+
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=NavyDark,
+  linkcolor=NavyDark,
+  unicode=true,
+  pdftitle={ML2 Cheatsheet - Content-Based Music Recommendation on FMA},
+  pdfauthor={ML2 Music Recommender}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Color Palette (aligned with src/figures.py)
+\definecolor{NavyDark}{HTML}{162B49}
+\definecolor{NavySoft}{HTML}{EDF2F8}
+\definecolor{BlueBase}{HTML}{336699}
+\definecolor{BlueSoft}{HTML}{EEF4FA}
+\definecolor{OrangeAHC}{HTML}{C85A08}
+\definecolor{OrangeSoft}{HTML}{FDF3EB}
+\definecolor{GreenBi}{HTML}{237032}
+\definecolor{GreenSoft}{HTML}{EEF7F0}
+\definecolor{SlateDark}{HTML}{2D3748}
+\definecolor{SlateSoft}{HTML}{F4F6F8}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+\definecolor{RowAlt}{HTML}{F8FAFC}
+
+% Compact list style
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.9pt,topsep=0.9pt,parsep=0pt,partopsep=0pt,label={\textcolor{NavyDark}{\tiny$\blacksquare$}}}
+
+% Reusable Cheatsheet Card style
+\tcbset{
+  cheatcard/.style 2 args={
+    enhanced,
+    colback=white,
+    colframe=#1,
+    colbacktitle=#1,
+    coltitle=white,
+    fonttitle=\bfseries\fontsize{7.9}{9.4}\selectfont,
+    fontupper=\fontsize{6.95}{8.35}\selectfont\setlength{\emergencystretch}{1.8em},
+    boxrule=0.65pt,
+    arc=1.5mm,
+    left=1.9mm,
+    right=1.9mm,
+    top=1.15mm,
+    bottom=1.15mm,
+    toptitle=0.85mm,
+    bottomtitle=0.75mm,
+    before skip=0pt,
+    after skip=1.5mm,
+    title={#2}
+  }
+}
+
+\newcommand{\pill}[2]{\tcbox[on line,boxsep=0pt,left=1.7mm,right=1.7mm,top=0.65mm,bottom=0.65mm,arc=1.1mm,boxrule=0.4pt,colback=#1,colframe=white!40!#1]{\textcolor{white}{\textbf{\fontsize{7.0}{8.2}\selectfont #2}}}}
+\newcommand{\code}[1]{{\fontencoding{T1}\ttfamily\textcolor{NavyDark}{#1}}}
+
+\begin{document}
+
+% ===================== TOP BANNER =====================
+\begin{tcolorbox}[
+  enhanced,
+  colback=NavyDark,
+  colframe=NavyDark,
+  arc=1.6mm,
+  boxrule=0pt,
+  left=2.8mm,right=2.8mm,top=1.35mm,bottom=1.35mm,
+  after skip=1.6mm
+]
+  \begin{minipage}[c]{0.56\textwidth}
+    {\textcolor{white}{\bfseries\fontsize{10.6}{12.2}\selectfont ML2 CHEATSHEET: Content-Based Music Recommendation trên FMA}}\\[0.8pt]
+    {\textcolor{NavySoft}{\fontsize{7.3}{8.7}\selectfont Đối sánh trực diện \textbf{Cosine KNN} $\cdot$ \textbf{1-Way Hierarchical Clustering (AHC)} $\cdot$ \textbf{2-Way Spectral Co-clustering} (Chuẩn bài giảng \textit{DM2 -- DM2.5 -- DM3})}}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.43\textwidth}
+    \raggedleft
+    \pill{BlueBase}{13,129 Bài hát $\cdot$ 2,876 Nghệ sĩ}\hspace{1.0mm}%
+    \pill{OrangeAHC}{155 Đặc trưng $\cdot$ PCA 55-D}\hspace{1.0mm}%
+    \pill{GreenBi}{12 Thể loại $\cdot$ $k^* = 12$}
+  \end{minipage}
+\end{tcolorbox}
+
+% ===================== 3-COLUMN GRID =====================
+\noindent
+% --------------------- COLUMN 1 ---------------------
+\begin{minipage}[t]{0.325\textwidth}\vspace{0pt}
+
+  \begin{tcolorbox}[cheatcard={NavyDark}{1. TỔNG QUAN DATASET \& CẤU TRÚC NHÃN (FMA)}]
+    \begin{itemize}
+      \item \textbf{Nguồn dữ liệu (\code{src/data\_prep.py}):} Lấy phần giao theo \code{track\_id} của 4 bảng \code{tracks.csv} $\cap$ \code{genres.csv} $\cap$ \code{echonest.csv} $\cap$ \code{features.csv} $\Rightarrow$ \textbf{13,129 bài hát} (\textbf{2,876} nghệ sĩ, \textbf{2,441} album).
+      \item \textbf{Metadata (\code{tracks\_meta.parquet}, 12 cột):} \code{row\_idx}, \code{track\_id}, \code{title}, \code{artist}, \code{artist\_id}, \code{album}, \code{listens}, \code{tempo} (BPM thô), \code{genre\_top}, \code{genres\_top\_all}, \code{is\_labeled}, \code{split}.
+      \item \textbf{Phân chia gốc tách nghệ sĩ 100\%:} \code{training} (\textbf{10,728}) $\cdot$ \code{validation} (\textbf{1,108} $\to$ \textbf{886} truy vấn đơn nhãn) $\cdot$ \code{test} (\textbf{1,293} $\to$ \textbf{849} truy vấn đơn nhãn).
+      \item \textbf{Cấu trúc nhãn thể loại 2 tầng (\textit{DM2 Data Integration}):}
+        \begin{itemize}
+          \item \textbf{9,355 bài đơn nhãn (71.25\%):} Thuộc đúng \textbf{12 class \code{genre\_top}} (lệch \textit{long-tail}):
+        \end{itemize}
+    \end{itemize}
+    \vspace{1.2pt}
+    {\renewcommand{\arraystretch}{1.06}
+    \setlength{\tabcolsep}{3.2pt}
+    \fontsize{6.95}{8.3}\selectfont
+    \begin{tabularx}{\linewidth}{@{}X r @{\hspace{6pt}} X r@{}}
+      \toprule
+      \textbf{Class (\code{genre\_top})} & \textbf{Số bài} & \textbf{Class (\code{genre\_top})} & \textbf{Số bài} \\
+      \midrule
+      \rowcolor{RowAlt} Rock & 3,892 & Classical & 265 \\
+      Electronic & 2,170 & Jazz & 241 \\
+      \rowcolor{RowAlt} Hip-Hop & 910 & International & 133 \\
+      Folk & 874 & Instrumental & 84 \\
+      \rowcolor{RowAlt} Old-Time / Historic & 357 & Blues & 66 \\
+      Pop & 346 & Experimental & 17 \\
+      \bottomrule
+    \end{tabularx}}
+    \vspace{1.6pt}
+    \begin{itemize}
+      \item \textbf{3,774 bài đa thể loại (28.75\%, \code{genre\_top = NaN}):} Tra ngược \code{genres\_all} lên cột \code{top\_level} của \code{genres.csv} để khôi phục \textbf{100\% nhãn gốc} vào \code{genres\_top\_all} (2,959 bài 2 nhãn; 756 bài 3 nhãn; 59 bài 4--5 nhãn; phủ đủ \textbf{16 gốc FMA} gồm thêm \textit{Country, Easy Listening, Soul-RnB, Spoken}).
+    \end{itemize}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[cheatcard={BlueBase}{2. ĐẶC TRƯNG ÂM THANH \& 3 MA TRẬN BIỂU DIỄN}]
+    \begin{itemize}
+      \item \textbf{156 cột thô = 8 EchoNest + 148 Librosa \code{mean/std} (\textit{DM3 Basic Stats}):}
+        \begin{itemize}
+          \item \textbf{EchoNest (8):} \code{acousticness}, \code{danceability}, \code{energy}, \code{instrumentalness}, \code{liveness}, \code{speechiness}, \code{tempo}, \code{valence}.
+          \item \textbf{Librosa \code{mean/std} (11 họ):} \code{mfcc} (40), \code{chroma\_cens/cqt/stft} ($24\times 3 = 72$), \code{spectral\_contrast} (14), \code{tonnetz} (12), \code{rmse} (2), \code{spectral\_bandwidth} (2), \code{spectral\_centroid} (2), \code{zcr} (2), \code{spectral\_rolloff} ($2 \to 1$).
+        \end{itemize}
+      \item \textbf{Chuỗi làm sạch 3 bước:} Clip ngoại lai phân vị \textbf{1\%--99\%} (\textit{DM2}) $\to$ lọc phương sai $\sigma = 0$ (\textit{DM2.5}, loại 0 cột) $\to$ lọc đa cộng tuyến $|r| > 0.95$ (\textit{DM2.5/DM3}, loại \code{spectral\_rolloff\_mean\_01}) $\Rightarrow$ \textbf{155 cột sạch dùng chung} (0\% rò rỉ nhãn).
+    \end{itemize}
+    \vspace{1.5pt}
+    {\renewcommand{\arraystretch}{1.12}
+    \setlength{\tabcolsep}{3pt}
+    \fontsize{6.95}{8.3}\selectfont
+    \begin{tabularx}{\linewidth}{@{}l l X@{}}
+      \toprule
+      \textbf{Ma trận} & \textbf{Kích thước} & \textbf{Biến đổi \& Mục đích toán học} \\
+      \midrule
+      \rowcolor{BlueSoft} \code{X\_std.npy} & $13{,}129\times 155$ & Z-score $(x-\mu)/\sigma$: cân bằng đơn vị cho \textbf{Cosine KNN}. \\
+      \rowcolor{OrangeSoft} \code{X\_pca.npy} & $13{,}129\times 55$ & \textbf{PCA giữ 90.24\%} phương sai: khử nhiễu đuôi cho \textbf{AHC Ward}. \\
+      \rowcolor{GreenSoft} \code{X\_minmax.npy} & $13{,}129\times 155$ & Scaling $[0,1]$ không âm: bắt buộc cho \textbf{Co-clustering}. \\
+      \bottomrule
+    \end{tabularx}}
+  \end{tcolorbox}
+
+\end{minipage}\hfill
+% --------------------- COLUMN 2 ---------------------
+\begin{minipage}[t]{0.327\textwidth}\vspace{0pt}
+
+  \begin{tcolorbox}[cheatcard={OrangeAHC}{3. BA PHƯƠNG PHÁP (METHODS) \& IDEA CỐT LÕI}]
+    \textbf{\textcolor{BlueBase}{[M1] Baseline: \code{CosineKNNBaseline}} (\code{X\_std}, 155-D --- \textit{DM2 Similarity})}
+    \begin{itemize}
+      \item \textbf{Idea:} Chuẩn hóa L2 từng hàng $\hat{\mathbf{x}}_i = \mathbf{x}_i / \|\mathbf{x}_i\|_2$, tính tích vô hướng Cosine $\mathbf{S} = \hat{\mathbf{Q}}\hat{\mathbf{X}}^\top$ vét cạn trên toàn bộ $13{,}129$ bài (\code{batch\_size=512}), rút Top-10 bằng \code{np.partition}.
+      \item \textbf{Bản chất:} Tìm kiếm toàn cục chính xác 100\% (không bị lỗi cắt biên cụm), nhưng độ phức tạp truy vấn tuyến tính theo toàn kho $\mathcal{O}(N\cdot D)$.
+    \end{itemize}
+    \vspace{2pt}
+    \textbf{\textcolor{OrangeAHC}{[M2] 1-Way Clustering: \code{AgglomerativeRecommender}} (\code{X\_pca}, 55-D, $k=12$)}
+    \begin{itemize}
+      \item \textbf{Idea:} Phân cụm \textbf{1 chiều (chỉ gom hàng --- bài hát)} tích tụ từ dưới lên (\textit{bottom-up AHC}). Liên kết \textbf{Ward} ở mỗi bước gộp cặp cụm $(A,B)$ làm tăng tổng bình phương sai số nội cụm (\textit{SSE}) ít nhất: $\;\Delta\text{SSE}(A,B) = \frac{|A|\cdot|B|}{|A|+|B|}\|\boldsymbol{\mu}_A - \boldsymbol{\mu}_B\|_2^2$.
+      \item \textbf{Bản chất:} Tạo các cụm cầu gọn, kích thước cân bằng trên không gian PCA đã khử nhiễu; khi gợi ý chỉ xét bài cùng cụm với $q$ (giảm tập ứng viên $\sim 12\times$ và lọc bỏ các lân cận nhiễu xuyên thể loại).
+    \end{itemize}
+    \vspace{2pt}
+    \textbf{\textcolor{GreenBi}{[M3] 2-Way Bi-clustering: \code{SpectralCoclusteringRecommender}} (\code{X\_minmax}, $k=12$)}
+    \begin{itemize}
+      \item \textbf{Idea (Dhillon 2001):} Mỗi dòng nhạc được định hình bởi \textbf{một tập con đặc trưng âm thanh đặc thù}. Xem $\mathbf{A}\in[0,1]^{N\times D}$ là đồ thị hai phía \textit{Bài hát $\times$ Đặc trưng}, giải bài toán cắt đồ thị chuẩn hóa (\textit{Normalized Cut}):
+        \begin{enumerate}[leftmargin=1.3em,itemsep=0.8pt,topsep=0.8pt,label=\textbf{\arabic*.}]
+          \item Chuẩn hóa bậc hai phía: $\mathbf{A}_n = \mathbf{R}^{-1/2}\mathbf{A}\mathbf{C}^{-1/2}$ (cộng $10^{-8}$ nếu hàng/cột tổng 0).
+          \item Phân rã \textbf{SVD} trên $\mathbf{A}_n$, trích vector kỳ dị trái \& phải nhúng cả bài hát lẫn đặc trưng vào chung không gian phổ $\lceil\log_2 k\rceil$ chiều.
+          \item Chạy \textbf{K-Means} đồng thời trên tọa độ hàng \& cột $\to$ tạo \textbf{khối chéo $12\times 12$} ghép trực tiếp cụm bài hát $c$ với cụm đặc trưng $c$.
+        \end{enumerate}
+      \item \textbf{Xếp hạng \& Giải thích:} Chuyển \code{X\_minmax} sang Z-score \code{X\_z\_} để xếp hạng Cosine có tâm 0 trong cụm; xuất hồ sơ giải thích cụm qua các cột có $|Z|$ lớn nhất.
+    \end{itemize}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[cheatcard={SlateDark}{4. LỰA CHỌN KỸ THUẬT \& PHƯƠNG ÁN ĐÃ BÁC BỎ (WHY)}]
+    \begin{itemize}
+      \item \textbf{Chống rò rỉ nghệ sĩ kép:} Cùng nghệ sĩ thường trùng giọng hát/mastering $\to$ vừa tách 100\% \code{artist\_id} giữa Val/Test, vừa chọn mô hình tối ưu theo \textbf{\code{Artist-Excluded P@10}} (\code{exclude\_same\_artist=True}).
+      \item \textbf{Chấm điểm đa nhãn (\code{Multi-Label P@10}):} Tính đúng khi \code{genre\_top(q)} $\in$ \code{genres\_top\_all(r)}, tránh phạt oan 3,774 bài pha trộn đa thể loại.
+      \item \textbf{Cosine \code{float64} chung \& Centroid Fallback:} M2 \& M3 dùng chung bộ xếp hạng L2-Cosine (tie-break ID tất định); nếu cụm thiếu $<10$ ứng viên hợp lệ $\to$ tự động mở rộng sang tâm cụm có Cosine gần nhất.
+      \item \textbf{Đã bác bỏ sau thực nghiệm:} Thống kê \code{skew/kurtosis} (nhiễu cực trị); AHC \code{average/cosine} (suy biến \textit{chaining} cụm khổng lồ); nhân trọng số khuếch đại cột tự chế trong M3 (co hẹp không gian đặc trưng, giảm tổng quát hóa).
+    \end{itemize}
+  \end{tcolorbox}
+
+\end{minipage}\hfill
+% --------------------- COLUMN 3 ---------------------
+\begin{minipage}[t]{0.327\textwidth}\vspace{0pt}
+
+  \begin{tcolorbox}[cheatcard={GreenBi}{5. ĐÁNH GIÁ 3 LỚP (DM3) \& KẾT QUẢ TEST (849 QUERIES)}]
+    \begin{itemize}
+      \item \textbf{3 lớp đo lường (\code{src/evaluate.py}):}
+        \begin{itemize}
+          \item \textbf{Internal} (trên \code{X\_pca} chung): \textit{Quantization Error} (\code{QE} $\downarrow$), \textit{Davies-Bouldin} (\code{DB} $\downarrow$).
+          \item \textbf{External} (9,355 bài đơn nhãn): \textit{Purity} ($\uparrow$), \textit{NMI} nhân ($\uparrow$), \textit{Rand}, \textit{Jaccard}, \textit{ARI} ($\uparrow$).
+          \item \textbf{RecSys} (Top-10): \textit{Genre P@10}, \textit{Artist-Excl P@10}, \textit{Coverage@10}, \textit{Fit (s)}, \textit{Latency (ms)}.
+        \end{itemize}
+      \item \textbf{Hội tụ tự nhiên trên Validation (886 queries):} Quét $k \in \{8,12,16,24,36,48\}$, \textbf{cả AHC và Co-clustering đều đạt đỉnh tại $k^* = 12$} (khớp 12 thể loại FMA).
+    \end{itemize}
+    \vspace{1.5pt}
+    {\renewcommand{\arraystretch}{1.12}
+    \setlength{\tabcolsep}{2.5pt}
+    \fontsize{6.65}{7.95}\selectfont
+    \begin{tabularx}{\linewidth}{@{}X r r r@{}}
+      \toprule
+      \textbf{Chỉ số đánh giá (Test)} & \textbf{KNN (155D)} & \textbf{1-Way AHC} & \textbf{2-Way Co-cl.} \\
+      \midrule
+      \rowcolor{RowAlt} Không gian / Số cụm $k^*$ & \code{std} / --- & \code{pca 55D} / 12 & \code{minmax} / 12 \\
+      Quantization Error (\code{QE} $\downarrow$) & --- & 9.967 & \textbf{9.778} \\
+      \rowcolor{RowAlt} Davies-Bouldin (\code{DB} $\downarrow$) & --- & 3.753 & \textbf{3.499} \\
+      Purity / Accuracy ($\uparrow$) & --- & \textbf{55.15\%} & 53.79\% \\
+      \rowcolor{RowAlt} NMI / ARI ($\uparrow$) & --- & \textbf{0.208 / 0.117} & 0.201 / 0.104 \\
+      Multi-Label Genre P@10 ($\uparrow$) & \textbf{60.20\%} & 59.60\% & 58.35\% \\
+      \rowcolor{GreenSoft} \textbf{Artist-Excluded P@10 ($\uparrow$)} & 55.36\% & \textbf{55.43\%} & 54.92\% \\
+      Catalog Coverage@10 ($\uparrow$) & 37.55\% & \textbf{39.48\%} & 38.50\% \\
+      \rowcolor{RowAlt} Thời gian huấn luyện Fit ($\downarrow$) & \textbf{0.015 s} & 6.972 s & \textbf{2.026 s} ($3.4\times$) \\
+      Độ trễ truy vấn ms/bài ($\downarrow$) & 0.1623 ms & \textbf{0.0362 ms} ($4.5\times$) & 0.0451 ms ($3.6\times$) \\
+      \bottomrule
+    \end{tabularx}}
+    \vspace{1.8pt}
+    \begin{itemize}
+      \item \textbf{Ablation Đặc trưng (\code{EchoNest-8} vs. \code{Unified-155}):} Chỉ dùng 8 cột EchoNest đạt \code{Artist-Excl P@10} = \textbf{47.37\%} (KNN), \textbf{46.90\%} (AHC), \textbf{46.49\%} (Co-clust). Bổ sung 147 cột phổ/hòa âm Librosa \code{mean/std} giúp tăng vọt \textbf{+8.0 đến +8.5 điểm \%} trên cả 3 mô hình.
+    \end{itemize}
+  \end{tcolorbox}
+
+  \begin{tcolorbox}[cheatcard={NavyDark}{6. ĐÚC KẾT CHỌN MÔ HÌNH \& LỆNH CHẠY NHANH}]
+    \begin{itemize}
+      \item \textbf{Khi nào chọn mô hình nào?}
+        \begin{itemize}
+          \item \textbf{Cosine KNN:} Kho nhỏ, cần \code{Standard P@10} cao nhất (\textbf{60.20\%}), không cần cấu trúc cụm.
+          \item \textbf{1-Way AHC Ward (\code{X\_pca}):} Đạt \textbf{\code{Artist-Excl P@10} cao nhất (55.43\% > KNN)}, độ phủ kho rộng nhất (\textbf{39.48\%}) và \textbf{truy vấn nhanh nhất ($4.5\times$)}.
+          \item \textbf{2-Way Co-clustering:} Huấn luyện \textbf{nhanh gấp $3.4\times$ AHC}, cụm cô đặc nhất (\code{DB=3.499}), giữ \textbf{99.2\%} độ chính xác KNN và \textbf{giải thích trực tiếp cặp Bài hát $\times$ Đặc trưng} (ví dụ: cụm năng lượng/biến thiên phổ vs. cụm \code{acousticness}/MFCC trầm).
+        \end{itemize}
+      \item \textbf{Tái lập toàn bộ Pipeline (\code{SEED = 42}):}\\[1pt]
+        {\raggedright\fontsize{6.65}{8.1}\selectfont
+        \code{python -m src.data\_prep -\/-seed 42} $\to$ \code{python -m src.models.baseline}\\[0.5pt]
+        \code{python -m src.run\_final\_eval} $\to$ \code{python -m src.figures} $\to$ \mbox{\code{pytest -v}}\par}
+    \end{itemize}
+  \end{tcolorbox}
+
+\end{minipage}
+
+\end{document}
