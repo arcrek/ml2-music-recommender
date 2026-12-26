@@ -1,0 +1,721 @@
+model,feature_set,seed_id,seed_genre,seed_title,seed_artist,seed_bpm,exclude_same_artist,rank,track_id,title,artist,genre,bpm,std_full_cosine
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,1,17370,Narbonne,Zack Kouns,Rock,33.608,0.6488341093063354
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,2,18975,Air,Sandro Marinoni & Stefano Roncarolo,Jazz,185.61,0.5845975875854492
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,3,568,Disconnect,Cinwaves,Rock,86.719,0.576530396938324
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,4,100844,Just Us,Blanket Music,Instrumental,129.62,0.5748475790023804
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,5,100852,I Noticed You,Blanket Music,Instrumental,117.423,0.562516987323761
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,6,31735,Pliphere,RÉGIS VICTOR,,120.014,0.554070234298706
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,7,41841,Baba Bobo Mastered,Cobra (avec logo panthère),,119.999,0.5478028059005737
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,8,16340,Barefoot Girl/ Pebble Road,Twizzle,Pop,161.066,0.5424887537956238
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,9,305,Disney on Ice,Blah Blah Blah,Rock,108.131,0.5404035449028015
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,10,16697,"Drop That Apple, Bitch!",Shearer,Rock,60.021,0.5376312732696533
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,1,17370,Narbonne,Zack Kouns,Rock,33.608,0.6488341093063354
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,2,18975,Air,Sandro Marinoni & Stefano Roncarolo,Jazz,185.61,0.5845975875854492
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,3,100844,Just Us,Blanket Music,Instrumental,129.62,0.5748475790023804
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,4,100852,I Noticed You,Blanket Music,Instrumental,117.423,0.562516987323761
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,5,31735,Pliphere,RÉGIS VICTOR,,120.014,0.554070234298706
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,6,41841,Baba Bobo Mastered,Cobra (avec logo panthère),,119.999,0.5478028059005737
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,7,16340,Barefoot Girl/ Pebble Road,Twizzle,Pop,161.066,0.5424887537956238
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,8,305,Disney on Ice,Blah Blah Blah,Rock,108.131,0.5404035449028015
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,9,16697,"Drop That Apple, Bitch!",Shearer,Rock,60.021,0.5376312732696533
+cosine_knn,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,10,47920,Why Try?,Dumbo Gets Mad,Rock,126.958,0.5321923494338989
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,1,27163,this song is Live,Dino Felipe,Electronic,70.092,0.4463806748390198
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,2,46841,All the Time,Monk Turner,Pop,86.702,0.4319261908531189
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,3,22138,Big Bad Bernie,Barker,Electronic,190.778,0.42922818660736084
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,4,24327,Rural Metric Seven,Damscray,,103.168,0.42233172059059143
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,5,27796,Magic Moon vs. Stella Artois (ft. Magic Moon),colab,,90.033,0.4110269248485565
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,6,45145,Bačovská,Miretz,Electronic,180.066,0.4085470139980316
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,7,34479,Secondary version,Not From This World,Folk,120.321,0.4021313488483429
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,8,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,9,42041,Run! (Das Kraftfuttermischwerk Remix),Entertainment for the Braindead,,173.661,0.38399720191955566
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,10,33953,NTK1V3,_jjj_,Electronic,99.935,0.3806130290031433
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,1,27163,this song is Live,Dino Felipe,Electronic,70.092,0.4463806748390198
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,2,46841,All the Time,Monk Turner,Pop,86.702,0.4319261908531189
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,3,22138,Big Bad Bernie,Barker,Electronic,190.778,0.42922818660736084
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,4,24327,Rural Metric Seven,Damscray,,103.168,0.42233172059059143
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,5,27796,Magic Moon vs. Stella Artois (ft. Magic Moon),colab,,90.033,0.4110269248485565
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,6,45145,Bačovská,Miretz,Electronic,180.066,0.4085470139980316
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,7,34479,Secondary version,Not From This World,Folk,120.321,0.4021313488483429
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,8,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,9,42041,Run! (Das Kraftfuttermischwerk Remix),Entertainment for the Braindead,,173.661,0.38399720191955566
+cosine_knn,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,10,33953,NTK1V3,_jjj_,Electronic,99.935,0.3806130290031433
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,1,11806,I Won't Let You Fall,It's Notherground Music!!,Hip-Hop,89.91,0.5632588863372803
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,2,47176,09 filistines ft. junk d,SWERTE AND MADROTTER,Hip-Hop,171.994,0.5612199902534485
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,3,43241,Terrakota live at Sacred Fire Oba Train,Terrakota,International,112.243,0.5516549944877625
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,4,19266,Drill Baby Drill (gameboy Korg DS10),Receptors,Electronic,135.003,0.5472443699836731
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,5,11801,The Cuchifritos Groove,It's Notherground Music!!,Hip-Hop,119.235,0.5404613614082336
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,6,29587,The Story Of Mr Busalot Trailer (Bonus Track),Mr. Busalot,Hip-Hop,180.64,0.5334300398826599
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,7,24319,Psilocataclysm,Daan Hendriks,,113.986,0.5266079306602478
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,8,16102,Inne vlucht noa roaw,D'r Sjaak,,157.316,0.5243784785270691
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,9,889,Wasteland,Illusion of Safety,Electronic,119.915,0.5216058492660522
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,10,124862,Me Funky You Jane,BASIC,,101.975,0.5118648409843445
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,1,11806,I Won't Let You Fall,It's Notherground Music!!,Hip-Hop,89.91,0.5632588863372803
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,2,47176,09 filistines ft. junk d,SWERTE AND MADROTTER,Hip-Hop,171.994,0.5612199902534485
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,3,43241,Terrakota live at Sacred Fire Oba Train,Terrakota,International,112.243,0.5516549944877625
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,4,19266,Drill Baby Drill (gameboy Korg DS10),Receptors,Electronic,135.003,0.5472443699836731
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,5,11801,The Cuchifritos Groove,It's Notherground Music!!,Hip-Hop,119.235,0.5404613614082336
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,6,29587,The Story Of Mr Busalot Trailer (Bonus Track),Mr. Busalot,Hip-Hop,180.64,0.5334300398826599
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,7,24319,Psilocataclysm,Daan Hendriks,,113.986,0.5266079306602478
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,8,16102,Inne vlucht noa roaw,D'r Sjaak,,157.316,0.5243784785270691
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,9,889,Wasteland,Illusion of Safety,Electronic,119.915,0.5216058492660522
+cosine_knn,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,10,124862,Me Funky You Jane,BASIC,,101.975,0.5118648409843445
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,1,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,2,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,3,36040,A Fantasia on Jan Svankmajer,Ergo Phizmiz,Instrumental,79.923,0.7173994779586792
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,4,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,5,27153,megadub,Tep,Electronic,140.118,0.7115299701690674
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,6,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,7,4336,Live at WFMU (full set),The Embrooks,Rock,135.333,0.6953328847885132
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,8,3398,Bonde Do Role not-radio-safe live set and interview,Bonde Do Role,,85.981,0.694579005241394
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,9,11577,Seraphic Darkness,The Aperion Project,,139.825,0.6824364066123962
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,10,3399,Full Set (radio edit),Bonde Do Role,,86.319,0.6762511730194092
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,1,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,2,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,3,36040,A Fantasia on Jan Svankmajer,Ergo Phizmiz,Instrumental,79.923,0.7173994779586792
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,4,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,5,27153,megadub,Tep,Electronic,140.118,0.7115299701690674
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,6,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,7,4336,Live at WFMU (full set),The Embrooks,Rock,135.333,0.6953328847885132
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,8,3398,Bonde Do Role not-radio-safe live set and interview,Bonde Do Role,,85.981,0.694579005241394
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,9,11577,Seraphic Darkness,The Aperion Project,,139.825,0.6824364066123962
+cosine_knn,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,10,3399,Full Set (radio edit),Bonde Do Role,,86.319,0.6762511730194092
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,False,1,17370,Narbonne,Zack Kouns,Rock,33.608,0.6488341093063354
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,False,2,18975,Air,Sandro Marinoni & Stefano Roncarolo,Jazz,185.61,0.5845975875854492
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,False,3,568,Disconnect,Cinwaves,Rock,86.719,0.576530396938324
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,False,4,100844,Just Us,Blanket Music,Instrumental,129.62,0.5748475790023804
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,False,5,31735,Pliphere,RÉGIS VICTOR,,120.014,0.554070234298706
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,False,6,16340,Barefoot Girl/ Pebble Road,Twizzle,Pop,161.066,0.5424887537956238
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,False,7,41841,Baba Bobo Mastered,Cobra (avec logo panthère),,119.999,0.5478028059005737
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,False,8,100852,I Noticed You,Blanket Music,Instrumental,117.423,0.562516987323761
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,False,9,305,Disney on Ice,Blah Blah Blah,Rock,108.131,0.5404035449028015
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,False,10,16697,"Drop That Apple, Bitch!",Shearer,Rock,60.021,0.5376312732696533
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,True,1,17370,Narbonne,Zack Kouns,Rock,33.608,0.6488341093063354
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,True,2,18975,Air,Sandro Marinoni & Stefano Roncarolo,Jazz,185.61,0.5845975875854492
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,True,3,100844,Just Us,Blanket Music,Instrumental,129.62,0.5748475790023804
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,True,4,31735,Pliphere,RÉGIS VICTOR,,120.014,0.554070234298706
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,True,5,16340,Barefoot Girl/ Pebble Road,Twizzle,Pop,161.066,0.5424887537956238
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,True,6,41841,Baba Bobo Mastered,Cobra (avec logo panthère),,119.999,0.5478028059005737
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,True,7,100852,I Noticed You,Blanket Music,Instrumental,117.423,0.562516987323761
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,True,8,305,Disney on Ice,Blah Blah Blah,Rock,108.131,0.5404035449028015
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,True,9,16697,"Drop That Apple, Bitch!",Shearer,Rock,60.021,0.5376312732696533
+cosine_knn,pca,562,Rock,Ex Lucky,Cinwaves,130.277,True,10,3427,Bittersweet,Brother JT,Blues,95.513,0.5104642510414124
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,1,24327,Rural Metric Seven,Damscray,,103.168,0.42233172059059143
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,2,46841,All the Time,Monk Turner,Pop,86.702,0.4319261908531189
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,3,27163,this song is Live,Dino Felipe,Electronic,70.092,0.4463806748390198
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,4,22138,Big Bad Bernie,Barker,Electronic,190.778,0.42922818660736084
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,5,27796,Magic Moon vs. Stella Artois (ft. Magic Moon),colab,,90.033,0.4110269248485565
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,6,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,7,45145,Bačovská,Miretz,Electronic,180.066,0.4085470139980316
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,8,40086,Desprutly Seekin Boombap,Pariah Qarey,,186.103,0.3753228187561035
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,9,117951,The Cost of Nothing,fast idio,Electronic,120.006,0.37726810574531555
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,10,34484,Comic Topic,Not From This World,Folk,160.035,0.37188148498535156
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,1,24327,Rural Metric Seven,Damscray,,103.168,0.42233172059059143
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,2,46841,All the Time,Monk Turner,Pop,86.702,0.4319261908531189
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,3,27163,this song is Live,Dino Felipe,Electronic,70.092,0.4463806748390198
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,4,22138,Big Bad Bernie,Barker,Electronic,190.778,0.42922818660736084
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,5,27796,Magic Moon vs. Stella Artois (ft. Magic Moon),colab,,90.033,0.4110269248485565
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,6,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,7,45145,Bačovská,Miretz,Electronic,180.066,0.4085470139980316
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,8,40086,Desprutly Seekin Boombap,Pariah Qarey,,186.103,0.3753228187561035
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,9,117951,The Cost of Nothing,fast idio,Electronic,120.006,0.37726810574531555
+cosine_knn,pca,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,10,34484,Comic Topic,Not From This World,Folk,160.035,0.37188148498535156
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,1,11806,I Won't Let You Fall,It's Notherground Music!!,Hip-Hop,89.91,0.5632588863372803
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,2,11801,The Cuchifritos Groove,It's Notherground Music!!,Hip-Hop,119.235,0.5404613614082336
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,3,47176,09 filistines ft. junk d,SWERTE AND MADROTTER,Hip-Hop,171.994,0.5612199902534485
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,4,19266,Drill Baby Drill (gameboy Korg DS10),Receptors,Electronic,135.003,0.5472443699836731
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,5,16102,Inne vlucht noa roaw,D'r Sjaak,,157.316,0.5243784785270691
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,6,43241,Terrakota live at Sacred Fire Oba Train,Terrakota,International,112.243,0.5516549944877625
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,7,29587,The Story Of Mr Busalot Trailer (Bonus Track),Mr. Busalot,Hip-Hop,180.64,0.5334300398826599
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,8,24319,Psilocataclysm,Daan Hendriks,,113.986,0.5266079306602478
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,9,124862,Me Funky You Jane,BASIC,,101.975,0.5118648409843445
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,10,11870,What The Truth Should Be,Wildahead Portibeast,Hip-Hop,159.908,0.4684719443321228
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,1,11806,I Won't Let You Fall,It's Notherground Music!!,Hip-Hop,89.91,0.5632588863372803
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,2,11801,The Cuchifritos Groove,It's Notherground Music!!,Hip-Hop,119.235,0.5404613614082336
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,3,47176,09 filistines ft. junk d,SWERTE AND MADROTTER,Hip-Hop,171.994,0.5612199902534485
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,4,19266,Drill Baby Drill (gameboy Korg DS10),Receptors,Electronic,135.003,0.5472443699836731
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,5,16102,Inne vlucht noa roaw,D'r Sjaak,,157.316,0.5243784785270691
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,6,43241,Terrakota live at Sacred Fire Oba Train,Terrakota,International,112.243,0.5516549944877625
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,7,29587,The Story Of Mr Busalot Trailer (Bonus Track),Mr. Busalot,Hip-Hop,180.64,0.5334300398826599
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,8,24319,Psilocataclysm,Daan Hendriks,,113.986,0.5266079306602478
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,9,124862,Me Funky You Jane,BASIC,,101.975,0.5118648409843445
+cosine_knn,pca,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,10,11870,What The Truth Should Be,Wildahead Portibeast,Hip-Hop,159.908,0.4684719443321228
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,1,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,2,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,3,36040,A Fantasia on Jan Svankmajer,Ergo Phizmiz,Instrumental,79.923,0.7173994779586792
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,4,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,5,27153,megadub,Tep,Electronic,140.118,0.7115299701690674
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,6,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,7,3398,Bonde Do Role not-radio-safe live set and interview,Bonde Do Role,,85.981,0.694579005241394
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,8,4336,Live at WFMU (full set),The Embrooks,Rock,135.333,0.6953328847885132
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,9,11577,Seraphic Darkness,The Aperion Project,,139.825,0.6824364066123962
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,10,36037,Betty Boop,Ergo Phizmiz,Instrumental,71.322,0.6689764857292175
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,1,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,2,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,3,36040,A Fantasia on Jan Svankmajer,Ergo Phizmiz,Instrumental,79.923,0.7173994779586792
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,4,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,5,27153,megadub,Tep,Electronic,140.118,0.7115299701690674
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,6,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,7,3398,Bonde Do Role not-radio-safe live set and interview,Bonde Do Role,,85.981,0.694579005241394
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,8,4336,Live at WFMU (full set),The Embrooks,Rock,135.333,0.6953328847885132
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,9,11577,Seraphic Darkness,The Aperion Project,,139.825,0.6824364066123962
+cosine_knn,pca,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,10,36037,Betty Boop,Ergo Phizmiz,Instrumental,71.322,0.6689764857292175
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,1,14529,Sadness + Sorrow,dmyra,,105.04,0.4703752100467682
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,2,47920,Why Try?,Dumbo Gets Mad,Rock,126.958,0.5321923494338989
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,3,46136,What Heart,Batillus,Rock,102.873,0.5199398398399353
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,4,41841,Baba Bobo Mastered,Cobra (avec logo panthère),,119.999,0.5478028059005737
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,5,16340,Barefoot Girl/ Pebble Road,Twizzle,Pop,161.066,0.5424887537956238
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,6,38621,Mark Twain in Japan,Invacuo,Rock,79.993,0.32423239946365356
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,7,84016,Franek's Frenetik,dUAS sEMIcOLCHEIAS iNVERTIDAS,,113.545,0.3704831600189209
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,8,34082,Call My Name,Grand Mal,Rock,146.953,0.47541582584381104
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,9,568,Disconnect,Cinwaves,Rock,86.719,0.576530396938324
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,10,24662,Sunset Eyes,Sore Eros,,78.191,0.458472341299057
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,1,14529,Sadness + Sorrow,dmyra,,105.04,0.4703752100467682
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,2,47920,Why Try?,Dumbo Gets Mad,Rock,126.958,0.5321923494338989
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,3,46136,What Heart,Batillus,Rock,102.873,0.5199398398399353
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,4,41841,Baba Bobo Mastered,Cobra (avec logo panthère),,119.999,0.5478028059005737
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,5,16340,Barefoot Girl/ Pebble Road,Twizzle,Pop,161.066,0.5424887537956238
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,6,38621,Mark Twain in Japan,Invacuo,Rock,79.993,0.32423239946365356
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,7,84016,Franek's Frenetik,dUAS sEMIcOLCHEIAS iNVERTIDAS,,113.545,0.3704831600189209
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,8,34082,Call My Name,Grand Mal,Rock,146.953,0.47541582584381104
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,9,24662,Sunset Eyes,Sore Eros,,78.191,0.458472341299057
+cosine_knn,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,10,15962,Electric Hands,Gorowski,Electronic,136.01,0.4406847357749939
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,1,27163,this song is Live,Dino Felipe,Electronic,70.092,0.4463806748390198
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,2,12089,The little extra,Vernon Lenoir,Electronic,130.496,0.33117029070854187
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,3,46841,All the Time,Monk Turner,Pop,86.702,0.4319261908531189
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,4,7956,Motomotion (Montana Mix),Principle Fetterman,Electronic,130.018,0.34017428755760193
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,5,22138,Big Bad Bernie,Barker,Electronic,190.778,0.42922818660736084
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,6,27796,Magic Moon vs. Stella Artois (ft. Magic Moon),colab,,90.033,0.4110269248485565
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,7,695,Elephants,Food For Animals,Hip-Hop,166.2,0.33233314752578735
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,8,6756,afterdinner - X bag 360,James Amoeba,Electronic,78.248,0.2819824814796448
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,9,117951,The Cost of Nothing,fast idio,Electronic,120.006,0.37726810574531555
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,10,40624,return,The Re-Stoned,,153.354,0.2903571128845215
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,1,27163,this song is Live,Dino Felipe,Electronic,70.092,0.4463806748390198
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,2,12089,The little extra,Vernon Lenoir,Electronic,130.496,0.33117029070854187
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,3,46841,All the Time,Monk Turner,Pop,86.702,0.4319261908531189
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,4,7956,Motomotion (Montana Mix),Principle Fetterman,Electronic,130.018,0.34017428755760193
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,5,22138,Big Bad Bernie,Barker,Electronic,190.778,0.42922818660736084
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,6,27796,Magic Moon vs. Stella Artois (ft. Magic Moon),colab,,90.033,0.4110269248485565
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,7,695,Elephants,Food For Animals,Hip-Hop,166.2,0.33233314752578735
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,8,6756,afterdinner - X bag 360,James Amoeba,Electronic,78.248,0.2819824814796448
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,9,117951,The Cost of Nothing,fast idio,Electronic,120.006,0.37726810574531555
+cosine_knn,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,10,40624,return,The Re-Stoned,,153.354,0.2903571128845215
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,1,35957,Taazru Et Ha'Eer,51%,,100.01,0.46060964465141296
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,2,11799,"2-0-0-9 feat. The Kid Daytona, 6th Sense, & Harlem's Cash {prod. 6th Sense}",It's Notherground Music!!,Hip-Hop,103.512,0.4617825448513031
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,3,47172,05 FLOW EXPERIMENTAL,SWERTE AND MADROTTER,Hip-Hop,175.977,0.48435983061790466
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,4,21472,Reflections (Bacalao Remix),Bacalao,Electronic,115.012,0.33720993995666504
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,5,16164,Thought You Knew,Jay Slim,Hip-Hop,94.531,0.23699332773685455
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,6,47176,09 filistines ft. junk d,SWERTE AND MADROTTER,Hip-Hop,171.994,0.5612199902534485
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,7,75199,Cowboy goes psychadelic,SOB Pariassound,Rock,128.675,0.3101731836795807
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,8,65745,Everpresent Future,Super Galactic Expansive,Hip-Hop,96.991,0.29285094141960144
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,9,43241,Terrakota live at Sacred Fire Oba Train,Terrakota,International,112.243,0.5516549944877625
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,10,44257,With Me (Sleaze Remix),Joey Ripps,Hip-Hop,90.016,0.3858691155910492
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,1,35957,Taazru Et Ha'Eer,51%,,100.01,0.46060964465141296
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,2,11799,"2-0-0-9 feat. The Kid Daytona, 6th Sense, & Harlem's Cash {prod. 6th Sense}",It's Notherground Music!!,Hip-Hop,103.512,0.4617825448513031
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,3,47172,05 FLOW EXPERIMENTAL,SWERTE AND MADROTTER,Hip-Hop,175.977,0.48435983061790466
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,4,21472,Reflections (Bacalao Remix),Bacalao,Electronic,115.012,0.33720993995666504
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,5,16164,Thought You Knew,Jay Slim,Hip-Hop,94.531,0.23699332773685455
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,6,47176,09 filistines ft. junk d,SWERTE AND MADROTTER,Hip-Hop,171.994,0.5612199902534485
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,7,75199,Cowboy goes psychadelic,SOB Pariassound,Rock,128.675,0.3101731836795807
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,8,65745,Everpresent Future,Super Galactic Expansive,Hip-Hop,96.991,0.29285094141960144
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,9,43241,Terrakota live at Sacred Fire Oba Train,Terrakota,International,112.243,0.5516549944877625
+cosine_knn,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,10,44257,With Me (Sleaze Remix),Joey Ripps,Hip-Hop,90.016,0.3858691155910492
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,1,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,2,659,side 1 - complaint (knock on wood),Ethan Persoff,Electronic,120.092,0.6637327075004578
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,3,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,4,661,side 3 - hidden speaking powers!,Ethan Persoff,Electronic,114.788,0.5949159264564514
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,5,25398,Lhasa,Stefano Roncarolo & Sandro Marinoni,,51.116,0.5542173981666565
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,6,650,Side Two - Jake's Theme / Intermission,Ethan Persoff,Electronic,143.16,0.4729314148426056
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,7,32896,écouter systématiquement son coeur,Hargreaves / Noyes / Duplant,Jazz,78.521,0.6290033459663391
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,8,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,9,28414,Believe in Gravity,Rob Steady,,129.84,0.4079211950302124
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,10,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,1,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,2,659,side 1 - complaint (knock on wood),Ethan Persoff,Electronic,120.092,0.6637327075004578
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,3,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,4,661,side 3 - hidden speaking powers!,Ethan Persoff,Electronic,114.788,0.5949159264564514
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,5,25398,Lhasa,Stefano Roncarolo & Sandro Marinoni,,51.116,0.5542173981666565
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,6,650,Side Two - Jake's Theme / Intermission,Ethan Persoff,Electronic,143.16,0.4729314148426056
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,7,32896,écouter systématiquement son coeur,Hargreaves / Noyes / Duplant,Jazz,78.521,0.6290033459663391
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,8,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,9,28414,Believe in Gravity,Rob Steady,,129.84,0.4079211950302124
+cosine_knn,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,10,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,1,568,Disconnect,Cinwaves,Rock,86.719,0.576530396938324
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,2,100844,Just Us,Blanket Music,Instrumental,129.62,0.5748475790023804
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,3,16340,Barefoot Girl/ Pebble Road,Twizzle,Pop,161.066,0.5424887537956238
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,4,19355,"Giulia, Where Are You Now?",Kraus,Rock,107.496,0.5318084955215454
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,5,19670,There's Nothing Sexy About Time,Kinski,Rock,81.189,0.5240991115570068
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,6,100867,Soldier's Story,Blanket Music,Instrumental,79.845,0.5169641971588135
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,7,15366,Johnny,Gowns,Folk,102.571,0.4906620979309082
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,8,13456,Christiana,Peter Biedermann,Folk,92.493,0.486889511346817
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,9,1899,Sleeping Chance,Mors Ontologica,Rock,135.135,0.47168803215026855
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,10,36964,Facing The Sea (Dustmotes Remix),Garmisch,Pop,165.359,0.46866801381111145
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,1,100844,Just Us,Blanket Music,Instrumental,129.62,0.5748475790023804
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,2,16340,Barefoot Girl/ Pebble Road,Twizzle,Pop,161.066,0.5424887537956238
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,3,19355,"Giulia, Where Are You Now?",Kraus,Rock,107.496,0.5318084955215454
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,4,19670,There's Nothing Sexy About Time,Kinski,Rock,81.189,0.5240991115570068
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,5,100867,Soldier's Story,Blanket Music,Instrumental,79.845,0.5169641971588135
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,6,15366,Johnny,Gowns,Folk,102.571,0.4906620979309082
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,7,13456,Christiana,Peter Biedermann,Folk,92.493,0.486889511346817
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,8,1899,Sleeping Chance,Mors Ontologica,Rock,135.135,0.47168803215026855
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,9,36964,Facing The Sea (Dustmotes Remix),Garmisch,Pop,165.359,0.46866801381111145
+kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,10,34474,We,Not From This World,Folk,86.583,0.4651796221733093
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,1,24327,Rural Metric Seven,Damscray,,103.168,0.42233172059059143
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,2,27796,Magic Moon vs. Stella Artois (ft. Magic Moon),colab,,90.033,0.4110269248485565
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,3,45145,Bačovská,Miretz,Electronic,180.066,0.4085470139980316
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,4,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,5,33953,NTK1V3,_jjj_,Electronic,99.935,0.3806130290031433
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,6,20449,Door Money,Sandro Marinoni & Stefano Roncarolo with Roberto Padovan,Jazz,159.492,0.3805915117263794
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,7,46770,And Out Come The Spiders!,Jeremy Macachor,,129.04,0.3775998651981354
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,8,40086,Desprutly Seekin Boombap,Pariah Qarey,,186.103,0.3753228187561035
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,9,34484,Comic Topic,Not From This World,Folk,160.035,0.37188148498535156
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,10,32667,Old School Skit,Fidel Cutstro,Hip-Hop,224.11,0.3651238977909088
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,1,24327,Rural Metric Seven,Damscray,,103.168,0.42233172059059143
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,2,27796,Magic Moon vs. Stella Artois (ft. Magic Moon),colab,,90.033,0.4110269248485565
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,3,45145,Bačovská,Miretz,Electronic,180.066,0.4085470139980316
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,4,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,5,33953,NTK1V3,_jjj_,Electronic,99.935,0.3806130290031433
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,6,20449,Door Money,Sandro Marinoni & Stefano Roncarolo with Roberto Padovan,Jazz,159.492,0.3805915117263794
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,7,46770,And Out Come The Spiders!,Jeremy Macachor,,129.04,0.3775998651981354
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,8,40086,Desprutly Seekin Boombap,Pariah Qarey,,186.103,0.3753228187561035
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,9,34484,Comic Topic,Not From This World,Folk,160.035,0.37188148498535156
+kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,10,32667,Old School Skit,Fidel Cutstro,Hip-Hop,224.11,0.3651238977909088
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,1,11806,I Won't Let You Fall,It's Notherground Music!!,Hip-Hop,89.91,0.5632588863372803
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,2,19266,Drill Baby Drill (gameboy Korg DS10),Receptors,Electronic,135.003,0.5472443699836731
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,3,11801,The Cuchifritos Groove,It's Notherground Music!!,Hip-Hop,119.235,0.5404613614082336
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,4,16102,Inne vlucht noa roaw,D'r Sjaak,,157.316,0.5243784785270691
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,5,889,Wasteland,Illusion of Safety,Electronic,119.915,0.5216058492660522
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,6,22070,Testify,D'r Sjaak,Pop,157.307,0.5042345523834229
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,7,34672,Hip Hop Haras Li Et Hahaim,51%,,99.936,0.4910626709461212
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,8,38522,Cellos,Transmitters,Rock,75.677,0.4895303249359131
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,9,16654,Coco De Elevador,Chico Correa and Electronic Band,,122.594,0.4819853901863098
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,10,46146,Treading Water,Soft Circle,Rock,119.047,0.47430717945098877
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,1,11806,I Won't Let You Fall,It's Notherground Music!!,Hip-Hop,89.91,0.5632588863372803
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,2,19266,Drill Baby Drill (gameboy Korg DS10),Receptors,Electronic,135.003,0.5472443699836731
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,3,11801,The Cuchifritos Groove,It's Notherground Music!!,Hip-Hop,119.235,0.5404613614082336
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,4,16102,Inne vlucht noa roaw,D'r Sjaak,,157.316,0.5243784785270691
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,5,889,Wasteland,Illusion of Safety,Electronic,119.915,0.5216058492660522
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,6,22070,Testify,D'r Sjaak,Pop,157.307,0.5042345523834229
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,7,34672,Hip Hop Haras Li Et Hahaim,51%,,99.936,0.4910626709461212
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,8,38522,Cellos,Transmitters,Rock,75.677,0.4895303249359131
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,9,16654,Coco De Elevador,Chico Correa and Electronic Band,,122.594,0.4819853901863098
+kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,10,46146,Treading Water,Soft Circle,Rock,119.047,0.47430717945098877
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,1,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,2,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,3,36040,A Fantasia on Jan Svankmajer,Ergo Phizmiz,Instrumental,79.923,0.7173994779586792
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,4,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,5,27153,megadub,Tep,Electronic,140.118,0.7115299701690674
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,6,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,7,3398,Bonde Do Role not-radio-safe live set and interview,Bonde Do Role,,85.981,0.694579005241394
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,8,11577,Seraphic Darkness,The Aperion Project,,139.825,0.6824364066123962
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,9,3399,Full Set (radio edit),Bonde Do Role,,86.319,0.6762511730194092
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,10,19819,4 Burrito Markers,THF Drenching,,54.501,0.6725477576255798
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,1,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,2,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,3,36040,A Fantasia on Jan Svankmajer,Ergo Phizmiz,Instrumental,79.923,0.7173994779586792
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,4,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,5,27153,megadub,Tep,Electronic,140.118,0.7115299701690674
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,6,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,7,3398,Bonde Do Role not-radio-safe live set and interview,Bonde Do Role,,85.981,0.694579005241394
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,8,11577,Seraphic Darkness,The Aperion Project,,139.825,0.6824364066123962
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,9,3399,Full Set (radio edit),Bonde Do Role,,86.319,0.6762511730194092
+kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,10,19819,4 Burrito Markers,THF Drenching,,54.501,0.6725477576255798
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,1,18975,Air,Sandro Marinoni & Stefano Roncarolo,Jazz,185.61,0.5845975875854492
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,2,100852,I Noticed You,Blanket Music,Instrumental,117.423,0.562516987323761
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,3,31735,Pliphere,RÉGIS VICTOR,,120.014,0.554070234298706
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,4,305,Disney on Ice,Blah Blah Blah,Rock,108.131,0.5404035449028015
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,5,47920,Why Try?,Dumbo Gets Mad,Rock,126.958,0.5321923494338989
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,6,46136,What Heart,Batillus,Rock,102.873,0.5199398398399353
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,7,100867,Soldier's Story,Blanket Music,Instrumental,79.845,0.5169641971588135
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,8,3427,Bittersweet,Brother JT,Blues,95.513,0.5104642510414124
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,9,22771,Mistério Sterio,Curumin,,112.368,0.5000221133232117
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,10,28196,Wolfram #2,Kraus,Rock,85.257,0.49804994463920593
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,1,18975,Air,Sandro Marinoni & Stefano Roncarolo,Jazz,185.61,0.5845975875854492
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,2,100852,I Noticed You,Blanket Music,Instrumental,117.423,0.562516987323761
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,3,31735,Pliphere,RÉGIS VICTOR,,120.014,0.554070234298706
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,4,305,Disney on Ice,Blah Blah Blah,Rock,108.131,0.5404035449028015
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,5,47920,Why Try?,Dumbo Gets Mad,Rock,126.958,0.5321923494338989
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,6,46136,What Heart,Batillus,Rock,102.873,0.5199398398399353
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,7,100867,Soldier's Story,Blanket Music,Instrumental,79.845,0.5169641971588135
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,8,3427,Bittersweet,Brother JT,Blues,95.513,0.5104642510414124
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,9,22771,Mistério Sterio,Curumin,,112.368,0.5000221133232117
+minibatch_kmeans,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,10,28196,Wolfram #2,Kraus,Rock,85.257,0.49804994463920593
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,1,24327,Rural Metric Seven,Damscray,,103.168,0.42233172059059143
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,2,45145,Bačovská,Miretz,Electronic,180.066,0.4085470139980316
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,3,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,4,33953,NTK1V3,_jjj_,Electronic,99.935,0.3806130290031433
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,5,46770,And Out Come The Spiders!,Jeremy Macachor,,129.04,0.3775998651981354
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,6,27795,Promised Land (ft. Jacinda Espinosa),audiotechnica,,150.031,0.37442395091056824
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,7,32667,Old School Skit,Fidel Cutstro,Hip-Hop,224.11,0.3651238977909088
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,8,23978,all the crocodiles,uiutna,Electronic,179.063,0.35380318760871887
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,9,11768,The Itis Instrumental     {Black ELement},6th Sense,Hip-Hop,92.02,0.3520132303237915
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,10,14496,ma reum,Kania Tieffer,Electronic,159.927,0.34293681383132935
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,1,24327,Rural Metric Seven,Damscray,,103.168,0.42233172059059143
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,2,45145,Bačovská,Miretz,Electronic,180.066,0.4085470139980316
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,3,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,4,33953,NTK1V3,_jjj_,Electronic,99.935,0.3806130290031433
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,5,46770,And Out Come The Spiders!,Jeremy Macachor,,129.04,0.3775998651981354
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,6,27795,Promised Land (ft. Jacinda Espinosa),audiotechnica,,150.031,0.37442395091056824
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,7,32667,Old School Skit,Fidel Cutstro,Hip-Hop,224.11,0.3651238977909088
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,8,23978,all the crocodiles,uiutna,Electronic,179.063,0.35380318760871887
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,9,11768,The Itis Instrumental     {Black ELement},6th Sense,Hip-Hop,92.02,0.3520132303237915
+minibatch_kmeans,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,10,14496,ma reum,Kania Tieffer,Electronic,159.927,0.34293681383132935
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,1,11806,I Won't Let You Fall,It's Notherground Music!!,Hip-Hop,89.91,0.5632588863372803
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,2,47176,09 filistines ft. junk d,SWERTE AND MADROTTER,Hip-Hop,171.994,0.5612199902534485
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,3,43241,Terrakota live at Sacred Fire Oba Train,Terrakota,International,112.243,0.5516549944877625
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,4,19266,Drill Baby Drill (gameboy Korg DS10),Receptors,Electronic,135.003,0.5472443699836731
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,5,29587,The Story Of Mr Busalot Trailer (Bonus Track),Mr. Busalot,Hip-Hop,180.64,0.5334300398826599
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,6,24319,Psilocataclysm,Daan Hendriks,,113.986,0.5266079306602478
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,7,124862,Me Funky You Jane,BASIC,,101.975,0.5118648409843445
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,8,22069,Dr Super Knuppel,D'r Sjaak,Pop,101.728,0.5040026903152466
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,9,3638,Burnin Hell Blues,Frigg A Go Go (F.A.G.G.),Rock,167.889,0.5021486282348633
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,10,43810,Wake Up In Makeup,Jam Messengers,Rock,165.637,0.5012229681015015
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,1,11806,I Won't Let You Fall,It's Notherground Music!!,Hip-Hop,89.91,0.5632588863372803
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,2,47176,09 filistines ft. junk d,SWERTE AND MADROTTER,Hip-Hop,171.994,0.5612199902534485
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,3,43241,Terrakota live at Sacred Fire Oba Train,Terrakota,International,112.243,0.5516549944877625
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,4,19266,Drill Baby Drill (gameboy Korg DS10),Receptors,Electronic,135.003,0.5472443699836731
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,5,29587,The Story Of Mr Busalot Trailer (Bonus Track),Mr. Busalot,Hip-Hop,180.64,0.5334300398826599
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,6,24319,Psilocataclysm,Daan Hendriks,,113.986,0.5266079306602478
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,7,124862,Me Funky You Jane,BASIC,,101.975,0.5118648409843445
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,8,22069,Dr Super Knuppel,D'r Sjaak,Pop,101.728,0.5040026903152466
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,9,3638,Burnin Hell Blues,Frigg A Go Go (F.A.G.G.),Rock,167.889,0.5021486282348633
+minibatch_kmeans,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,10,43810,Wake Up In Makeup,Jam Messengers,Rock,165.637,0.5012229681015015
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,1,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,2,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,3,36040,A Fantasia on Jan Svankmajer,Ergo Phizmiz,Instrumental,79.923,0.7173994779586792
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,4,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,5,27153,megadub,Tep,Electronic,140.118,0.7115299701690674
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,6,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,7,4336,Live at WFMU (full set),The Embrooks,Rock,135.333,0.6953328847885132
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,8,3398,Bonde Do Role not-radio-safe live set and interview,Bonde Do Role,,85.981,0.694579005241394
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,9,3399,Full Set (radio edit),Bonde Do Role,,86.319,0.6762511730194092
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,10,19819,4 Burrito Markers,THF Drenching,,54.501,0.6725477576255798
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,1,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,2,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,3,36040,A Fantasia on Jan Svankmajer,Ergo Phizmiz,Instrumental,79.923,0.7173994779586792
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,4,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,5,27153,megadub,Tep,Electronic,140.118,0.7115299701690674
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,6,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,7,4336,Live at WFMU (full set),The Embrooks,Rock,135.333,0.6953328847885132
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,8,3398,Bonde Do Role not-radio-safe live set and interview,Bonde Do Role,,85.981,0.694579005241394
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,9,3399,Full Set (radio edit),Bonde Do Role,,86.319,0.6762511730194092
+minibatch_kmeans,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,10,19819,4 Burrito Markers,THF Drenching,,54.501,0.6725477576255798
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,1,17370,Narbonne,Zack Kouns,Rock,33.608,0.6488341093063354
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,2,18975,Air,Sandro Marinoni & Stefano Roncarolo,Jazz,185.61,0.5845975875854492
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,3,100852,I Noticed You,Blanket Music,Instrumental,117.423,0.562516987323761
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,4,19355,"Giulia, Where Are You Now?",Kraus,Rock,107.496,0.5318084955215454
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,5,3427,Bittersweet,Brother JT,Blues,95.513,0.5104642510414124
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,6,28196,Wolfram #2,Kraus,Rock,85.257,0.49804994463920593
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,7,111269,Jim Crow,Cletus Got Shot,,94.994,0.4963797926902771
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,8,15366,Johnny,Gowns,Folk,102.571,0.4906620979309082
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,9,13456,Christiana,Peter Biedermann,Folk,92.493,0.486889511346817
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,False,10,100856,Backdrop,Blanket Music,Instrumental,85.131,0.47886040806770325
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,1,17370,Narbonne,Zack Kouns,Rock,33.608,0.6488341093063354
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,2,18975,Air,Sandro Marinoni & Stefano Roncarolo,Jazz,185.61,0.5845975875854492
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,3,100852,I Noticed You,Blanket Music,Instrumental,117.423,0.562516987323761
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,4,19355,"Giulia, Where Are You Now?",Kraus,Rock,107.496,0.5318084955215454
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,5,3427,Bittersweet,Brother JT,Blues,95.513,0.5104642510414124
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,6,28196,Wolfram #2,Kraus,Rock,85.257,0.49804994463920593
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,7,111269,Jim Crow,Cletus Got Shot,,94.994,0.4963797926902771
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,8,15366,Johnny,Gowns,Folk,102.571,0.4906620979309082
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,9,13456,Christiana,Peter Biedermann,Folk,92.493,0.486889511346817
+agglomerative,std_full,562,Rock,Ex Lucky,Cinwaves,130.277,True,10,100856,Backdrop,Blanket Music,Instrumental,85.131,0.47886040806770325
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,1,24327,Rural Metric Seven,Damscray,,103.168,0.42233172059059143
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,2,45145,Bačovská,Miretz,Electronic,180.066,0.4085470139980316
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,3,34479,Secondary version,Not From This World,Folk,120.321,0.4021313488483429
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,4,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,5,20449,Door Money,Sandro Marinoni & Stefano Roncarolo with Roberto Padovan,Jazz,159.492,0.3805915117263794
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,6,46770,And Out Come The Spiders!,Jeremy Macachor,,129.04,0.3775998651981354
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,7,117951,The Cost of Nothing,fast idio,Electronic,120.006,0.37726810574531555
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,8,847,Rendered,Holzkopf,Pop,104.111,0.3761918246746063
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,9,27795,Promised Land (ft. Jacinda Espinosa),audiotechnica,,150.031,0.37442395091056824
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,10,34484,Comic Topic,Not From This World,Folk,160.035,0.37188148498535156
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,1,24327,Rural Metric Seven,Damscray,,103.168,0.42233172059059143
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,2,45145,Bačovská,Miretz,Electronic,180.066,0.4085470139980316
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,3,34479,Secondary version,Not From This World,Folk,120.321,0.4021313488483429
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,4,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,5,20449,Door Money,Sandro Marinoni & Stefano Roncarolo with Roberto Padovan,Jazz,159.492,0.3805915117263794
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,6,46770,And Out Come The Spiders!,Jeremy Macachor,,129.04,0.3775998651981354
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,7,117951,The Cost of Nothing,fast idio,Electronic,120.006,0.37726810574531555
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,8,847,Rendered,Holzkopf,Pop,104.111,0.3761918246746063
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,9,27795,Promised Land (ft. Jacinda Espinosa),audiotechnica,,150.031,0.37442395091056824
+agglomerative,std_full,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,10,34484,Comic Topic,Not From This World,Folk,160.035,0.37188148498535156
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,1,43241,Terrakota live at Sacred Fire Oba Train,Terrakota,International,112.243,0.5516549944877625
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,2,19266,Drill Baby Drill (gameboy Korg DS10),Receptors,Electronic,135.003,0.5472443699836731
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,3,29587,The Story Of Mr Busalot Trailer (Bonus Track),Mr. Busalot,Hip-Hop,180.64,0.5334300398826599
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,4,24319,Psilocataclysm,Daan Hendriks,,113.986,0.5266079306602478
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,5,44242,"Crush, Kill, Destroy (Featuring Draztiq & Bliss-One)",Joey Ripps,Hip-Hop,88.095,0.49452367424964905
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,6,47172,05 FLOW EXPERIMENTAL,SWERTE AND MADROTTER,Hip-Hop,175.977,0.48435983061790466
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,7,124850,Do You Know the Word,BASIC,,93.016,0.48274654150009155
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,8,70717,Sex Offender,1-800-Band,,166.205,0.4792798161506653
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,9,44249,With Me,Joey Ripps,Hip-Hop,90.931,0.4751799404621124
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,10,44246,My Block To Your Block (Featuring 13adluck),Joey Ripps,Hip-Hop,187.809,0.4678494334220886
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,1,43241,Terrakota live at Sacred Fire Oba Train,Terrakota,International,112.243,0.5516549944877625
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,2,19266,Drill Baby Drill (gameboy Korg DS10),Receptors,Electronic,135.003,0.5472443699836731
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,3,29587,The Story Of Mr Busalot Trailer (Bonus Track),Mr. Busalot,Hip-Hop,180.64,0.5334300398826599
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,4,24319,Psilocataclysm,Daan Hendriks,,113.986,0.5266079306602478
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,5,44242,"Crush, Kill, Destroy (Featuring Draztiq & Bliss-One)",Joey Ripps,Hip-Hop,88.095,0.49452367424964905
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,6,47172,05 FLOW EXPERIMENTAL,SWERTE AND MADROTTER,Hip-Hop,175.977,0.48435983061790466
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,7,124850,Do You Know the Word,BASIC,,93.016,0.48274654150009155
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,8,70717,Sex Offender,1-800-Band,,166.205,0.4792798161506653
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,9,44249,With Me,Joey Ripps,Hip-Hop,90.931,0.4751799404621124
+agglomerative,std_full,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,10,44246,My Block To Your Block (Featuring 13adluck),Joey Ripps,Hip-Hop,187.809,0.4678494334220886
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,1,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,2,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,3,36040,A Fantasia on Jan Svankmajer,Ergo Phizmiz,Instrumental,79.923,0.7173994779586792
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,4,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,5,27153,megadub,Tep,Electronic,140.118,0.7115299701690674
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,6,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,7,3398,Bonde Do Role not-radio-safe live set and interview,Bonde Do Role,,85.981,0.694579005241394
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,8,3399,Full Set (radio edit),Bonde Do Role,,86.319,0.6762511730194092
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,9,26932,piporko,Tep,Electronic,110.005,0.6703057289123535
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,10,36037,Betty Boop,Ergo Phizmiz,Instrumental,71.322,0.6689764857292175
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,1,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,2,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,3,36040,A Fantasia on Jan Svankmajer,Ergo Phizmiz,Instrumental,79.923,0.7173994779586792
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,4,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,5,27153,megadub,Tep,Electronic,140.118,0.7115299701690674
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,6,9194,"live dublab ""sprout session"" (12.08.08)",Count Bass D,Hip-Hop,89.078,0.7040033936500549
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,7,3398,Bonde Do Role not-radio-safe live set and interview,Bonde Do Role,,85.981,0.694579005241394
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,8,3399,Full Set (radio edit),Bonde Do Role,,86.319,0.6762511730194092
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,9,26932,piporko,Tep,Electronic,110.005,0.6703057289123535
+agglomerative,std_full,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,10,36037,Betty Boop,Ergo Phizmiz,Instrumental,71.322,0.6689764857292175
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,1,14529,Sadness + Sorrow,dmyra,,105.04,0.4703752100467682
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,2,81513,Sneaker Chase,Podington Bear,,119.01,0.43241143226623535
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,3,41841,Baba Bobo Mastered,Cobra (avec logo panthère),,119.999,0.5478028059005737
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,4,111269,Jim Crow,Cletus Got Shot,,94.994,0.4963797926902771
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,5,84016,Franek's Frenetik,dUAS sEMIcOLCHEIAS iNVERTIDAS,,113.545,0.3704831600189209
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,6,32891,parfois ne penser à rien,Hargreaves / Noyes / Duplant,Jazz,66.237,0.31683066487312317
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,7,38621,Mark Twain in Japan,Invacuo,Rock,79.993,0.32423239946365356
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,8,47920,Why Try?,Dumbo Gets Mad,Rock,126.958,0.5321923494338989
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,9,66085,L'Echarpe Perdu,Fit and the Conniptions,,119.945,0.31694886088371277
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,10,100881,Filesharer's Lament,Blanket Music,Instrumental,71.252,0.3799990713596344
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,1,14529,Sadness + Sorrow,dmyra,,105.04,0.4703752100467682
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,2,81513,Sneaker Chase,Podington Bear,,119.01,0.43241143226623535
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,3,41841,Baba Bobo Mastered,Cobra (avec logo panthère),,119.999,0.5478028059005737
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,4,111269,Jim Crow,Cletus Got Shot,,94.994,0.4963797926902771
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,5,84016,Franek's Frenetik,dUAS sEMIcOLCHEIAS iNVERTIDAS,,113.545,0.3704831600189209
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,6,32891,parfois ne penser à rien,Hargreaves / Noyes / Duplant,Jazz,66.237,0.31683066487312317
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,7,38621,Mark Twain in Japan,Invacuo,Rock,79.993,0.32423239946365356
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,8,47920,Why Try?,Dumbo Gets Mad,Rock,126.958,0.5321923494338989
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,9,66085,L'Echarpe Perdu,Fit and the Conniptions,,119.945,0.31694886088371277
+spectral_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,10,100881,Filesharer's Lament,Blanket Music,Instrumental,71.252,0.3799990713596344
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,1,28459,conjurer,Pregnant,,90.804,0.20457734167575836
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,2,16899,En toch wakker - album trailer,D'r Sjaak,,144.816,0.28772199153900146
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,3,32497,Darkside Tales,CM aka Creative,Hip-Hop,93.146,0.14317584037780762
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,4,41509,Appetite,Proviant Audio,,80.222,0.22192257642745972
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,5,22753,"DDG (Which Is Drop-Dead Gorgeous, If You Don't Know)",Good Old Neon,,125.973,0.32362911105155945
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,6,32470,True,CM aka Creative,Hip-Hop,85.037,0.2584299147129059
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,7,32478,Grown & Sexy,CM aka Creative,Hip-Hop,92.802,0.19310157001018524
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,8,32475,Confidence,CM aka Creative,Hip-Hop,90.904,0.28576648235321045
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,9,97657,When You're By Yourself,Jeffrey Lewis and the Rain,,105.604,0.33224084973335266
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,10,9798,Life of Luxury(Backroom Mix),Sunbyrn,Hip-Hop,86.914,0.36170148849487305
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,1,28459,conjurer,Pregnant,,90.804,0.20457734167575836
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,2,16899,En toch wakker - album trailer,D'r Sjaak,,144.816,0.28772199153900146
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,3,32497,Darkside Tales,CM aka Creative,Hip-Hop,93.146,0.14317584037780762
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,4,41509,Appetite,Proviant Audio,,80.222,0.22192257642745972
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,5,22753,"DDG (Which Is Drop-Dead Gorgeous, If You Don't Know)",Good Old Neon,,125.973,0.32362911105155945
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,6,32470,True,CM aka Creative,Hip-Hop,85.037,0.2584299147129059
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,7,32478,Grown & Sexy,CM aka Creative,Hip-Hop,92.802,0.19310157001018524
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,8,32475,Confidence,CM aka Creative,Hip-Hop,90.904,0.28576648235321045
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,9,97657,When You're By Yourself,Jeffrey Lewis and the Rain,,105.604,0.33224084973335266
+spectral_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,10,9798,Life of Luxury(Backroom Mix),Sunbyrn,Hip-Hop,86.914,0.36170148849487305
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,1,29261,Bo0ze Infused Wisdom,Tab & Anitek,Hip-Hop,99.978,0.40126028656959534
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,2,47172,05 FLOW EXPERIMENTAL,SWERTE AND MADROTTER,Hip-Hop,175.977,0.48435983061790466
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,3,76440,Imaginary Blues,Misay Day,Folk,102.995,0.451567143201828
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,4,11820,Ate Ten,It's Notherground Music!!,Hip-Hop,94.521,0.38905587792396545
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,5,17782,Sit on the Moon,LoveJones and Phys Edison,Hip-Hop,157.028,0.27715685963630676
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,6,44257,With Me (Sleaze Remix),Joey Ripps,Hip-Hop,90.016,0.3858691155910492
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,7,36303,aberdeen,Burning Bright,Hip-Hop,177.822,0.19485317170619965
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,8,11801,The Cuchifritos Groove,It's Notherground Music!!,Hip-Hop,119.235,0.5404613614082336
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,9,33558,Out Of Here (Featuring Mic Jordan),Just Plain Ant,Hip-Hop,110.055,0.363434761762619
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,10,38520,Radio studente,Transmitters,Rock,102.189,0.35976091027259827
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,1,29261,Bo0ze Infused Wisdom,Tab & Anitek,Hip-Hop,99.978,0.40126028656959534
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,2,47172,05 FLOW EXPERIMENTAL,SWERTE AND MADROTTER,Hip-Hop,175.977,0.48435983061790466
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,3,76440,Imaginary Blues,Misay Day,Folk,102.995,0.451567143201828
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,4,11820,Ate Ten,It's Notherground Music!!,Hip-Hop,94.521,0.38905587792396545
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,5,17782,Sit on the Moon,LoveJones and Phys Edison,Hip-Hop,157.028,0.27715685963630676
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,6,44257,With Me (Sleaze Remix),Joey Ripps,Hip-Hop,90.016,0.3858691155910492
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,7,36303,aberdeen,Burning Bright,Hip-Hop,177.822,0.19485317170619965
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,8,11801,The Cuchifritos Groove,It's Notherground Music!!,Hip-Hop,119.235,0.5404613614082336
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,9,33558,Out Of Here (Featuring Mic Jordan),Just Plain Ant,Hip-Hop,110.055,0.363434761762619
+spectral_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,10,38520,Radio studente,Transmitters,Rock,102.189,0.35976091027259827
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,1,28414,Believe in Gravity,Rob Steady,,129.84,0.4079211950302124
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,2,20366,Toucan,Ergo Phizmiz,Instrumental,99.944,0.456672728061676
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,3,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,4,25398,Lhasa,Stefano Roncarolo & Sandro Marinoni,,51.116,0.5542173981666565
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,5,29478,Valentine,Falcao and Monashee,Folk,151.818,-0.020060354843735695
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,6,27160,Dilapitations,Dino Felipe,Electronic,85.894,0.4662415087223053
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,7,32895,croire que tout est possible,Hargreaves / Noyes / Duplant,Jazz,101.69,0.48486289381980896
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,8,14171,Grand Opening,We Are the Arm,Rock,99.534,0.025709012523293495
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,9,14635,Black Chorale,Pussyfinger,,159.766,0.17908893525600433
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,10,23567,Putipu Island,Primix For Kids,,105.011,0.5609077215194702
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,1,28414,Believe in Gravity,Rob Steady,,129.84,0.4079211950302124
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,2,20366,Toucan,Ergo Phizmiz,Instrumental,99.944,0.456672728061676
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,3,47710,Number 1,Dominic Lash & Nate Wooley,Jazz,83.513,0.7309516668319702
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,4,25398,Lhasa,Stefano Roncarolo & Sandro Marinoni,,51.116,0.5542173981666565
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,5,29478,Valentine,Falcao and Monashee,Folk,151.818,-0.020060354843735695
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,6,27160,Dilapitations,Dino Felipe,Electronic,85.894,0.4662415087223053
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,7,32895,croire que tout est possible,Hargreaves / Noyes / Duplant,Jazz,101.69,0.48486289381980896
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,8,14171,Grand Opening,We Are the Arm,Rock,99.534,0.025709012523293495
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,9,14635,Black Chorale,Pussyfinger,,159.766,0.17908893525600433
+spectral_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,10,23567,Putipu Island,Primix For Kids,,105.011,0.5609077215194702
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,1,18975,Air,Sandro Marinoni & Stefano Roncarolo,Jazz,185.61,0.5845975875854492
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,2,81513,Sneaker Chase,Podington Bear,,119.01,0.43241143226623535
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,3,3427,Bittersweet,Brother JT,Blues,95.513,0.5104642510414124
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,4,40224,Hidup Itu Pendek Seni Itu Panjang,Indie Art Wedding,,115.927,0.22203873097896576
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,5,11858,Life (prod. Frequency) / No Time To Live,6th Sense &amp; Mick Boogie,Hip-Hop,94.268,0.2625340521335602
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,6,33359,Child (Refugee) [Instrumental],Emay,,85.99,0.3112737834453583
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,7,100881,Filesharer's Lament,Blanket Music,Instrumental,71.252,0.3799990713596344
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,8,100852,I Noticed You,Blanket Music,Instrumental,117.423,0.562516987323761
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,9,23550,Ludo Is Een Amadees,Les Baudouins Morts,Rock,78.005,0.4596816897392273
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,10,24326,Your Rainbow Colour Changer,Damscray,,131.316,0.3039325773715973
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,1,18975,Air,Sandro Marinoni & Stefano Roncarolo,Jazz,185.61,0.5845975875854492
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,2,81513,Sneaker Chase,Podington Bear,,119.01,0.43241143226623535
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,3,3427,Bittersweet,Brother JT,Blues,95.513,0.5104642510414124
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,4,40224,Hidup Itu Pendek Seni Itu Panjang,Indie Art Wedding,,115.927,0.22203873097896576
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,5,11858,Life (prod. Frequency) / No Time To Live,6th Sense &amp; Mick Boogie,Hip-Hop,94.268,0.2625340521335602
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,6,33359,Child (Refugee) [Instrumental],Emay,,85.99,0.3112737834453583
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,7,100881,Filesharer's Lament,Blanket Music,Instrumental,71.252,0.3799990713596344
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,8,100852,I Noticed You,Blanket Music,Instrumental,117.423,0.562516987323761
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,9,23550,Ludo Is Een Amadees,Les Baudouins Morts,Rock,78.005,0.4596816897392273
+spectral_coclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,10,24326,Your Rainbow Colour Changer,Damscray,,131.316,0.3039325773715973
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,1,98587,The Voyeurs,Noir,,85.09,0.25326627492904663
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,2,12492,Sminky's Day,Sminky,,93.324,0.24152633547782898
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,3,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,4,45612,"Ro- or Nanobot, who cares?",Tom Woxom,Electronic,134.949,0.31280645728111267
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,5,22138,Big Bad Bernie,Barker,Electronic,190.778,0.42922818660736084
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,6,97657,When You're By Yourself,Jeffrey Lewis and the Rain,,105.604,0.33224084973335266
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,7,15955,Would you,Sminky,,106.969,0.3588533401489258
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,8,27796,Magic Moon vs. Stella Artois (ft. Magic Moon),colab,,90.033,0.4110269248485565
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,9,4834,Mount Misery,Parts and Labor,,101.345,0.3199096620082855
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,10,16107,Verlos os,D'r Sjaak,,142.699,0.3213469684123993
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,1,98587,The Voyeurs,Noir,,85.09,0.25326627492904663
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,2,12492,Sminky's Day,Sminky,,93.324,0.24152633547782898
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,3,34711,Avi Asheknazi & Taboo Plus - Matzav Movil Le Matzav,51%,,199.969,0.40054136514663696
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,4,45612,"Ro- or Nanobot, who cares?",Tom Woxom,Electronic,134.949,0.31280645728111267
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,5,22138,Big Bad Bernie,Barker,Electronic,190.778,0.42922818660736084
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,6,97657,When You're By Yourself,Jeffrey Lewis and the Rain,,105.604,0.33224084973335266
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,7,15955,Would you,Sminky,,106.969,0.3588533401489258
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,8,27796,Magic Moon vs. Stella Artois (ft. Magic Moon),colab,,90.033,0.4110269248485565
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,9,4834,Mount Misery,Parts and Labor,,101.345,0.3199096620082855
+spectral_coclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,10,16107,Verlos os,D'r Sjaak,,142.699,0.3213469684123993
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,1,47172,05 FLOW EXPERIMENTAL,SWERTE AND MADROTTER,Hip-Hop,175.977,0.48435983061790466
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,2,11820,Ate Ten,It's Notherground Music!!,Hip-Hop,94.521,0.38905587792396545
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,3,65745,Everpresent Future,Super Galactic Expansive,Hip-Hop,96.991,0.29285094141960144
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,4,36301,Happens to be,Lifeshows & Asthmatic Astronaut,Hip-Hop,95.009,0.32212957739830017
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,5,76482,Show Off,K. Sparks,Hip-Hop,171.842,0.3816259801387787
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,6,20459,Non puoi toccarti se sei omofobico,ZONA MC,Hip-Hop,138.469,0.26947176456451416
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,7,36379,Flow 4 Ever / 1Time2TheBeat (CC BY-SA 3.0),Raziel Jamaerah,,79.256,0.2432912290096283
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,8,46846,Valentines Day Directions for the Lonely,Monk Turner,Pop,185.993,0.28509265184402466
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,9,22514,Elemental Reflections,KemoSwaby,Hip-Hop,178.049,0.16927939653396606
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,10,44250,Deep,Joey Ripps,Hip-Hop,183.873,0.3230855166912079
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,1,47172,05 FLOW EXPERIMENTAL,SWERTE AND MADROTTER,Hip-Hop,175.977,0.48435983061790466
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,2,11820,Ate Ten,It's Notherground Music!!,Hip-Hop,94.521,0.38905587792396545
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,3,65745,Everpresent Future,Super Galactic Expansive,Hip-Hop,96.991,0.29285094141960144
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,4,36301,Happens to be,Lifeshows & Asthmatic Astronaut,Hip-Hop,95.009,0.32212957739830017
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,5,76482,Show Off,K. Sparks,Hip-Hop,171.842,0.3816259801387787
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,6,20459,Non puoi toccarti se sei omofobico,ZONA MC,Hip-Hop,138.469,0.26947176456451416
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,7,36379,Flow 4 Ever / 1Time2TheBeat (CC BY-SA 3.0),Raziel Jamaerah,,79.256,0.2432912290096283
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,8,46846,Valentines Day Directions for the Lonely,Monk Turner,Pop,185.993,0.28509265184402466
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,9,22514,Elemental Reflections,KemoSwaby,Hip-Hop,178.049,0.16927939653396606
+spectral_coclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,10,44250,Deep,Joey Ripps,Hip-Hop,183.873,0.3230855166912079
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,1,28414,Believe in Gravity,Rob Steady,,129.84,0.4079211950302124
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,2,17464,"Fuck Me, I'm Stupid",Latent Chaos,Rock,148.495,0.2101881206035614
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,3,20366,Toucan,Ergo Phizmiz,Instrumental,99.944,0.456672728061676
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,4,320,The Natives are Restless,Blah Blah Blah,Rock,126.665,0.5676540732383728
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,5,3262,Live at WFMU 10/25/08 (full set),Adept,,131.064,0.43698999285697937
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,6,28409,Melting Crosswords,Rob Steady,,96.559,0.4413917064666748
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,7,27154,bouche au scrubby,Tep,Electronic,111.86,0.5732813477516174
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,8,31554,This Is The Co-Op Sound,Falco Subbuteo,,61.791,0.6503043174743652
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,9,1721,Shit Your Pants,Sunshine Militant Children's Hour,Electronic,152.359,0.3889128565788269
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,10,23562,Phresh,Primix For Kids,,110.969,0.5009788870811462
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,1,28414,Believe in Gravity,Rob Steady,,129.84,0.4079211950302124
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,2,17464,"Fuck Me, I'm Stupid",Latent Chaos,Rock,148.495,0.2101881206035614
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,3,20366,Toucan,Ergo Phizmiz,Instrumental,99.944,0.456672728061676
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,4,320,The Natives are Restless,Blah Blah Blah,Rock,126.665,0.5676540732383728
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,5,3262,Live at WFMU 10/25/08 (full set),Adept,,131.064,0.43698999285697937
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,6,28409,Melting Crosswords,Rob Steady,,96.559,0.4413917064666748
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,7,27154,bouche au scrubby,Tep,Electronic,111.86,0.5732813477516174
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,8,31554,This Is The Co-Op Sound,Falco Subbuteo,,61.791,0.6503043174743652
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,9,1721,Shit Your Pants,Sunshine Militant Children's Hour,Electronic,152.359,0.3889128565788269
+spectral_coclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,10,23562,Phresh,Primix For Kids,,110.969,0.5009788870811462
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,1,24662,Sunset Eyes,Sore Eros,,78.191,0.458472341299057
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,2,3762,Snowy Parts of Scandinavia,Kinski,Rock,93.394,0.3249908685684204
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,3,29881,Midnight Morning,Willoughby,Rock,84.0,0.4743867814540863
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,4,100867,Soldier's Story,Blanket Music,Instrumental,79.845,0.5169641971588135
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,5,4200,Everywhere There,Sic Alps,Rock,67.621,0.3880455195903778
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,6,9553,Morning Birds,Kristin Hersh,Rock,86.429,0.46787673234939575
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,7,5399,Yerçekimsiz Ortam,Hayvanlar Alemi,Rock,103.324,0.2835325300693512
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,8,19670,There's Nothing Sexy About Time,Kinski,Rock,81.189,0.5240991115570068
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,9,4194,Brill Building,Sic Alps,Rock,99.41,0.28802165389060974
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,False,10,19355,"Giulia, Where Are You Now?",Kraus,Rock,107.496,0.5318084955215454
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,1,24662,Sunset Eyes,Sore Eros,,78.191,0.458472341299057
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,2,3762,Snowy Parts of Scandinavia,Kinski,Rock,93.394,0.3249908685684204
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,3,29881,Midnight Morning,Willoughby,Rock,84.0,0.4743867814540863
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,4,100867,Soldier's Story,Blanket Music,Instrumental,79.845,0.5169641971588135
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,5,4200,Everywhere There,Sic Alps,Rock,67.621,0.3880455195903778
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,6,9553,Morning Birds,Kristin Hersh,Rock,86.429,0.46787673234939575
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,7,5399,Yerçekimsiz Ortam,Hayvanlar Alemi,Rock,103.324,0.2835325300693512
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,8,19670,There's Nothing Sexy About Time,Kinski,Rock,81.189,0.5240991115570068
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,9,4194,Brill Building,Sic Alps,Rock,99.41,0.28802165389060974
+nmf_soft_biclustering,bi_minmax,562,Rock,Ex Lucky,Cinwaves,130.277,True,10,19355,"Giulia, Where Are You Now?",Kraus,Rock,107.496,0.5318084955215454
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,1,12089,The little extra,Vernon Lenoir,Electronic,130.496,0.33117029070854187
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,2,108292,Honey Suckle Blue,Celebration,Rock,109.997,0.07378468662500381
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,3,106391,Your Pain is My Satisfaction,Beta Dog,,100.007,0.2646099030971527
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,4,40838,Dis Papa Dis,Echo Lali,,160.015,0.3292140066623688
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,5,29530,Spooky Loop,8bit Betty,Electronic,120.042,0.12336616963148117
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,6,46841,All the Time,Monk Turner,Pop,86.702,0.4319261908531189
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,7,78994,Big Father 2,The Custodian of Records,Hip-Hop,179.886,0.19260920584201813
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,8,40624,return,The Re-Stoned,,153.354,0.2903571128845215
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,9,34479,Secondary version,Not From This World,Folk,120.321,0.4021313488483429
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,False,10,665,Disneyland (edit),Ethan Persoff,Electronic,109.914,0.27551522850990295
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,1,12089,The little extra,Vernon Lenoir,Electronic,130.496,0.33117029070854187
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,2,108292,Honey Suckle Blue,Celebration,Rock,109.997,0.07378468662500381
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,3,106391,Your Pain is My Satisfaction,Beta Dog,,100.007,0.2646099030971527
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,4,40838,Dis Papa Dis,Echo Lali,,160.015,0.3292140066623688
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,5,29530,Spooky Loop,8bit Betty,Electronic,120.042,0.12336616963148117
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,6,46841,All the Time,Monk Turner,Pop,86.702,0.4319261908531189
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,7,78994,Big Father 2,The Custodian of Records,Hip-Hop,179.886,0.19260920584201813
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,8,40624,return,The Re-Stoned,,153.354,0.2903571128845215
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,9,34479,Secondary version,Not From This World,Folk,120.321,0.4021313488483429
+nmf_soft_biclustering,bi_minmax,1863,Electronic,The Pattern Dome,The Tleilaxu Music Machine,118.542,True,10,665,Disneyland (edit),Ethan Persoff,Electronic,109.914,0.27551522850990295
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,1,76440,Imaginary Blues,Misay Day,Folk,102.995,0.451567143201828
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,2,35957,Taazru Et Ha'Eer,51%,,100.01,0.46060964465141296
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,3,11799,"2-0-0-9 feat. The Kid Daytona, 6th Sense, & Harlem's Cash {prod. 6th Sense}",It's Notherground Music!!,Hip-Hop,103.512,0.4617825448513031
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,4,11806,I Won't Let You Fall,It's Notherground Music!!,Hip-Hop,89.91,0.5632588863372803
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,5,95908,pyogenic ulcer,Suicidal Rap Orgy,Hip-Hop,128.855,0.21221405267715454
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,6,75199,Cowboy goes psychadelic,SOB Pariassound,Rock,128.675,0.3101731836795807
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,7,11801,The Cuchifritos Groove,It's Notherground Music!!,Hip-Hop,119.235,0.5404613614082336
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,8,124812,Seperated Junkfood,Remus,,95.005,0.4480644166469574
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,9,13744,The Tunnel feat. Rozewood Prod. Reeplay,Tha Connection,Hip-Hop,84.666,0.4391138255596161
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,False,10,20471,NeMito,ZONA MC,Hip-Hop,87.667,0.2620227634906769
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,1,76440,Imaginary Blues,Misay Day,Folk,102.995,0.451567143201828
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,2,35957,Taazru Et Ha'Eer,51%,,100.01,0.46060964465141296
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,3,11799,"2-0-0-9 feat. The Kid Daytona, 6th Sense, & Harlem's Cash {prod. 6th Sense}",It's Notherground Music!!,Hip-Hop,103.512,0.4617825448513031
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,4,11806,I Won't Let You Fall,It's Notherground Music!!,Hip-Hop,89.91,0.5632588863372803
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,5,95908,pyogenic ulcer,Suicidal Rap Orgy,Hip-Hop,128.855,0.21221405267715454
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,6,75199,Cowboy goes psychadelic,SOB Pariassound,Rock,128.675,0.3101731836795807
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,7,11801,The Cuchifritos Groove,It's Notherground Music!!,Hip-Hop,119.235,0.5404613614082336
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,8,124812,Seperated Junkfood,Remus,,95.005,0.4480644166469574
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,9,13744,The Tunnel feat. Rozewood Prod. Reeplay,Tha Connection,Hip-Hop,84.666,0.4391138255596161
+nmf_soft_biclustering,bi_minmax,11204,Hip-Hop,Steppin' In,Audible Intelligence,96.154,True,10,20471,NeMito,ZONA MC,Hip-Hop,87.667,0.2620227634906769
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,1,4452,Interview 3,Twi the Humble Feather,Folk,74.368,0.4866558015346527
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,2,650,Side Two - Jake's Theme / Intermission,Ethan Persoff,Electronic,143.16,0.4729314148426056
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,3,42233,[intro],Zlatne Uste Balkan Brass Band,International,129.777,0.22025859355926514
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,4,25398,Lhasa,Stefano Roncarolo & Sandro Marinoni,,51.116,0.5542173981666565
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,5,333,Blah intro,Blah Blah Blah,Rock,92.49,0.45507869124412537
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,6,3663,post-set interview,Golden Dogs,Rock,121.363,0.5235507488250732
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,7,13863,Banter with Marty,Soft Circle,Rock,186.953,0.44328051805496216
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,8,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,9,42232,[conclusion],Zlatne Uste Balkan Brass Band,International,140.668,0.2912757694721222
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,False,10,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,1,4452,Interview 3,Twi the Humble Feather,Folk,74.368,0.4866558015346527
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,2,650,Side Two - Jake's Theme / Intermission,Ethan Persoff,Electronic,143.16,0.4729314148426056
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,3,42233,[intro],Zlatne Uste Balkan Brass Band,International,129.777,0.22025859355926514
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,4,25398,Lhasa,Stefano Roncarolo & Sandro Marinoni,,51.116,0.5542173981666565
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,5,333,Blah intro,Blah Blah Blah,Rock,92.49,0.45507869124412537
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,6,3663,post-set interview,Golden Dogs,Rock,121.363,0.5235507488250732
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,7,13863,Banter with Marty,Soft Circle,Rock,186.953,0.44328051805496216
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,8,4517,Full Set,Dengue Fever,International,122.716,0.7166424989700317
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,9,42232,[conclusion],Zlatne Uste Balkan Brass Band,International,140.668,0.2912757694721222
+nmf_soft_biclustering,bi_minmax,31819,Classical,Simple Actions/Rules of Compossibility,Larry Polansky,82.856,True,10,4471,Full Session,Urinals,Rock,98.275,0.7422456741333008

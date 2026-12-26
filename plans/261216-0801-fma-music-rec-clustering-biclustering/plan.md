@@ -51,7 +51,7 @@ flowchart LR
 | 2 | [3-Layer Evaluation Harness & Cosine KNN Baseline](./phase-02-eval-harness-and-baseline.md) | Member 2 | 16/12 – 18/12 | Pending |
 | 3 | [1-Way Clustering Recommenders](./phase-03-one-way-clustering.md) | Member 3 | 19/12 – 22/12 | Pending |
 | 4 | [Bi-clustering Recommenders](./phase-04-biclustering.md) | Member 4 | 19/12 – 22/12 | Pending |
-| 5 | [Unified Comparison, Ablations & Case Studies](./phase-05-unified-ablations-and-case-studies.md) | Member 5 | 23/12 – 25/12 | Pending |
+| 5 | [Unified Comparison, Ablations & Case Studies](./phase-05-unified-ablations-and-case-studies.md) | Member 5 | 23/12 – 25/12 | [Local results ready](../../results/phase5_handoff.md), handoff pending |
 | 6 | [Report, Slides, Test Pass 3 & Submission Freeze](./phase-06-report-slides-and-qa-freeze.md) | Member 6 + All | 21/12 – 28/12 | Pending |
 
 ## Shared Contracts & Extension Trace

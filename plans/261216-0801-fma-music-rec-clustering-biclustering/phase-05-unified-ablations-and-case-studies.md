@@ -1,7 +1,7 @@
 ---
 phase: 5
 title: "Phase 5: Unified Comparison, Ablations & Case Studies"
-status: todo
+status: in-progress
 priority: P1
 effort: 3d
 dependencies: [3, 4]
@@ -30,10 +30,10 @@ Run the single locked `test_queries` evaluation across all 7 models (including m
 
 ## Requirements
 
-- [ ] **Zero test-set tuning:** All hyperparameters come strictly from `results/best_clustering.json` and `results/best_biclustering.json`.
-- [ ] <!-- Red-Team Fix #5 --> **Matched-Space Baseline Parity:** Report `CosineKNNBaseline` on `std_full`, `pca`, and `bi_minmax` alongside all 6 clustering/bi-clustering models in `results/test_metrics_overall.csv`.
-- [ ] <!-- Red-Team Fix #4 --> **Safe 8-Feature Ablation:** Use `X_echo_std.npy` for Baseline/1-Way Clustering and `X_echo_minmax.npy` (with `n_components=6`, `n_col_clusters=4`, `n_clusters=8`) for Bi-clustering so `NMF` and `Spectral*` never receive negatives or $k > F$.
-- [ ] **Qualitative Case Study:** Display Top-10 recommendations (Track Title, Artist, Genre, raw `tempo` BPM from `tracks_meta.parquet`, Cosine Sim) for 4 fixed seed tracks (`Rock`, `Electronic`, `Hip-Hop`, `Classical`/`Folk`) under both standard and `exclude_same_artist=True` modes, plus top defining features of 4 discovered biclusters.
+- [x] **Zero test-set tuning:** All hyperparameters come strictly from `results/best_clustering.json` and `results/best_biclustering.json`.
+- [x] <!-- Red-Team Fix #5 --> **Matched-Space Baseline Parity:** Report `CosineKNNBaseline` on `std_full`, `pca`, and `bi_minmax` alongside all 6 clustering/bi-clustering models in `results/test_metrics_overall.csv`.
+- [x] <!-- Red-Team Fix #4 --> **Safe 8-Feature Ablation:** Use `X_echo_std.npy` for Baseline/1-Way Clustering and `X_echo_minmax.npy` (with `n_components=6`, `n_col_clusters=4`, `n_clusters=8`) for Bi-clustering so `NMF` and `Spectral*` never receive negatives or $k > F$.
+- [x] **Qualitative Case Study:** Display Top-10 recommendations (Track Title, Artist, Genre, raw `tempo` BPM from `tracks_meta.parquet`, Cosine Sim) for 4 fixed seed tracks (`Rock`, `Electronic`, `Hip-Hop`, `Classical`/`Folk`) under both standard and `exclude_same_artist=True` modes, plus top defining features of 4 discovered biclusters.
 
 ## Implementation Steps
 
@@ -43,9 +43,11 @@ Run the single locked `test_queries` evaluation across all 7 models (including m
 
 ## Todo
 
-- [ ] Implement and run `src/run_final_eval.py`
-- [ ] Generate `fig1`–`fig5` and qualitative Top-10 + bicluster tables in `notebooks/04_final_comparison_and_cases.ipynb`
+- [x] Implement and run `src/run_final_eval.py`
+- [x] Generate `fig1`–`fig5` and qualitative Top-10 + bicluster tables in `notebooks/04_final_comparison_and_cases.ipynb`
 - [ ] Hand off verified CSVs and figures to Member 6 by **25/12 Evening**
+
+Local evaluation, notebook and figures verified. [Phase 5 results and limitations](../../results/phase5_handoff.md) are ready for Member 6. Delivery and Colab QA are pending.
 
 ## Verification
 
