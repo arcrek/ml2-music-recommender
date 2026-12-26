@@ -1,4 +1,2 @@
-model,family,feature_set,n_clusters,n_col_clusters,davies_bouldin,quantization_error,silhouette,purity,rand_index,ari,jaccard,genre_precision@10,macro_genre_precision@10,artist_excl_genre_p10,same_artist_rate@10,unlabeled_rate@10,mean_cosine_sim@10,coverage@10,fit_time_s,query_ms_per_track
-cosine_knn,baseline,std_full,,,,,,,,,,0.6791196388261852,0.5716075381417801,0.6251693002257337,0.16376975169300229,0.0,0.5497567987334379,0.35859547566455935,0.021036530000856146,0.17634096161754587
-cosine_knn,baseline,pca,,,,,,,,,,0.6755079006772009,0.5577014506483229,0.6256207674943567,0.1544018058690745,0.0,0.548184303243058,0.37131540863736767,0.0030053029768168926,0.08367640970818253
-cosine_knn,baseline,bi_minmax,,,,,,,,,,0.6794582392776524,0.568804630488898,0.635214446952596,0.15474040632054178,0.0,0.45560194745357097,0.32980425013329273,0.0033082389854826033,0.09279174267805264
+model,family,feature_set,n_clusters,quantization_error,davies_bouldin,purity,nmi,rand_index,jaccard,ari,genre_precision@10,artist_excl_genre_p10,coverage@10,fit_time_s,query_ms_per_track
+cosine_knn,baseline,std,,,,,,,,,0.6718961625282168,0.620428893905192,0.36468885672937773,0.02114112101844512,0.17814056547206214

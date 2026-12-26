@@ -2,12 +2,14 @@
 
 from src.models.base import (
     BaseRecommender,
-    top_k_cosine_neighbors,
-    verify_data_manifest,
+    l2_normalize_rows,
+    recommend_within_clusters,
+    top_k_cosine_from_normalized,
 )
 
 __all__ = [
     "BaseRecommender",
-    "top_k_cosine_neighbors",
-    "verify_data_manifest",
+    "l2_normalize_rows",
+    "recommend_within_clusters",
+    "top_k_cosine_from_normalized",
 ]
