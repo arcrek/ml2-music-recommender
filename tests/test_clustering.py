@@ -1,4 +1,4 @@
-"""Unit tests for 1-Way Clustering recommenders (Phase 3)."""
+"""Unit tests for 1-Way Agglomerative Hierarchical Clustering (AHC) recommender."""
 
 from __future__ import annotations
 
@@ -7,8 +7,6 @@ import pytest
 
 from src.models.clustering import (
     AgglomerativeRecommender,
-    KMeansRecommender,
-    MiniBatchKMeansRecommender,
     _recommend_within_cluster,
 )
 
@@ -35,10 +33,6 @@ def _make_clustered_fixture(
 @pytest.mark.parametrize(
     "model_factory",
     [
-        lambda: KMeansRecommender(n_clusters=6, n_init=10, normalize_l2=True, random_state=42),
-        lambda: MiniBatchKMeansRecommender(
-            n_clusters=6, batch_size=32, n_init=10, normalize_l2=True, random_state=42
-        ),
         lambda: AgglomerativeRecommender(
             n_clusters=6, linkage="ward", metric="euclidean", n_neighbors_conn=10
         ),
@@ -47,7 +41,7 @@ def _make_clustered_fixture(
         ),
     ],
 )
-def test_clustering_models_basic_contract(model_factory) -> None:
+def test_ahc_models_basic_contract(model_factory) -> None:
     X, artist_ids, query_indices = _make_clustered_fixture()
     model = model_factory()
 
@@ -66,17 +60,11 @@ def test_clustering_models_basic_contract(model_factory) -> None:
         assert len(set(rec_list)) == 10
 
 
-@pytest.mark.parametrize(
-    "model_factory",
-    [
-        lambda: KMeansRecommender(n_clusters=6, n_init=10, random_state=42),
-        lambda: MiniBatchKMeansRecommender(n_clusters=6, batch_size=32, n_init=10, random_state=42),
-        lambda: AgglomerativeRecommender(n_clusters=6, linkage="ward", metric="euclidean", n_neighbors_conn=10),
-    ],
-)
-def test_exclude_same_artist(model_factory) -> None:
+def test_ahc_exclude_same_artist() -> None:
     X, artist_ids, query_indices = _make_clustered_fixture()
-    model = model_factory().fit(X)
+    model = AgglomerativeRecommender(
+        n_clusters=6, linkage="ward", metric="euclidean", n_neighbors_conn=10
+    ).fit(X)
 
     recs = model.recommend(query_indices, k=10, artist_ids=artist_ids, exclude_same_artist=True)
     for q, rec_list in recs.items():
@@ -87,7 +75,6 @@ def test_exclude_same_artist(model_factory) -> None:
 
 
 def test_tiny_cluster_fallback_expands_to_nearest_centroids() -> None:
-    # Cluster 0 has only 3 tracks (query 0 + 2 neighbors), cluster 1 & 2 hold the rest.
     X = np.eye(20, dtype=np.float32)
     labels = np.array([0, 0, 0] + [1] * 8 + [2] * 9, dtype=np.int32)
     centroids = np.zeros((3, 20), dtype=np.float32)
@@ -108,12 +95,11 @@ def test_tiny_cluster_fallback_expands_to_nearest_centroids() -> None:
     assert len(recs[0]) == 10
     assert 0 not in recs[0]
     assert len(set(recs[0])) == 10
-    # Tracks 1 and 2 from cluster 0 must appear before fallback tracks
     assert set(recs[0][:2]) == {1, 2}
 
 
 def test_recommend_before_fit_raises() -> None:
-    model = KMeansRecommender()
+    model = AgglomerativeRecommender()
     with pytest.raises(RuntimeError):
         model.get_labels()
     with pytest.raises(RuntimeError):

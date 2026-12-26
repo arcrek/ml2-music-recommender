@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 from pathlib import Path
 from typing import Any
@@ -63,10 +64,78 @@ def _coerce_int_index(df: pd.DataFrame) -> pd.DataFrame:
     return cleaned
 
 
-def load_tracks_metadata(tracks_csv: Path) -> pd.DataFrame:
-    """Load canonical track metadata and native artist-grouped splits from tracks.csv."""
+def load_top_genre_lookup(genres_csv: Path) -> dict[int, str]:
+    """Map every FMA genre_id to its canonical top-level genre title from genres.csv."""
+    genres_df = pd.read_csv(genres_csv, index_col=0)
+    genres_df = _coerce_int_index(genres_df)
+    top_ids = pd.to_numeric(genres_df["top_level"], errors="coerce")
+    titles = genres_df["title"].fillna("").astype(str).str.strip()
+    title_by_id = titles.to_dict()
+
+    lookup: dict[int, str] = {}
+    for gid, top_val in top_ids.items():
+        if pd.notna(top_val):
+            top_title = title_by_id.get(int(top_val), "")
+            if top_title:
+                lookup[int(gid)] = top_title
+    return lookup
+
+
+def parse_track_top_genres(
+    raw_genres_val: Any,
+    top_lookup: dict[int, str],
+    fallback_genre_top: str | None = None,
+) -> str:
+    """Resolve FMA ('track', 'genres_all') ID list into sorted pipe-joined top-level titles."""
+    resolved: set[str] = set()
+    if raw_genres_val is not None and not pd.isna(raw_genres_val):
+        text = str(raw_genres_val).strip()
+        if text.startswith("[") and text.endswith("]"):
+            try:
+                raw_ids = ast.literal_eval(text)
+            except (ValueError, SyntaxError):
+                raw_ids = []
+            if isinstance(raw_ids, list):
+                for item in raw_ids:
+                    try:
+                        gid = int(item)
+                      
+                    except (TypeError, ValueError):
+                        continue
+                    if gid in top_lookup:
+                        resolved.add(top_lookup[gid])
+    if not resolved and fallback_genre_top:
+        resolved.add(str(fallback_genre_top).strip())
+    return "|".join(sorted(resolved))
+
+
+def load_tracks_metadata(
+    tracks_csv: Path,
+    genres_csv: Path | None = None,
+) -> pd.DataFrame:
+    """Load canonical track metadata, multi-label top genres, and native artist-grouped splits."""
     raw = pd.read_csv(tracks_csv, index_col=0, header=[0, 1], low_memory=False)
     raw = _coerce_int_index(raw)
+
+    genre_top_clean = raw[("track", "genre_top")].apply(
+        lambda val: None
+        if pd.isna(val) or str(val).strip() == ""
+        else str(val).strip()
+    )
+
+    if genres_csv is not None and Path(genres_csv).is_file():
+        top_lookup = load_top_genre_lookup(Path(genres_csv))
+        raw_genres_col = (
+            raw[("track", "genres_all")]
+            if ("track", "genres_all") in raw.columns
+            else raw[("track", "genres")]
+        )
+        genres_top_all = [
+            parse_track_top_genres(g_val, top_lookup, fallback_genre_top=g_top)
+            for g_val, g_top in zip(raw_genres_col.tolist(), genre_top_clean.tolist())
+        ]
+    else:
+        genres_top_all = [g_top or "" for g_top in genre_top_clean.tolist()]
 
     meta = pd.DataFrame(
         {
@@ -75,15 +144,11 @@ def load_tracks_metadata(tracks_csv: Path) -> pd.DataFrame:
             "artist_id": pd.to_numeric(raw[("artist", "id")], errors="coerce"),
             "album": raw[("album", "title")],
             "listens": pd.to_numeric(raw[("track", "listens")], errors="coerce"),
-            "genre_top": raw[("track", "genre_top")],
+            "genre_top": genre_top_clean,
+            "genres_top_all": genres_top_all,
             "split": raw[("set", "split")],
         },
         index=raw.index,
-    )
-    meta["genre_top"] = meta["genre_top"].apply(
-        lambda val: None
-        if pd.isna(val) or str(val).strip() == ""
-        else str(val).strip()
     )
     return meta
 
@@ -211,8 +276,8 @@ def build_feature_matrices(
     seed: int = SEED,
 ) -> dict[str, Any]:
     """Generate standardized, PCA, bi-clustering, and EchoNest-8 matrices."""
-    if "genre_top" in df_clean.columns:
-        raise ValueError("Target label 'genre_top' must never appear in feature matrices.")
+    if "genre_top" in df_clean.columns or "genres_top_all" in df_clean.columns:
+        raise ValueError("Target genre labels must never appear in feature matrices.")
 
     X_std_full_64 = StandardScaler().fit_transform(df_clean.to_numpy(dtype=np.float64))
     X_std_full = X_std_full_64.astype(np.float32)
@@ -260,6 +325,15 @@ def build_metadata_and_splits(
     n_tracks = len(tracks_aligned)
     is_labeled = tracks_aligned["genre_top"].notna().to_numpy(dtype=bool)
 
+    if "genres_top_all" in tracks_aligned.columns:
+        genres_top_all_arr = (
+            tracks_aligned["genres_top_all"].fillna("").astype(str).to_numpy()
+        )
+    else:
+        genres_top_all_arr = (
+            tracks_aligned["genre_top"].fillna("").astype(str).to_numpy()
+        )
+
     tracks_meta = pd.DataFrame(
         {
             "row_idx": np.arange(n_tracks, dtype=np.int32),
@@ -271,6 +345,7 @@ def build_metadata_and_splits(
             "listens": tracks_aligned["listens"].fillna(0).to_numpy(dtype=np.int64),
             "tempo": raw_tempo.loc[tracks_aligned.index].to_numpy(dtype=np.float32),
             "genre_top": tracks_aligned["genre_top"].to_numpy(dtype=object),
+            "genres_top_all": genres_top_all_arr,
             "is_labeled": is_labeled,
             "split": tracks_aligned["split"].fillna("").astype(str).to_numpy(),
         }
@@ -336,7 +411,9 @@ def run_data_prep(
         for name, path in csv_paths.items()
     }
 
-    tracks_df = load_tracks_metadata(csv_paths["tracks.csv"])
+    tracks_df = load_tracks_metadata(
+        csv_paths["tracks.csv"], genres_csv=csv_paths["genres.csv"]
+    )
     echo_df, raw_tempo = load_echonest_features(csv_paths["echonest.csv"])
     candidate_ids = set(tracks_df.index.tolist()) & set(echo_df.index.tolist())
     librosa_df = load_librosa_features_chunked(
@@ -374,10 +451,17 @@ def run_data_prep(
     n_tracks = int(len(tracks_meta))
     n_labeled = int(tracks_meta["is_labeled"].sum())
     n_unlabeled = n_tracks - n_labeled
+    n_multilabel_covered = int((tracks_meta["genres_top_all"].str.len() > 0).sum())
     n_genres = int(tracks_meta["genre_top"].dropna().nunique())
-    if n_labeled != 9355 or n_unlabeled != 3774 or n_genres != 12:
+    if (
+        n_labeled != 9355
+        or n_unlabeled != 3774
+        or n_multilabel_covered != 13129
+        or n_genres != 12
+    ):
         raise AssertionError(
-            f"Unexpected label distribution: labeled={n_labeled}, unlabeled={n_unlabeled}, genres={n_genres}"
+            f"Unexpected label distribution: labeled={n_labeled}, unlabeled={n_unlabeled}, "
+            f"multilabel_covered={n_multilabel_covered}, genres={n_genres}"
         )
     if len(query_indices["val_queries"]) != 886 or len(query_indices["test_queries"]) != 849:
         raise AssertionError(
@@ -420,6 +504,7 @@ def run_data_prep(
         "n_tracks": n_tracks,
         "n_labeled": n_labeled,
         "n_unlabeled": n_unlabeled,
+        "n_multilabel_covered": n_multilabel_covered,
         "n_val_queries": len(query_indices["val_queries"]),
         "n_test_queries": len(query_indices["test_queries"]),
         "n_genres": n_genres,

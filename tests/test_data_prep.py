@@ -60,7 +60,12 @@ def test_extract_fma_zip_allowlist_skips_pickle(tmp_path: Path) -> None:
     dest_dir = tmp_path / "raw_out"
     hashes = extract_fma_zip(good_zip, dest_dir=dest_dir, verify_sha1=False)
 
-    assert set(hashes.keys()) == {"tracks.csv", "echonest.csv", "features.csv"}
+    assert set(hashes.keys()) == {
+        "tracks.csv",
+        "genres.csv",
+        "echonest.csv",
+        "features.csv",
+    }
     assert all(len(digest) == 64 for digest in hashes.values())
     assert not (dest_dir / "fma_metadata" / "not_found.pickle").exists()
     assert not (dest_dir / "fma_metadata" / "extra.txt").exists()
@@ -161,7 +166,7 @@ def test_build_feature_matrices_rejects_genre_top() -> None:
     df_echo = pd.DataFrame(
         {f"echo_f{i}": rng.uniform(0, 1, size=20) for i in range(8)}
     )
-    with pytest.raises(ValueError, match="genre_top"):
+    with pytest.raises(ValueError, match="genre"):
         build_feature_matrices(df_clean, df_echo, seed=SEED)
 
 
@@ -301,7 +306,7 @@ def test_pca_retains_at_least_90_percent_variance() -> None:
 
 
 def test_tracks_meta_canonical_schema_and_counts() -> None:
-    """tracks_meta.parquet must follow the canonical 11-column schema and FMA counts."""
+    """tracks_meta.parquet must follow the canonical 12-column schema and 100% multi-label coverage."""
     meta = pd.read_parquet(DATA_PROCESSED_DIR / "tracks_meta.parquet")
     expected_cols = [
         "row_idx",
@@ -313,6 +318,7 @@ def test_tracks_meta_canonical_schema_and_counts() -> None:
         "listens",
         "tempo",
         "genre_top",
+        "genres_top_all",
         "is_labeled",
         "split",
     ]
@@ -321,6 +327,9 @@ def test_tracks_meta_canonical_schema_and_counts() -> None:
     assert (meta["row_idx"].to_numpy() == np.arange(13129)).all()
     assert int(meta["is_labeled"].sum()) == 9355
     assert int((~meta["is_labeled"]).sum()) == 3774
+    assert int((meta["genres_top_all"].str.len() > 0).sum()) == 13129
+    labeled_sub = meta.loc[meta["is_labeled"]]
+    assert (labeled_sub["genres_top_all"] == labeled_sub["genre_top"]).all()
     assert meta["genre_top"].dropna().nunique() == 12
     assert meta["artist_id"].notna().all()
     assert (meta["tempo"] > 0.0).all()

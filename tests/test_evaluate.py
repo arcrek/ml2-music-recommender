@@ -153,6 +153,20 @@ def test_evaluate_predictions_n_labeled_zero_guard_and_mixed_list() -> None:
     assert res_mixed["unlabeled_rate@10"] == pytest.approx(0.4)
 
 
+def test_evaluate_predictions_multilabel_genres_top_all_rescues_missing_genre_top() -> None:
+    """Multi-genre tracks (genre_top=None, genres_top_all='Folk|Rock') count as true Rock hits."""
+    genres: list[str | None] = ["Rock"] + ["Rock"] * 4 + [None] * 3 + [None] * 3
+    meta = _make_tracks_meta(genres)
+    meta["genres_top_all"] = (
+        ["Rock"] + ["Rock"] * 4 + ["Folk|Rock"] * 3 + ["Electronic|Jazz"] * 3
+    )
+    X_cos = np.eye(11, dtype=np.float32)
+
+    res = evaluate_predictions({0: list(range(1, 11))}, meta, X_cos, k=10, min_genre_support=1)
+    assert res["genre_precision@10"] == pytest.approx(0.7)
+    assert res["unlabeled_rate@10"] == pytest.approx(0.0)
+
+
 def test_evaluate_predictions_validation_guards() -> None:
     """Self-recommendation, duplicates, wrong length, and out-of-bounds must raise ValueError."""
     meta = _make_tracks_meta(["Rock"] * 12)

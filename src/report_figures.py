@@ -44,20 +44,40 @@ FAMILY_COLORS: dict[str, str] = {
 }
 
 
+def _format_model_label(row: pd.Series) -> str:
+    model = str(row["model"])
+    if model == "cosine_knn":
+        return "Baseline: Cosine KNN"
+    k_str = f"k={int(row['n_clusters'])}" if pd.notna(row.get("n_clusters")) else ""
+    if model == "agglomerative":
+        return f"1-Way: AHC ({k_str})" if k_str else "1-Way: AHC"
+    if model == "spectral_coclustering":
+        return f"2-Way: Spectral Co-clustering ({k_str})" if k_str else "2-Way: Spectral Co-clustering"
+    return model
+
+
 def plot_test_model_comparison(overall_df: pd.DataFrame, out_path: Path) -> Path:
     """Render single-panel Test Genre P@10 vs. Artist-Excluded P@10 + Latency comparison."""
     ord_rows = []
-    for m_key, f_key in LABEL_MAP:
-        matches = overall_df[
-            (overall_df["model"] == m_key) & (overall_df["feature_set"] == f_key)
-        ]
+    for m_key, f_key in (
+        ("cosine_knn", "std_full"),
+        ("agglomerative", None),
+        ("spectral_coclustering", "bi_minmax"),
+    ):
+        matches = (
+            overall_df[overall_df["model"] == m_key]
+            if f_key is None
+            else overall_df[
+                (overall_df["model"] == m_key) & (overall_df["feature_set"] == f_key)
+            ]
+        )
         if matches.empty:
             raise KeyError(f"Missing ({m_key}, {f_key}) in test_metrics_overall.csv")
         ord_rows.append(matches.iloc[0])
 
     plot_df = pd.DataFrame(ord_rows).reset_index(drop=True)
     plot_df["display_name"] = [
-        f"{LABEL_MAP[(r['model'], r['feature_set'])]}  [{r['query_ms_per_track']:.3f} ms]"
+        f"{_format_model_label(r)}  [{r['query_ms_per_track']:.3f} ms]"
         for _, r in plot_df.iterrows()
     ]
 
@@ -121,8 +141,9 @@ def plot_test_model_comparison(overall_df: pd.DataFrame, out_path: Path) -> Path
     ax.set_yticks(y)
     ax.set_yticklabels(plot_df["display_name"], fontsize=10)
     ax.invert_yaxis()
-    ax.set_xlim(0, 0.54)
-    ax.set_xlabel("Top-10 Genre Precision on Artist-Disjoint Test Set (849 Queries)")
+    x_max = max(0.68, float(plot_df["genre_precision@10"].max()) * 1.16)
+    ax.set_xlim(0, x_max)
+    ax.set_xlabel("Top-10 Multi-Label Genre Precision on Artist-Disjoint Test Set (849 Queries)")
     ax.set_title(
         "Test Top-10 Recommendation Accuracy & Query Latency [ms/track]",
         fontweight="bold",

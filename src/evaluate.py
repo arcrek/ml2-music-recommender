@@ -177,6 +177,34 @@ def _validate_tracks_meta_alignment(tracks_meta: pd.DataFrame) -> None:
             )
 
 
+def _extract_top_genre_sets(tracks_meta: pd.DataFrame) -> list[frozenset[str]]:
+    """Resolve per-track top-level genre sets from genres_top_all (or fallback genre_top)."""
+    if "genres_top_all" in tracks_meta.columns:
+        resolved: list[frozenset[str]] = []
+        for raw_all, raw_top in zip(
+            tracks_meta["genres_top_all"].tolist(),
+            tracks_meta["genre_top"].tolist(),
+        ):
+            parts = (
+                [g.strip() for g in str(raw_all).split("|") if g.strip()]
+                if raw_all is not None and not pd.isna(raw_all)
+                else []
+            )
+            if not parts and raw_top is not None and not pd.isna(raw_top):
+                top_str = str(raw_top).strip()
+                if top_str:
+                    parts = [top_str]
+            resolved.append(frozenset(parts))
+        return resolved
+
+    return [
+        frozenset([str(g).strip()])
+        if (g is not None and not pd.isna(g) and str(g).strip())
+        else frozenset()
+        for g in tracks_meta["genre_top"].tolist()
+    ]
+
+
 def evaluate_predictions(
     preds: dict[int, list[int]],
     tracks_meta: pd.DataFrame,
@@ -200,6 +228,8 @@ def evaluate_predictions(
 
     is_labeled = tracks_meta["is_labeled"].to_numpy(dtype=bool)
     genres = tracks_meta["genre_top"].to_numpy(dtype=object)
+    top_genre_sets = _extract_top_genre_sets(tracks_meta)
+    has_top_genres = np.asarray([len(s) > 0 for s in top_genre_sets], dtype=bool)
     artist_ids = tracks_meta["artist_id"].to_numpy()
 
     cos_dtype = np.float64 if X_cos.dtype == np.float64 else np.float32
@@ -235,19 +265,18 @@ def evaluate_predictions(
             raise ValueError(f"Query {q} contains out-of-bounds recommendation index.")
 
         rec_arr = np.asarray(rec_ints, dtype=np.int64)
-        rec_labeled = is_labeled[rec_arr]
-        n_labeled = int(np.sum(rec_labeled))
+        n_covered = int(np.sum(has_top_genres[rec_arr]))
 
-        # Option A: fixed denominator k; count labeled hits matching query genre (0.0 if none labeled).
-        if n_labeled == 0 or not is_labeled[q]:
+        # Multi-label FMA top-genre match: credit recommendations containing query's genre_top.
+        if n_covered == 0 or not is_labeled[q]:
             q_p10 = 0.0
         else:
-            q_genre = genres[q]
-            hits = int(np.sum(rec_labeled & (genres[rec_arr] == q_genre)))
+            q_genre = str(genres[q])
+            hits = sum(1 for r in rec_ints if q_genre in top_genre_sets[r])
             q_p10 = hits / k
 
         q_p10_scores.append(q_p10)
-        unlabeled_rates.append((k - n_labeled) / k)
+        unlabeled_rates.append((k - n_covered) / k)
         same_artist_rates.append(float(np.mean(artist_ids[rec_arr] == artist_ids[q])))
         cosine_sims.append(float(np.mean(X_norm[rec_arr] @ X_norm[q])))
         unique_recs.update(rec_ints)

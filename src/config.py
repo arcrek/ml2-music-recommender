@@ -14,6 +14,7 @@ FMA_ZIP_URL: str = "https://os.unil.cloud.switch.ch/fma/fma_metadata.zip"
 FMA_ZIP_SHA1: str = "f0df49ffe5f2a6008d7dc83c6915b31835dfe733"
 ALLOWLISTED_CSV_MEMBERS: tuple[str, ...] = (
     "fma_metadata/tracks.csv",
+    "fma_metadata/genres.csv",
     "fma_metadata/echonest.csv",
     "fma_metadata/features.csv",
 )
@@ -49,10 +50,11 @@ def verify_zip_sha1(zip_path: Path, expected_sha1: str = FMA_ZIP_SHA1) -> str:
 
 
 def get_raw_csv_paths(raw_dir: Path = DATA_RAW_DIR) -> dict[str, Path]:
-    """Return canonical paths to the three allowlisted FMA metadata CSV files."""
+    """Return canonical paths to the four allowlisted FMA metadata CSV files."""
     base_dir = Path(raw_dir) / "fma_metadata"
     return {
         "tracks.csv": base_dir / "tracks.csv",
+        "genres.csv": base_dir / "genres.csv",
         "echonest.csv": base_dir / "echonest.csv",
         "features.csv": base_dir / "features.csv",
     }

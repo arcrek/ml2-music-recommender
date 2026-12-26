@@ -1,9 +1,9 @@
-"""1-Way Clustering music recommenders (K-Means, MiniBatchKMeans, AHC)."""
+"""1-Way Agglomerative Hierarchical Clustering (AHC) music recommender."""
 
 from __future__ import annotations
 
 import numpy as np
-from sklearn.cluster import AgglomerativeClustering, KMeans, MiniBatchKMeans
+from sklearn.cluster import AgglomerativeClustering
 from sklearn.neighbors import kneighbors_graph
 
 from src.models.base import BaseRecommender, _top_k_cosine_from_normalized
@@ -137,110 +137,7 @@ def _recommend_within_cluster(
     return {int(q): recommendations[int(q)] for q in q_arr}
 
 
-class _BaseOneWayClusteringRecommender(BaseRecommender):
-    """Shared fit/get_labels/recommend boilerplate for 1-way clustering recommenders."""
-
-    def __init__(self, n_clusters: int = 16) -> None:
-        self.n_clusters = n_clusters
-        self.X_norm_: np.ndarray | None = None
-        self.labels_: np.ndarray | None = None
-        self.centroids_: np.ndarray | None = None
-
-    def get_labels(self) -> np.ndarray | None:
-        if self.labels_ is None:
-            raise RuntimeError("Model has not been fitted yet.")
-        return self.labels_
-
-    def recommend(
-        self,
-        query_indices: np.ndarray,
-        k: int = 10,
-        artist_ids: np.ndarray | None = None,
-        exclude_same_artist: bool = False,
-    ) -> dict[int, list[int]]:
-        if self.X_norm_ is None or self.labels_ is None or self.centroids_ is None:
-            raise RuntimeError("Model has not been fitted yet.")
-        return _recommend_within_cluster(
-            X_norm=self.X_norm_,
-            labels=self.labels_,
-            centroids=self.centroids_,
-            query_indices=np.asarray(query_indices, dtype=np.int64),
-            k=k,
-            artist_ids=artist_ids,
-            exclude_same_artist=exclude_same_artist,
-        )
-
-
-class KMeansRecommender(_BaseOneWayClusteringRecommender):
-    """1-Way K-Means recommender with explicit n_init=10 and L2 normalization option."""
-
-    def __init__(
-        self,
-        n_clusters: int = 16,
-        n_init: int = 10,
-        normalize_l2: bool = True,
-        random_state: int = 42,
-    ) -> None:
-        super().__init__(n_clusters=n_clusters)
-        self.n_init = n_init
-        self.normalize_l2 = normalize_l2
-        self.random_state = random_state
-        self.model_: KMeans | None = None
-
-    def fit(self, X: np.ndarray) -> "KMeansRecommender":
-        X_f32 = np.asarray(X, dtype=np.float32)
-        self.X_norm_ = _l2_normalize_rows(X_f32)
-        X_fit = self.X_norm_ if self.normalize_l2 else X_f32
-
-        self.model_ = KMeans(
-            n_clusters=self.n_clusters,
-            n_init=self.n_init,
-            random_state=self.random_state,
-        )
-        self.labels_ = self.model_.fit_predict(X_fit).astype(np.int32)
-        self.centroids_ = _compute_normalized_centroids(
-            self.X_norm_, self.labels_, self.n_clusters
-        )
-        return self
-
-
-class MiniBatchKMeansRecommender(_BaseOneWayClusteringRecommender):
-    """1-Way MiniBatchKMeans recommender for fast clustering."""
-
-    def __init__(
-        self,
-        n_clusters: int = 16,
-        batch_size: int = 1024,
-        n_init: int = 10,
-        normalize_l2: bool = True,
-        random_state: int = 42,
-    ) -> None:
-        super().__init__(n_clusters=n_clusters)
-        self.batch_size = batch_size
-        self.n_init = n_init
-        self.normalize_l2 = normalize_l2
-        self.random_state = random_state
-        self.model_: MiniBatchKMeans | None = None
-
-    def fit(self, X: np.ndarray) -> "MiniBatchKMeansRecommender":
-        X_f32 = np.asarray(X, dtype=np.float32)
-        self.X_norm_ = _l2_normalize_rows(X_f32)
-        X_fit = self.X_norm_ if self.normalize_l2 else X_f32
-
-        self.model_ = MiniBatchKMeans(
-            n_clusters=self.n_clusters,
-            batch_size=self.batch_size,
-            n_init=self.n_init,
-            random_state=self.random_state,
-        )
-        self.labels_ = self.model_.fit_predict(X_fit).astype(np.int32)
-        self.centroids_ = _compute_normalized_centroids(
-            self.X_norm_, self.labels_, self.n_clusters
-        )
-        return self
-
-
-class AgglomerativeRecommender(_BaseOneWayClusteringRecommender):
+class AgglomerativeRecommender(BaseRecommender):
     """1-Way Agglomerative Hierarchical Clustering recommender with k-NN connectivity."""
 
     def __init__(
@@ -250,10 +147,13 @@ class AgglomerativeRecommender(_BaseOneWayClusteringRecommender):
         metric: str = "euclidean",
         n_neighbors_conn: int = 20,
     ) -> None:
-        super().__init__(n_clusters=n_clusters)
+        self.n_clusters = n_clusters
         self.linkage = linkage
         self.metric = metric
         self.n_neighbors_conn = n_neighbors_conn
+        self.X_norm_: np.ndarray | None = None
+        self.labels_: np.ndarray | None = None
+        self.centroids_: np.ndarray | None = None
         self.model_: AgglomerativeClustering | None = None
 
     def fit(self, X: np.ndarray) -> "AgglomerativeRecommender":
@@ -281,3 +181,27 @@ class AgglomerativeRecommender(_BaseOneWayClusteringRecommender):
             self.X_norm_, self.labels_, self.n_clusters
         )
         return self
+
+    def get_labels(self) -> np.ndarray | None:
+        if self.labels_ is None:
+            raise RuntimeError("Model has not been fitted yet.")
+        return self.labels_
+
+    def recommend(
+        self,
+        query_indices: np.ndarray,
+        k: int = 10,
+        artist_ids: np.ndarray | None = None,
+        exclude_same_artist: bool = False,
+    ) -> dict[int, list[int]]:
+        if self.X_norm_ is None or self.labels_ is None or self.centroids_ is None:
+            raise RuntimeError("Model has not been fitted yet.")
+        return _recommend_within_cluster(
+            X_norm=self.X_norm_,
+            labels=self.labels_,
+            centroids=self.centroids_,
+            query_indices=np.asarray(query_indices, dtype=np.int64),
+            k=k,
+            artist_ids=artist_ids,
+            exclude_same_artist=exclude_same_artist,
+        )

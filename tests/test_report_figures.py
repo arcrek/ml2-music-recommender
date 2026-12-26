@@ -27,7 +27,7 @@ def test_streamlined_figure_renderers_do_not_mutate_phase5_bundle(tmp_path: Path
     val_bi = pd.read_csv(RESULTS_DIR / "val_biclustering.csv")
 
     p1 = plot_test_model_comparison(overall_df, tmp_path / "f1.png")
-    p2 = plot_k_sensitivity_1v1(val_clust, val_bi, 8, 16, tmp_path / "f2.png")
+    p2 = plot_k_sensitivity_1v1(val_clust, val_bi, 8, 12, tmp_path / "f2.png")
 
     rng = np.random.default_rng(42)
     X_syn = rng.uniform(0.05, 0.95, size=(64, 12)).astype(np.float32)
