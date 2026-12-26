@@ -1,0 +1,215 @@
+{
+  "inputs": {
+    "best_clustering.json": "20167c4c9fe4c7e48ff22cb2ecfe39daebea985cd2b3a1175dec9745a3baa4ac",
+    "best_biclustering.json": "ba0aebba0176be3574c7a276e0b70c71c76a37eca7e43cf7d78942ab0e8fc99d",
+    "val_clustering.csv": "26440ab1db735a340970662d7798ee75912c9f442785e82611badb4e518bce68",
+    "val_biclustering.csv": "27bdd6f4113e48582d62564440e4bd2d8aee1b37ca2b09afbeb374427ba9dace"
+  },
+  "artifacts": {
+    "X_std_full.npy": "21124ac9b7239c16ca3605c420785db584d817a3bb172aac6ce84e896777f2c6",
+    "X_pca.npy": "98428b3e07eb0e78f46454bfa2c5fbb29f10ef7628ff76c15d8544993f0a669b",
+    "X_bi_minmax.npy": "f5370cf3e8675d637439699e45cf7c8551eba5fbe7477cf920bc0afe33031076",
+    "X_echo_std.npy": "80ad866a7a287f129e00a51a47779b17d9ac346954a7940fbc801b376a2fb60b",
+    "X_echo_minmax.npy": "af1572b2e4eebd27a3983fa83ff185504aeda99f0945cd8fcef03f3170c8e07f",
+    "feature_names_bi.json": "06b2858323673532af933aff7a05df681dbdda4e11088a3bead2ebf842a93951",
+    "tracks_meta.parquet": "ce2484978da2e8e13fef04b76c499be779c782a8a560302e48ebd3c273d57224",
+    "query_indices.json": "9057f44c72d9200793360f9549f1643036387560705f27eac568de39ef47eac2"
+  },
+  "seed": 42,
+  "queries": 849,
+  "case_track_ids": [
+    562,
+    1863,
+    11204,
+    31819
+  ],
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.1",
+  "pandas": "2.3.3",
+  "runs": [
+    {
+      "model": "cosine_knn",
+      "space": "std_full",
+      "params": {},
+      "warnings": []
+    },
+    {
+      "model": "cosine_knn",
+      "space": "pca",
+      "params": {},
+      "warnings": []
+    },
+    {
+      "model": "cosine_knn",
+      "space": "bi_minmax",
+      "params": {},
+      "warnings": []
+    },
+    {
+      "model": "kmeans",
+      "space": "std_full",
+      "params": {
+        "n_clusters": 24,
+        "n_init": 10,
+        "normalize_l2": true,
+        "random_state": 42
+      },
+      "warnings": []
+    },
+    {
+      "model": "minibatch_kmeans",
+      "space": "std_full",
+      "params": {
+        "n_clusters": 16,
+        "batch_size": 1024,
+        "n_init": 10,
+        "normalize_l2": true,
+        "random_state": 42
+      },
+      "warnings": []
+    },
+    {
+      "model": "agglomerative",
+      "space": "std_full",
+      "params": {
+        "n_clusters": 8,
+        "linkage": "ward",
+        "metric": "euclidean",
+        "n_neighbors_conn": 20
+      },
+      "warnings": []
+    },
+    {
+      "model": "spectral_biclustering",
+      "space": "bi_minmax",
+      "params": {
+        "n_row_clusters": 12,
+        "n_col_clusters": 6,
+        "method": "scale",
+        "n_init": 10,
+        "random_state": 42
+      },
+      "warnings": []
+    },
+    {
+      "model": "spectral_coclustering",
+      "space": "bi_minmax",
+      "params": {
+        "n_clusters": 16,
+        "n_init": 10,
+        "random_state": 42
+      },
+      "warnings": []
+    },
+    {
+      "model": "nmf_soft_biclustering",
+      "space": "bi_minmax",
+      "params": {
+        "n_components": 24,
+        "alpha_W": 0.01,
+        "max_iter": 300,
+        "random_state": 42
+      },
+      "warnings": []
+    },
+    {
+      "model": "cosine_knn",
+      "space": "echo_std",
+      "params": {},
+      "warnings": []
+    },
+    {
+      "model": "kmeans",
+      "space": "echo_std",
+      "params": {
+        "n_clusters": 24,
+        "n_init": 10,
+        "normalize_l2": true,
+        "random_state": 42
+      },
+      "warnings": []
+    },
+    {
+      "model": "minibatch_kmeans",
+      "space": "echo_std",
+      "params": {
+        "n_clusters": 16,
+        "batch_size": 1024,
+        "n_init": 10,
+        "normalize_l2": true,
+        "random_state": 42
+      },
+      "warnings": []
+    },
+    {
+      "model": "agglomerative",
+      "space": "echo_std",
+      "params": {
+        "n_clusters": 8,
+        "linkage": "ward",
+        "metric": "euclidean",
+        "n_neighbors_conn": 20
+      },
+      "warnings": []
+    },
+    {
+      "model": "spectral_biclustering",
+      "space": "echo_minmax",
+      "params": {
+        "n_row_clusters": 8,
+        "n_col_clusters": 4,
+        "method": "scale",
+        "n_init": 10,
+        "random_state": 42
+      },
+      "warnings": []
+    },
+    {
+      "model": "spectral_coclustering",
+      "space": "echo_minmax",
+      "params": {
+        "n_clusters": 8,
+        "n_init": 10,
+        "random_state": 42
+      },
+      "warnings": []
+    },
+    {
+      "model": "nmf_soft_biclustering",
+      "space": "echo_minmax",
+      "params": {
+        "n_components": 6,
+        "alpha_W": 0.01,
+        "max_iter": 300,
+        "random_state": 42
+      },
+      "warnings": []
+    }
+  ],
+  "threadpools": [
+    {
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "version": "0.3.31.188.0"
+    },
+    {
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "version": null
+    },
+    {
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "version": "0.3.30"
+    }
+  ],
+  "outputs": {
+    "ablation_features.csv": "51eafc4e03a60c25db92153a00e09db66d51ade6c0583d05f6c82d8648aa32bf",
+    "bicluster_export.npz": "ccb26568c556b462cdf772638e31a240070b21602446b35060c04501bf2e2577",
+    "bicluster_profiles.csv": "eee6204ec7a99ac94aabb641ebe08738aa007bbb180ef4c8278d0ff97cc81283",
+    "case_studies.csv": "fcc582fcd0631d5670064e9206c6a654ddea5816051766e8ebcb0b96fe2f7771",
+    "test_metrics_by_genre.csv": "9b05da566c902c7bfd0f46fd0a156fcc148721705951ffe57b19f83ceeb25b4b",
+    "test_metrics_overall.csv": "139b4b7aea1246167e82a883f87a1e200981a4427eeeafd28cdd40c19bc91dec"
+  }
+}
