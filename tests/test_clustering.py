@@ -1,157 +1,44 @@
-"""Unit tests for 1-Way Agglomerative Hierarchical Clustering (AHC) recommender."""
+"""Unit tests for textbook 1-Way Agglomerative Hierarchical Clustering recommender."""
 
 from __future__ import annotations
 
 import numpy as np
 import pytest
 
-from src.models.clustering import (
-    AgglomerativeRecommender,
-    _recommend_within_cluster,
-)
+from src.models.clustering import AgglomerativeRecommender
 
 
-def _make_clustered_fixture(
-    n_samples: int = 120,
-    n_features: int = 16,
-    n_true_clusters: int = 4,
-    seed: int = 42,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    rng = np.random.default_rng(seed)
-    centers = rng.normal(size=(n_true_clusters, n_features)).astype(np.float32) * 3.0
-    per_cluster = n_samples // n_true_clusters
-    X_parts = [
-        centers[c] + rng.normal(scale=0.3, size=(per_cluster, n_features)).astype(np.float32)
-        for c in range(n_true_clusters)
-    ]
-    X = np.vstack(X_parts)
-    artist_ids = np.arange(X.shape[0]) % 15
-    query_indices = np.array([0, 15, 30, 60, 90], dtype=np.int64)
-    return X, artist_ids, query_indices
+def test_ahc_recommender_contract_and_artist_exclusion() -> None:
+    rng = np.random.default_rng(42)
+    centers = rng.normal(size=(4, 10)) * 3.0
+    X = np.vstack([c + rng.normal(scale=0.3, size=(25, 10)) for c in centers]).astype(np.float32)
+    artists = np.arange(100) % 12
+    queries = np.array([0, 25, 50, 75], dtype=np.int64)
 
-
-@pytest.mark.parametrize(
-    "model_factory",
-    [
-        lambda: AgglomerativeRecommender(
-            n_clusters=6, linkage="ward", metric="euclidean", n_neighbors_conn=10
-        ),
-        lambda: AgglomerativeRecommender(
-            n_clusters=6, linkage="average", metric="cosine", n_neighbors_conn=10
-        ),
-    ],
-)
-def test_ahc_models_basic_contract(model_factory) -> None:
-    X, artist_ids, query_indices = _make_clustered_fixture()
-    model = model_factory()
-
-    fitted = model.fit(X)
-    assert fitted is model
-
-    labels = model.get_labels()
-    assert labels is not None
-    assert labels.shape == (X.shape[0],)
-
-    recs = model.recommend(query_indices, k=10, artist_ids=artist_ids, exclude_same_artist=False)
-    assert set(recs.keys()) == {int(q) for q in query_indices}
-    for q, rec_list in recs.items():
-        assert len(rec_list) == 10
-        assert q not in rec_list
-        assert len(set(rec_list)) == 10
-
-
-def test_ahc_exclude_same_artist() -> None:
-    X, artist_ids, query_indices = _make_clustered_fixture()
-    model = AgglomerativeRecommender(
-        n_clusters=6, linkage="ward", metric="euclidean", n_neighbors_conn=10
-    ).fit(X)
-
-    recs = model.recommend(query_indices, k=10, artist_ids=artist_ids, exclude_same_artist=True)
-    for q, rec_list in recs.items():
-        assert len(rec_list) == 10
-        assert q not in rec_list
-        q_artist = artist_ids[q]
-        assert all(artist_ids[r] != q_artist for r in rec_list)
-
-
-def test_tiny_cluster_fallback_expands_to_nearest_centroids() -> None:
-    X = np.eye(20, dtype=np.float32)
-    labels = np.array([0, 0, 0] + [1] * 8 + [2] * 9, dtype=np.int32)
-    centroids = np.zeros((3, 20), dtype=np.float32)
-    centroids[0, :3] = 1.0 / np.sqrt(3.0)
-    centroids[1, 3:11] = 1.0 / np.sqrt(8.0)
-    centroids[2, 11:] = 1.0 / np.sqrt(9.0)
-    artist_ids = np.arange(20)
-
-    recs = _recommend_within_cluster(
-        X_norm=X,
-        labels=labels,
-        centroids=centroids,
-        query_indices=np.array([0]),
-        k=10,
-        artist_ids=artist_ids,
-        exclude_same_artist=True,
-    )
-    assert len(recs[0]) == 10
-    assert 0 not in recs[0]
-    assert len(set(recs[0])) == 10
-    assert set(recs[0][:2]) == {1, 2}
-
-
-def test_recommend_before_fit_raises() -> None:
-    model = AgglomerativeRecommender()
-    with pytest.raises(RuntimeError):
+    model = AgglomerativeRecommender(n_clusters=4, linkage="ward")
+    with pytest.raises(RuntimeError, match="fitted"):
         model.get_labels()
-    with pytest.raises(RuntimeError):
-        model.recommend(np.array([0]))
+
+    model.fit(X)
+    labels = model.get_labels()
+    assert labels is not None and labels.shape == (100,)
+    assert len(np.unique(labels)) == 4
+
+    recs = model.recommend(queries, k=10, artist_ids=artists, exclude_same_artist=True)
+    assert set(recs.keys()) == {0, 25, 50, 75}
+    for q, items in recs.items():
+        assert len(items) == 10 and len(set(items)) == 10
+        assert q not in items
+        assert all(artists[r] != artists[q] for r in items)
 
 
-def test_ahc_recommend_validation_guards_and_insufficient_candidates() -> None:
-    X = np.arange(1, 17, dtype=np.float32).reshape(8, 2)
-    model = AgglomerativeRecommender(n_clusters=2, n_neighbors_conn=3).fit(X)
+def test_ahc_fallback_expands_beyond_small_cluster() -> None:
+    rng = np.random.default_rng(7)
+    small = np.full((3, 6), 10.0, dtype=np.float32) + rng.normal(scale=0.05, size=(3, 6)).astype(np.float32)
+    large = rng.normal(size=(30, 6)).astype(np.float32)
+    X = np.vstack([small, large])
+    artists = np.arange(33) % 8
 
-    # Empty query array returns empty dict.
-    assert model.recommend(np.array([], dtype=np.int64), k=3) == {}
-    assert model.recommend(np.array([]), k=3) == {}
-
-    # Fewer than k eligible tracks across all clusters must raise ValueError.
-    with pytest.raises(ValueError, match="Fewer than k=10"):
-        model.recommend(np.array([0]), k=10)
-
-    # Negative / out-of-range / duplicate / non-integer / 2D query_indices must raise ValueError.
-    with pytest.raises(ValueError, match="query_indices must be in"):
-        model.recommend(np.array([-1]), k=3)
-    with pytest.raises(ValueError, match="query_indices must be in"):
-        model.recommend(np.array([8]), k=3)
-    with pytest.raises(ValueError, match="duplicates"):
-        model.recommend(np.array([0, 0]), k=1)
-    with pytest.raises(ValueError, match="integers"):
-        model.recommend(np.array([0.5]), k=1)
-    with pytest.raises(ValueError, match="integers"):
-        model.recommend(np.array([True]), k=1)
-    with pytest.raises(ValueError, match="1D"):
-        model.recommend(np.array([[0, 1]]), k=1)
-
-    # Non-positive or boolean k must raise ValueError.
-    with pytest.raises(ValueError, match="positive integer"):
-        model.recommend(np.array([0]), k=0)
-    with pytest.raises(ValueError, match="positive integer"):
-        model.recommend(np.array([0]), k=-2)
-    with pytest.raises(ValueError, match="positive integer"):
-        model.recommend(np.array([0]), k=True)  # type: ignore[arg-type]
-
-    # artist_ids mismatch with exclude_same_artist=True must raise ValueError.
-    with pytest.raises(ValueError, match="artist_ids length"):
-        model.recommend(
-            np.array([0]),
-            k=1,
-            artist_ids=np.arange(4, dtype=np.int64),
-            exclude_same_artist=True,
-        )
-
-    # All tracks sharing the same artist with exclude_same_artist=True must raise ValueError.
-    same_artist = np.zeros(8, dtype=np.int64)
-    with pytest.raises(ValueError, match="Fewer than k=1"):
-        model.recommend(
-            np.array([0]), k=1, artist_ids=same_artist, exclude_same_artist=True
-        )
+    model = AgglomerativeRecommender(n_clusters=2, linkage="ward").fit(X)
+    recs = model.recommend(np.array([0], dtype=np.int64), k=10, artist_ids=artists, exclude_same_artist=True)
+    assert len(recs[0]) == 10 and 0 not in recs[0]

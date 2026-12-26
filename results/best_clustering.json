@@ -1,13 +1,11 @@
 {
   "agglomerative": {
-    "feature_set": "std_full",
+    "feature_set": "pca",
     "params": {
-      "n_clusters": 8,
-      "linkage": "ward",
-      "metric": "euclidean",
-      "n_neighbors_conn": 20
+      "n_clusters": 12,
+      "linkage": "ward"
     },
-    "val_genre_p10": 0.6862302483069979,
-    "val_query_ms": 0.06234934424737607
+    "val_genre_p10": 0.6474040632054175,
+    "val_artist_excl_p10": 0.6042889390519188
   }
 }

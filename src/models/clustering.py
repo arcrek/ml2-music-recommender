@@ -1,223 +1,38 @@
-"""1-Way Agglomerative Hierarchical Clustering (AHC) music recommender."""
+"""1-Way Agglomerative Hierarchical Clustering (AHC) music recommender (DM3 Clustering)."""
 
 from __future__ import annotations
 
 import numpy as np
 from sklearn.cluster import AgglomerativeClustering
-from sklearn.neighbors import kneighbors_graph
 
-from src.models.base import (
-    BaseRecommender,
-    _top_k_cosine_from_normalized,
-    _validate_recommend_inputs,
-)
-
-
-def _l2_normalize_rows(X: np.ndarray) -> np.ndarray:
-    """Return float32 row-wise L2-normalized copy of X, guarding zero-norm rows."""
-    X_f32 = np.asarray(X, dtype=np.float32)
-    norms = np.linalg.norm(X_f32, axis=1, keepdims=True)
-    safe_norms = np.where(norms > 0.0, norms, 1.0)
-    return X_f32 / safe_norms
-
-
-def _compute_normalized_centroids(
-    X_norm: np.ndarray,
-    labels: np.ndarray,
-    n_clusters: int,
-) -> np.ndarray:
-    """Compute L2-normalized cluster centroids in X_norm space."""
-    n_features = X_norm.shape[1]
-    centroids = np.zeros((n_clusters, n_features), dtype=np.float32)
-    for cid in range(n_clusters):
-        mask = labels == cid
-        if np.any(mask):
-            mean_vec = X_norm[mask].mean(axis=0)
-            norm = float(np.linalg.norm(mean_vec))
-            centroids[cid] = mean_vec / norm if norm > 0.0 else mean_vec
-    return centroids
-
-
-def _recommend_single_query_fallback(
-    X_norm: np.ndarray,
-    cluster_members: dict[int, np.ndarray],
-    centroids: np.ndarray,
-    q: int,
-    q_cluster: int,
-    k: int,
-    artist_ids: np.ndarray | None,
-    exclude_same_artist: bool,
-) -> list[int]:
-    """Expand from assigned cluster to nearest centroids until k eligible tracks are found."""
-    q_vec = X_norm[q]
-    q_artist = artist_ids[q] if (exclude_same_artist and artist_ids is not None) else None
-
-    centroid_sims = centroids @ q_vec
-    other_clusters = [int(c) for c in np.argsort(-centroid_sims) if int(c) != q_cluster]
-    cluster_order = [q_cluster] + other_clusters
-
-    selected: list[int] = []
-    for cid in cluster_order:
-        members = cluster_members.get(cid)
-        if members is None or members.size == 0:
-            continue
-
-        mask = members != q
-        if q_artist is not None:
-            mask &= artist_ids[members] != q_artist
-
-        eligible = members[mask]
-        if eligible.size == 0:
-            continue
-
-        sims = X_norm[eligible] @ q_vec
-        order = np.lexsort((eligible, -sims))
-        needed = k - len(selected)
-        selected.extend(int(eligible[i]) for i in order[:needed])
-        if len(selected) >= k:
-            break
-
-    if len(selected) < k:
-        raise ValueError(
-            f"Fewer than k={k} eligible candidates remain for query {q} "
-            f"(found {len(selected)})."
-        )
-
-    return selected[:k]
-
-
-def _recommend_within_cluster(
-    X_norm: np.ndarray,
-    labels: np.ndarray,
-    centroids: np.ndarray,
-    query_indices: np.ndarray,
-    k: int = 10,
-    artist_ids: np.ndarray | None = None,
-    exclude_same_artist: bool = False,
-) -> dict[int, list[int]]:
-    """Recommend Top-k tracks within query's cluster using batched cosine search with fallback."""
-    n_tracks = X_norm.shape[0]
-    q_arr, k_int = _validate_recommend_inputs(
-        n_tracks=n_tracks,
-        query_indices=query_indices,
-        k=k,
-        artist_ids=artist_ids,
-        exclude_same_artist=exclude_same_artist,
-    )
-    if q_arr.size == 0:
-        return {}
-
-    artist_arr = np.asarray(artist_ids) if (exclude_same_artist and artist_ids is not None) else None
-    n_clusters = centroids.shape[0]
-    cluster_members: dict[int, np.ndarray] = {
-        cid: np.flatnonzero(labels == cid) for cid in range(n_clusters)
-    }
-
-    q_clusters = labels[q_arr]
-    recommendations: dict[int, list[int]] = {}
-    for cid in np.unique(q_clusters):
-        cid_int = int(cid)
-        q_in_cid = q_arr[q_clusters == cid_int]
-        members = cluster_members.get(cid_int, np.empty(0, dtype=np.int64))
-
-        if members.size == 0:
-            fast_q = np.empty(0, dtype=np.int64)
-            fallback_q = q_in_cid
-        elif exclude_same_artist and artist_arr is not None:
-            member_artist_counts: dict[object, int] = {}
-            for artist_val in artist_arr[members].tolist():
-                member_artist_counts[artist_val] = member_artist_counts.get(artist_val, 0) + 1
-            local_eligible = np.array(
-                [members.size - member_artist_counts.get(artist_arr[int(q)], 0) for q in q_in_cid],
-                dtype=np.int64,
-            )
-            fast_q = q_in_cid[local_eligible >= k_int]
-            fallback_q = q_in_cid[local_eligible < k_int]
-        else:
-            pos = np.searchsorted(members, q_in_cid)
-            in_members = (pos < members.size) & (
-                members[np.minimum(pos, members.size - 1)] == q_in_cid
-            )
-            local_eligible = members.size - in_members.astype(np.int64)
-            fast_q = q_in_cid[local_eligible >= k_int]
-            fallback_q = q_in_cid[local_eligible < k_int]
-
-        if fast_q.size > 0:
-            batch_recs = _top_k_cosine_from_normalized(
-                Q_norm=X_norm[fast_q],
-                C_norm=X_norm[members],
-                cand_indices=members,
-                query_indices=fast_q,
-                k=k_int,
-                artist_ids=artist_arr,
-                exclude_same_artist=exclude_same_artist,
-            )
-            recommendations.update(batch_recs)
-
-        for q_raw in fallback_q:
-            q = int(q_raw)
-            recommendations[q] = _recommend_single_query_fallback(
-                X_norm=X_norm,
-                cluster_members=cluster_members,
-                centroids=centroids,
-                q=q,
-                q_cluster=cid_int,
-                k=k_int,
-                artist_ids=artist_arr,
-                exclude_same_artist=exclude_same_artist,
-            )
-
-    return {int(q): recommendations[int(q)] for q in q_arr}
+from src.models.base import BaseRecommender, l2_normalize_rows, recommend_within_clusters
 
 
 class AgglomerativeRecommender(BaseRecommender):
-    """1-Way Agglomerative Hierarchical Clustering recommender with k-NN connectivity."""
+    """Bottom-up AHC recommender (Ward linkage on PCA-reduced features, DM3 Slides 13-22)."""
 
-    def __init__(
-        self,
-        n_clusters: int = 16,
-        linkage: str = "ward",
-        metric: str = "euclidean",
-        n_neighbors_conn: int = 20,
-    ) -> None:
-        self.n_clusters = n_clusters
+    def __init__(self, n_clusters: int = 12, linkage: str = "ward") -> None:
+        if n_clusters <= 0:
+            raise ValueError(f"n_clusters must be positive, got {n_clusters}")
+        self.n_clusters = int(n_clusters)
         self.linkage = linkage
-        self.metric = metric
-        self.n_neighbors_conn = n_neighbors_conn
+        self.model_: AgglomerativeClustering | None = None
         self.X_norm_: np.ndarray | None = None
         self.labels_: np.ndarray | None = None
-        self.centroids_: np.ndarray | None = None
-        self.model_: AgglomerativeClustering | None = None
 
-    def fit(self, X: np.ndarray) -> "AgglomerativeRecommender":
-        X_f32 = np.asarray(X, dtype=np.float32)
-        self.X_norm_ = _l2_normalize_rows(X_f32)
-        X_fit = self.X_norm_ if self.metric == "cosine" else X_f32
-
-        n_samples = X_fit.shape[0]
-        n_neighbors = min(self.n_neighbors_conn, max(1, n_samples - 1))
-        connectivity = kneighbors_graph(
-            X_fit,
-            n_neighbors=n_neighbors,
-            metric=self.metric,
-            include_self=False,
-        )
-
+    def fit(self, X: np.ndarray) -> AgglomerativeRecommender:
+        X_arr = np.asarray(X, dtype=np.float32)
+        self.X_norm_ = l2_normalize_rows(X_arr)
         self.model_ = AgglomerativeClustering(
             n_clusters=self.n_clusters,
-            metric=self.metric,
             linkage=self.linkage,
-            connectivity=connectivity,
         )
-        self.labels_ = self.model_.fit_predict(X_fit).astype(np.int32)
-        self.centroids_ = _compute_normalized_centroids(
-            self.X_norm_, self.labels_, self.n_clusters
-        )
+        self.labels_ = self.model_.fit_predict(X_arr).astype(np.int32)
         return self
 
     def get_labels(self) -> np.ndarray | None:
         if self.labels_ is None:
-            raise RuntimeError("Model has not been fitted yet.")
+            raise RuntimeError("AgglomerativeRecommender must be fitted first.")
         return self.labels_
 
     def recommend(
@@ -227,12 +42,11 @@ class AgglomerativeRecommender(BaseRecommender):
         artist_ids: np.ndarray | None = None,
         exclude_same_artist: bool = False,
     ) -> dict[int, list[int]]:
-        if self.X_norm_ is None or self.labels_ is None or self.centroids_ is None:
-            raise RuntimeError("Model has not been fitted yet.")
-        return _recommend_within_cluster(
+        if self.X_norm_ is None or self.labels_ is None:
+            raise RuntimeError("AgglomerativeRecommender must be fitted before recommend().")
+        return recommend_within_clusters(
             X_norm=self.X_norm_,
             labels=self.labels_,
-            centroids=self.centroids_,
             query_indices=query_indices,
             k=k,
             artist_ids=artist_ids,
