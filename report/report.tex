@@ -1,0 +1,261 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[font=footnotesize,labelfont=bf,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../results/figures/}{results/figures/}}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\setlist[itemize]{topsep=1.5pt,itemsep=1.5pt,parsep=0pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=1.5pt,itemsep=1.5pt,parsep=0pt,leftmargin=1.5em}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-8pt plus -2pt minus -1pt}{3.5pt}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-6pt plus -1.5pt minus -1pt}{2pt}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\title{\vspace{-1.1cm}\textbf{\large Clustering and Bi-clustering Approaches for Music Recommendation}\vspace{-0.2cm}}
+\author{\normalsize Machine Learning and Data Mining II (ML2) - Project Report}
+\date{\small December 2026\vspace{-0.35cm}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We build and compare three content-based Top-10 music recommendation models on 13,129 tracks from the Free Music Archive (FMA) using only audio features: an exact full-catalog Cosine K-Nearest Neighbors (KNN) baseline, Agglomerative Hierarchical Clustering (AHC) with Ward linkage on 55-D PCA features, and Spectral Co-clustering on non-negative features. All models use the same 155 cleaned audio descriptors and a shared Cosine ranking procedure. On 849 artist-disjoint test queries, both clustering methods select $k^* = 12$ clusters on validation and speed up queries by $3.6\times$ to $4.5\times$. When same-artist tracks are excluded, Ward AHC achieves 55.43\% multi-label genre precision at 10 (matching exhaustive KNN at 55.36\%) and the widest catalog coverage (39.48\%), while Spectral Co-clustering fits $3.4\times$ faster than AHC and pairs each song group with its signature audio features.
+\end{abstract}
+
+% =========================================================================
+\section{Introduction, Motivation, and Contributions}
+% =========================================================================
+
+\textbf{Problem Statement.} Collaborative filtering struggles to recommend new or independent songs with little listening history (the item cold-start problem). Content-based retrieval avoids this limit by matching audio descriptors directly. In this project, given a query song $q$, the system recommends Top-10 distinct tracks with similar audio content from a catalog of $N = 13{,}129$ FMA recordings.
+
+\textbf{Motivation.} An exact Cosine KNN search compares every query against the whole catalog in $\mathcal{O}(N D)$ time and reveals no global catalog structure. Pre-clustering the catalog narrows retrieval to the query's cluster ($\approx N/k$ songs). Moreover, conventional track clustering groups songs across all features equally, whereas music styles depend on specific acoustic subsets (for instance, spectral brightness and beat energy in electronic music versus acousticness in folk). Co-clustering partitions tracks and features together to expose these pairings. Finally, FMA poses two practical metadata challenges: 28.75\% of tracks span multiple root genres (leaving their single-genre field blank), and 89.66\% share an artist with other catalog songs.
+
+\textbf{Contributions.} (1) We integrate four FMA metadata tables across 13,129 tracks and trace the genre hierarchy to recover 100\% of root genre sets for all 3,774 multi-genre songs. (2) We clean 156 EchoNest and Librosa summary features into 155 descriptors and build three label-free feature matrices ($\mathbf{X}_{\text{std}}$, $\mathbf{X}_{\text{pca}}$, and $\mathbf{X}_{\text{mm}}$). (3) We compare Cosine KNN, Ward AHC, and Spectral Co-clustering under a shared Cosine ranking and centroid-fallback process. (4) We evaluate internal cluster quality, external genre agreement, and standard vs.\ artist-excluded Top-10 accuracy, supported by an 8-vs-155 feature ablation, complexity analysis, and track case studies.
+
+% =========================================================================
+\section{Data Analysis}
+% =========================================================================
+
+\subsection{Dataset Integration, Artist Concentration, and Genre Structure}
+Joining FMA's four metadata tables (\texttt{tracks.csv} with 106,574 source tracks, \texttt{genres.csv} with 163 hierarchical genres, \texttt{echonest.csv}, and \texttt{features.csv}) on \texttt{track\_id} yields \textbf{13,129 complete tracks} across \textbf{2,876 artists} and \textbf{2,441 albums}. FMA's official artist-grouped split provides 10,728 training (81.7\%), 1,108 validation (8.4\%), and 1,293 test tracks (9.9\%). Because 52.8\% of artists have multiple songs, \textbf{89.66\%} of tracks share an \texttt{artist\_id} with another catalog entry; unrestricted KNN returns same-artist tracks (often from the same album mastering) in 11.48\% of Top-10 slots.
+
+Tracks follow a two-tier genre structure:
+\begin{itemize}
+  \item \textbf{Single-label tier (9,355 tracks, 71.25\%):} Assigned to \textbf{12 primary genres} (\texttt{genre\_top}) with strong long-tail imbalance (Figure~\ref{fig:eda_dist}, left): \textit{Rock} (3,892; 41.6\%) and \textit{Electronic} (2,170; 23.2\%) account for 64.8\% of single-label tracks, followed by \textit{Hip-Hop} (910; 9.7\%), \textit{Folk} (874; 9.3\%), \textit{Old-Time / Historic} (357; 3.8\%), \textit{Pop} (346; 3.7\%), \textit{Classical} (265; 2.8\%), \textit{Jazz} (241; 2.6\%), \textit{International} (133; 1.4\%), \textit{Instrumental} (84; 0.9\%), \textit{Blues} (66; 0.7\%), and \textit{Experimental} (17; 0.2\%).
+  \item \textbf{Multi-genre tier (3,774 tracks, 28.75\%):} FMA leaves \texttt{genre\_top} empty when a track spans multiple root genres. Mapping \texttt{genres\_all} through \texttt{genres.csv[top\_level]} recovers root genre sets (\texttt{genres\_top\_all}) for 100\% of tracks: 2,959 have 2 roots, 756 have 3, 49 have 4, and 10 have 5 (covering all 16 FMA root genres).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{eda_genre_and_bpm.png}
+  \caption{Single-label catalog analysis ($n = 9{,}355$): genre counts (left), tempo by genre (center), and instrumentalness (right).}
+  \label{fig:eda_dist}
+\end{figure}
+
+\subsection{Statistical Analysis of Audio Features}
+Table~\ref{tab:echo_stats} and Figures~\ref{fig:eda_dist}-\ref{fig:eda_pca} highlight three statistical properties that shape our preprocessing pipeline:
+\begin{enumerate}
+  \item \textbf{Scale differences and outliers:} Raw \texttt{tempo} ranges from 12.75 to 251.07 BPM (mean $123.08 \pm 35.02$), while probability features such as \texttt{speechiness} concentrate near zero (median 0.049, max 0.966). Outlier clipping and standardization are essential so large-unit features do not dominate distance calculations.
+  \item \textbf{Skewness and genre overlap:} \texttt{instrumentalness} is heavily left-skewed (median 0.838), dropping mainly in vocal genres like \textit{Hip-Hop} and \textit{Pop} (Figure~\ref{fig:eda_dist}, right). Median BPM sits near 105-128 BPM for almost all genres, showing that tempo alone cannot separate styles. Track \texttt{listens} are extremely right-skewed (median 694 vs.\ max 543,252), confirming that audio retrieval avoids popularity bias.
+  \item \textbf{Correlations and PCA dimensionality:} Among EchoNest features, \texttt{acousticness} opposes \texttt{energy} ($r = -0.48$) while \texttt{danceability} tracks \texttt{valence} ($r = +0.43$). Across all 156 audio descriptors, PCA captures \textbf{90.24\%} of total variance in \textbf{$p = 55$ components} (a 64.5\% dimension reduction), while strong 2D overlap (Figure~\ref{fig:eda_pca}, right) confirms the need to cluster in the full 55-D subspace.
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Descriptive statistics of the 8 raw EchoNest audio features and track listens ($N = 13{,}129$).}
+  \label{tab:echo_stats}
+  \footnotesize
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}l r r r r r r r@{}}
+    \toprule
+    \textbf{Variable} & \textbf{Mean} & \textbf{Std} & \textbf{Min} & \textbf{25\%} & \textbf{Median} & \textbf{75\%} & \textbf{Max} \\
+    \midrule
+    \texttt{acousticness} & 0.525 & 0.384 & 0.000 & 0.104 & 0.574 & 0.921 & 0.996 \\
+    \texttt{danceability} & 0.487 & 0.190 & 0.051 & 0.345 & 0.486 & 0.629 & 0.969 \\
+    \texttt{energy} & 0.538 & 0.278 & 0.000 & 0.321 & 0.549 & 0.776 & 1.000 \\
+    \texttt{instrumentalness} & 0.641 & 0.361 & 0.000 & 0.323 & 0.838 & 0.918 & 0.998 \\
+    \texttt{liveness} & 0.188 & 0.158 & 0.025 & 0.101 & 0.119 & 0.211 & 0.980 \\
+    \texttt{speechiness} & 0.099 & 0.137 & 0.022 & 0.037 & 0.049 & 0.085 & 0.966 \\
+    \texttt{tempo} (BPM) & 123.080 & 35.015 & 12.753 & 95.967 & 120.057 & 145.318 & 251.072 \\
+    \texttt{valence} & 0.440 & 0.276 & 0.000 & 0.197 & 0.418 & 0.666 & 1.000 \\
+    \midrule
+    \texttt{listens} (plays) & 2,147.1 & 9,434.5 & 12.0 & 299.0 & 694.0 & 1,714.0 & 543,252.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{eda_corr_and_pca.png}
+  \caption{EchoNest correlation heatmap (left), PCA cumulative explained variance reaching 90.24\% at 55 components (center), and 2D PCA scatter of the top 6 genres (right).}
+  \label{fig:eda_pca}
+\end{figure}
+
+% =========================================================================
+\section{Project Process: Building the System and Models}
+% =========================================================================
+
+\subsection{Feature Selection, Cleaning, and Representation Process}
+After aligning the 13,129 tracks and separating metadata labels from audio measurements, we construct the input features by combining the 8 high-level EchoNest descriptors with 148 first- and second-order Librosa summary statistics (mean and standard deviation across 11 acoustic families: 40 MFCCs, 72 chroma pitch descriptors, 14 spectral contrast bands, 12 tonal centroid features, and 10 energy and spectral-shape descriptors). Higher-order moments such as skewness, kurtosis, minimum, and maximum are excluded because preliminary checks showed that they inject extreme outlier noise.
+
+The 156 raw audio features are cleaned in three sequential steps: (1) clipping each feature at its 1st and 99th percentiles to limit extreme outliers without discarding any recordings; (2) removing constant features with zero standard deviation (none removed); and (3) filtering out collinear pairs with absolute Pearson correlation $|r| > 0.95$, which removes mean spectral roll-off and leaves \textbf{155 clean audio features}.
+
+To satisfy the mathematical assumptions of each model while keeping the underlying audio information identical and 100\% free of genre labels, we derive three matched feature matrices:
+\begin{itemize}
+  \item \textbf{Standardized matrix $\mathbf{X}_{\text{std}} \in \mathbb{R}^{13{,}129 \times 155}$:} Each column is standardized via Z-score $z_{ij} = (x_{ij} - \mu_j)/\sigma_j$ so all descriptors share zero mean and unit variance for Cosine KNN.
+  \item \textbf{PCA-reduced matrix $\mathbf{X}_{\text{pca}} \in \mathbb{R}^{13{,}129 \times 55}$:} Orthogonal PCA projection of $\mathbf{X}_{\text{std}}$ retaining 90.24\% of total variance, removing low-variance noise directions before Euclidean Ward clustering.
+  \item \textbf{Non-negative matrix $\mathbf{X}_{\text{mm}} \in [0, 1]^{13{,}129 \times 155}$:} Each cleaned feature is rescaled to $[0, 1]$ via Min-Max scaling to provide the non-negative edge weights required by bipartite spectral co-clustering.
+\end{itemize}
+
+\subsection{Model Construction and Retrieval Process}
+All three models follow a unified two-phase workflow (offline indexing followed by Top-10 Cosine retrieval) on unit L2-normalized vectors ($\hat{\mathbf{x}}_i = \mathbf{x}_i/\|\mathbf{x}_i\|_2$, $s(q, i) = \hat{\mathbf{q}}^\top\hat{\mathbf{x}}_i$):
+
+\textbf{1. Baseline - Exhaustive Cosine KNN ($\mathbf{X}_{\text{std}}$, 155-D):} During indexing, all standardized song vectors are normalized to unit length. At query time, the system computes exact Cosine similarity between the query song $q$ and every song in the catalog, excludes $q$ itself (plus all songs from the same artist when artist filtering is active), and returns the 10 highest-scoring tracks.
+
+\textbf{2. Hierarchical Clustering - Ward AHC ($\mathbf{X}_{\text{pca}}$, 55-D):} This approach partitions only the track rows from the bottom up. Starting from $N$ single-song clusters, each iteration merges the pair of clusters $(A, B)$ that yields the smallest increase in total within-cluster sum of squared errors, $\Delta\text{SSE}(A, B) = \frac{|A||B|}{|A|+|B|}\|\boldsymbol{\mu}_A - \boldsymbol{\mu}_B\|_2^2$. Unlike average-linkage Cosine clustering (which we tested and rejected because it chained into one giant cluster and tiny fragments), Ward linkage penalizes large merges and produces balanced groups (350 to 1,961 tracks at $k = 12$; Figure~\ref{fig:dendrogram}). For recommendation, the system searches only inside the query song's cluster using Cosine similarity in the 55-D PCA space.
+
+\textbf{3. Co-Clustering - Spectral Co-Clustering ($\mathbf{X}_{\text{mm}}$, 155-D):} Following Dhillon (2001), we model $\mathbf{A} = \mathbf{X}_{\text{mm}} \ge 0$ as a weighted bipartite graph between track nodes and feature nodes, and approximate its minimum normalized cut in three stages: (i) bipartite degree normalization $\mathbf{A}_n = \mathbf{R}^{-1/2}\mathbf{A}\mathbf{C}^{-1/2}$ using diagonal row-sum and column-sum matrices $\mathbf{R}$ and $\mathbf{C}$; (ii) Singular Value Decomposition (SVD) of $\mathbf{A}_n$ to embed both tracks and features into a shared spectral space of dimension $\ell = \lceil\log_2 k\rceil$; and (iii) K-Means clustering (with 10 random initializations) on the stacked row and column coordinates to produce $k$ paired Track $\times$ Feature co-clusters (Figure~\ref{fig:heatmap}). Within each track cluster, songs are standardized to zero-centered Z-scores and ranked by Cosine similarity without heuristic column weights, which reduced validation accuracy in preliminary tests.
+
+\textbf{Shared Intra-Cluster Ranking and Centroid Fallback:} Both clustering models break exact similarity ties consistently by catalog order. If a query's cluster ever contains fewer than 10 eligible songs after artist exclusion, the search automatically expands to neighboring clusters in order of Cosine similarity between the query vector and each cluster's centroid.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{fig5_ahc_dendrogram.png}
+  \caption{Ward AHC truncated dendrogram on 55-D PCA cut at $k = 12$ (merge threshold 144.4), annotated with dominant genre, cluster size, and single-label purity.}
+  \label{fig:dendrogram}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.74\textwidth]{fig3_cocluster_heatmap.png}
+  \caption{Spectral Co-clustering ($k = 12$) heatmap of mean feature Z-scores across the 12 track clusters and the top signature feature of each matched column co-cluster.}
+  \label{fig:heatmap}
+\end{figure}
+
+% =========================================================================
+\section{Experiments: Protocol, Complexity, and Running Time}
+% =========================================================================
+
+\textbf{Experimental Protocol.} Using FMA's native artist-disjoint split (fixed random seed 42), single-label tracks form \textbf{886 validation queries} (175 artists) and \textbf{849 test queries} (169 artists, zero artist overlap with validation), while all 13,129 tracks remain searchable candidates. Every model is tested in \textit{Standard mode} (excluding only $q$) and \textit{Artist-Excluded mode} (excluding all songs by $q$'s artist). We tune $k \in \{8, 12, 16, 24, 36, 48\}$ on validation by maximizing Artist-Excluded Genre P@10. Both Ward AHC (60.43\%) and Spectral Co-clustering (61.85\%) independently peak at \textbf{$k^* = 12$} (Figure~\ref{fig:val_sweep}), matching FMA's 12 primary genres without supervision. We lock $k^* = 12$ for the single test pass and also run an 8-feature EchoNest vs.\ 155-feature ablation ($k = 8$ for Spectral on 8 columns).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.64\textwidth]{fig2_k_sensitivity.png}
+  \caption{Validation sweep over $k \in \{8, 12, 16, 24, 36, 48\}$ on 886 artist-disjoint queries; both models peak at $k^* = 12$.}
+  \label{fig:val_sweep}
+\end{figure}
+
+\textbf{Complexity and Empirical Running Time.} Table~\ref{tab:complexity_runtime} compares theoretical complexity ($N=13{,}129$, $D=155$, $p=55$, $k=12$, $\ell=\lceil\log_2 k\rceil=4$, mean test cluster size $m_q$) and measured test timings:
+\begin{itemize}
+  \item \textbf{Training cost:} Cosine KNN only normalizes rows in $\mathcal{O}(N D)$ (0.015 s). Ward AHC computes $\binom{N}{2} \approx 8.62 \times 10^7$ pairwise distances in $\mathcal{O}(N^2 p)$ time and $\mathcal{O}(N^2)$ memory (6.972 s). Spectral Co-clustering runs bipartite normalization, rank-$\ell$ SVD, and K-Means in $\mathcal{O}(N D \ell + I(N{+}D)k\ell)$ time and $\mathcal{O}(N D)$ memory (2.026 s, \textbf{$3.44\times$ faster} than AHC).
+  \item \textbf{Query latency and break-even:} Clustering cuts per-query dot-product multiplications by \textbf{$28.2\times$} for Ward AHC ($1{,}312.5 \times 55 \approx 72{,}188$ vs.\ $2{,}034{,}995$) and \textbf{$11.4\times$} for Spectral ($1{,}153.8 \times 155 \approx 178{,}839$). Measured wall-clock speedups are \textbf{$4.48\times$} (0.0362 ms) and \textbf{$3.60\times$} (0.0451 ms) due to fixed NumPy indexing, masking, and sorting overhead. Minimum artist-excluded pools had 335 (Ward) and 530 (Spectral) songs, so 0 test queries needed fallback. Offline fit time pays off after $\approx 17{,}100$ queries for Spectral and $\approx 55{,}200$ queries for Ward AHC.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Theoretical complexity and empirical running time on the 849 test queries ($k^* = 12$).}
+  \label{tab:complexity_runtime}
+  \footnotesize
+  \setlength{\tabcolsep}{3.7pt}
+  \begin{tabular}{@{}l l l r r r r r@{}}
+    \toprule
+    \textbf{Model} & \textbf{Fit Time / Space} & \textbf{Query Time} & \textbf{Mean $m_q$} & \textbf{Products} & \textbf{Fit (s)} & \textbf{Query (ms)} & \textbf{Speedup (Break-Even)} \\
+    \midrule
+    Cosine KNN & $\mathcal{O}(ND)$ / $\mathcal{O}(ND)$ & $\mathcal{O}(ND)$ & 13,129.0 & 2,034,995 & \textbf{0.0153} & 0.1623 & $1.00\times$ (-) \\
+    Ward AHC & $\mathcal{O}(N^2 p)$ / $\mathcal{O}(N^2)$ & $\mathcal{O}(m_q p)$ & 1,312.5 & \textbf{72,188} & 6.9720 & \textbf{0.0362} & \textbf{$4.48\times$} ($\approx 55{,}200$) \\
+    Spectral Co-cl. & $\mathcal{O}(ND\ell)$ / $\mathcal{O}(ND)$ & $\mathcal{O}(m_q D)$ & 1,153.8 & 178,839 & 2.0262 & 0.0451 & $3.60\times$ ($\approx 17{,}100$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =========================================================================
+\section{Evaluation, Discussion, and Perspectives}
+% =========================================================================
+
+\subsection{Quality Criteria}
+We evaluate model quality using six core metrics across three complementary layers:
+\begin{enumerate}
+  \item \textbf{Internal Cluster Quality} (on the shared $\mathbf{X}_{\text{pca}}$ space across all $N=13{,}129$ tracks): \textit{Davies-Bouldin Index} $\text{DB} = \frac{1}{k}\sum_{a=1}^{k}\max_{b\neq a}\frac{s_a + s_b}{\|\boldsymbol{\mu}_a - \boldsymbol{\mu}_b\|_2}$ ($\downarrow$), measuring the ratio of within-cluster scatter to between-cluster separation.
+  \item \textbf{External Cluster Quality} (on $N_{\text{lbl}}=9{,}355$ single-label tracks against the 12 genres $G$): \textit{Purity} $= \frac{1}{N_{\text{lbl}}}\sum_{c=1}^{k}\max_{g}|C_c \cap G_g|$ ($\uparrow$) and \textit{Normalized Mutual Information} $\text{NMI} = I(G;C)/\sqrt{H(G)H(C)}$ ($\uparrow$).
+  \item \textbf{Recommendation Quality} (on $|Q|=849$ test queries, $K=10$): \textit{Multi-Label Genre P@10} $= \frac{1}{10|Q|}\sum_{q\in Q}\sum_{r\in R_{10}(q)}\mathbb{I}[g_{\text{top}}(q) \in G_{\text{roots}}(r)]$ ($\uparrow$, evaluated in both Standard and Artist-Excluded modes) and \textit{Catalog Coverage@10} $= |\bigcup_{q\in Q} R_{10}(q)| / N$ ($\uparrow$).
+\end{enumerate}
+
+\subsection{Model Comparison, Ablation, and Qualitative Discussion}
+Table~\ref{tab:test_overall} and Figure~\ref{fig:test_comp} report the core test results, while Figure~\ref{fig:ablation_genres} shows the feature ablation and per-genre breakdown.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Core three-layer test results on 849 artist-disjoint queries ($k^* = 12$).}
+  \label{tab:test_overall}
+  \small
+  \setlength{\tabcolsep}{4.2pt}
+  \begin{tabular}{@{}l r r r r r r@{}}
+    \toprule
+    \textbf{Model (Space)} & \textbf{DB $\downarrow$} & \textbf{Purity $\uparrow$} & \textbf{NMI $\uparrow$} & \textbf{Genre P@10 $\uparrow$} & \textbf{Artist-Excl.\ P@10 $\uparrow$} & \textbf{Coverage@10 $\uparrow$} \\
+    \midrule
+    Cosine KNN ($\mathbf{X}_{\text{std}}$, 155D) & - & - & - & \textbf{60.20\%} & 55.36\% & 37.55\% \\
+    Ward AHC ($\mathbf{X}_{\text{pca}}$, 55D) & 3.753 & \textbf{55.15\%} & \textbf{0.2080} & 59.60\% & \textbf{55.43\%} & \textbf{39.48\%} \\
+    Spectral Co-cl.\ ($\mathbf{X}_{\text{mm}}$, 155D) & \textbf{3.499} & 53.79\% & 0.2014 & 58.35\% & 54.92\% & 38.50\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{fig1_test_model_comparison.png}
+  \caption{Test recommendation precision (Standard vs.\ Artist-Excluded P@10) and query latency across 849 queries.}
+  \label{fig:test_comp}
+\end{figure}
+
+\textbf{Overall Comparison.} Spectral Co-clustering yields more compact and well-separated clusters ($\text{DB}=3.499$ vs.\ $3.753$) and more even cluster sizes (549-1,597 tracks), whereas Ward AHC aligns slightly closer with genre labels ($\text{Purity}=55.15\%$, $\text{NMI}=0.2080$). Moderate NMI reflects the fact that broad genres like \textit{Rock} naturally split into distinct acoustic sub-clusters (Figure~\ref{fig:dendrogram}). On Standard P@10, exhaustive KNN leads slightly (60.20\%, 5,111/8,490 hits) over Ward (59.60\%) and Spectral (58.35\%). However, once same-artist shortcuts are removed, \textbf{Ward AHC reaches 55.43\%} (4,706 hits), slightly ahead of KNN (55.36\%, 4,700 hits), while Spectral retains 99.2\% of KNN accuracy (54.92\%). Restricting retrieval to denoised PCA clusters filters out cross-genre false neighbors and expands catalog coverage from 37.55\% (4,930 unique tracks) to \textbf{39.48\%} (5,183 tracks). Because $+0.07$ percentage points (6 hits) is within artist-sampling variation, clustering matches full-search accuracy while running $3.6\times$-$4.5\times$ faster.
+
+\textbf{Feature Ablation and Per-Genre Analysis.} Adding 147 Librosa spectral/harmonic statistics to the 8 EchoNest features boosts Artist-Excluded P@10 by \textbf{$+7.99$ to $+8.53$ percentage points} across all models (KNN: $47.37\% \to 55.36\%$; Ward: $46.90\% \to 55.43\%$; Spectral: $46.49\% \to 54.92\%$; Figure~\ref{fig:ablation_genres}a), while focusing coverage from $\sim$45\% to 38-39\%. Across genres (Figure~\ref{fig:ablation_genres}b), distinctive or well-represented styles score highest: \textit{Old-Time / Historic} (95.6\%-96.6\%), \textit{Rock} (66.2\%-67.3\%), and \textit{Electronic} (64.1\%-67.8\%, led by Spectral). Ward improves \textit{Folk} (41.3\% vs.\ 37.0\% KNN), while Spectral leads on \textit{Hip-Hop} (49.0\%) and \textit{International} (34.2\%). \textit{Pop} scores 18.0\%-20.0\% due to acoustic overlap with rock and synth-pop, while \textit{Blues} ($n=8$ queries, all from one artist) and \textit{Classical} ($n=1$) score 0.0\% after artist exclusion due to tiny test support.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig4_ablation_and_genres.png}
+  \caption{(a) Feature ablation (8 EchoNest vs.\ 155 unified features) and (b) per-genre Artist-Excluded P@10 on the 849 test queries.}
+  \label{fig:ablation_genres}
+\end{figure}
+
+\textbf{Interpretability and Case Studies.} Spectral Co-clustering directly explains its partitions via signed feature Z-scores: e.g., Electronic co-cluster \textbf{C09} ($n=1{,}597$, 13 features) shows high spectral centroid ($+0.86z$) and bandwidth ($+0.83z$) with low instrumentalness ($-0.72z$); Rock co-cluster \textbf{C08} ($n=1{,}442$, 17 features) shows high energy ($+0.98z$) and steady chroma ($-0.95z$); and acoustic co-cluster \textbf{C05} ($n=1{,}389$, 19 features) shows high acousticness ($+0.56z$) and low ZCR variation ($-0.47z$). In track case studies, for \textit{``Ex Lucky''} by Cinwaves (\textit{Rock}), all models score 5/10 hits, and artist exclusion replaces a same-artist song at rank 8 with \textit{``Sunset Eyes''} (\textit{Folk|Rock}). Ward leads on \textit{``The Pattern Dome''} (\textit{Electronic}, 8/10), Spectral hits 10/10 on \textit{``Steppin' In''} (\textit{Hip-Hop}), and all models score 0/10 on the sparse avant-garde \textit{Classical} seed \textit{``Simple Actions/Rules of Compossibility''}.
+
+\subsection{Limitations and Perspectives}
+\textbf{Limitations.} (1) Scaling, PCA, and clustering are transductive over a fixed 13,129-track index. (2) Track-level \texttt{mean/std} vectors discard temporal progression and song structure. (3) Genre precision is an imperfect proxy for listener preference and is noisy on rare genres.
+
+\textbf{Perspectives.} (1) \textit{Inductive routing:} Project newly added songs onto saved scalers/PCA axes and assign them to the nearest cluster centroid in $\mathcal{O}(k D)$ time between periodic re-indexes. (2) \textit{Multi-probe retrieval:} Search the top 2 nearest centroids for boundary queries to recover the small 0.6-1.8 percentage-point Standard P@10 gap while preserving a $\sim 2\times$ speedup. (3) \textit{100K+ scaling and deep audio embeddings:} Scale to the full 106K FMA or 114K Spotify catalog (where Spectral Co-clustering's $\mathcal{O}(N D \log k)$ training avoids Ward's $\mathcal{O}(N^2)$ memory bottleneck) and replace summary statistics with pretrained audio embeddings (e.g., CLAP). (4) \textit{Hybrid recommendation:} Combine acoustic co-clusters with playlist co-occurrence data to unite cold-start audio matching with human listening behavior.
+
+% =========================================================================
+\section*{References}
+% =========================================================================
+\footnotesize
+\begin{enumerate}[label={[\arabic*]},itemsep=1pt,topsep=1pt]
+  \item M.~Defferrard, K.~Benzi, P.~Vandergheynst, and X.~Bresson, ``FMA: A Dataset for Music Analysis,'' in \textit{Proc.\ ISMIR}, 2017, pp.~316-323.
+  \item I.~S.~Dhillon, ``Co-clustering documents and words using bipartite spectral graph partitioning,'' in \textit{Proc.\ ACM SIGKDD}, 2001, pp.~269-274.
+  \item J.~H.~Ward~Jr., ``Hierarchical grouping to optimize an objective function,'' \textit{J.\ Amer.\ Statist.\ Assoc.}, vol.~58, no.~301, pp.~236-244, 1963.
+  \item B.~McFee \textit{et al.}, ``librosa: Audio and music signal analysis in Python,'' in \textit{Proc.\ SciPy}, 2015, pp.~18-25.
+\end{enumerate}
+
+\end{document}

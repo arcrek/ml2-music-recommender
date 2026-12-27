@@ -1,0 +1,280 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\definecolor{NavyDark}{HTML}{162B49}
+\usecolortheme[named=NavyDark]{structure}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+
+\graphicspath{{../results/figures/}{results/figures/}}
+
+\title{Clustering and Bi-clustering Approaches\\for Music Recommendation}
+\author{}
+\institute{13,129 Tracks | 155 Audio Features | 12 Primary Genres | Top-10 Retrieval}
+\date{}
+
+\begin{document}
+
+% SLIDE 1
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% SLIDE 2
+\begin{frame}{Introduction, Motivation, and Contributions}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Motivation}
+        \begin{itemize}
+          \item Cold-start tracks lack listening history
+          \item Goal: retrieve \textbf{Top-10} tracks by audio similarity across 13,129 songs
+          \item Full Cosine KNN scans the entire catalog for every query
+          \item Clustering narrows search; co-clustering pairs tracks with audio features
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Contributions}
+        \begin{enumerate}
+          \item Join 4 FMA tables and recover 100\% multi-genre root labels
+          \item Clean 155 audio features into 3 matched tables (Z-score, PCA, Min-Max)
+          \item Compare \textbf{Cosine KNN}, \textbf{Ward AHC}, and \textbf{Spectral Co-clustering}
+          \item 3-layer evaluation with artist exclusion and feature ablation
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 3
+\begin{frame}{Data Analysis: Catalog and Genre Structure}
+  \small
+  \begin{itemize}
+    \item \textbf{13,129 tracks}, \textbf{2,876 artists}, \textbf{2,441 albums} (\textbf{89.7\%} share an artist, causing 11.5\% same-artist KNN hits)
+    \item \textbf{9,355 single-label (71.3\%):} 12 genres skewed toward \textit{Rock} (41.6\%) and \textit{Electronic} (23.2\%)
+    \item \textbf{3,774 multi-genre (28.7\%):} 100\% root genres recovered via genre hierarchy (2-5 roots)
+  \end{itemize}
+  \vspace{4pt}
+  \centering
+  \includegraphics[width=0.94\textwidth]{eda_genre_and_bpm.png}
+\end{frame}
+
+% SLIDE 4
+\begin{frame}{Data Analysis: Feature Statistics and PCA}
+  \small
+  \begin{itemize}
+    \item \textbf{Scale \& outliers:} Tempo 12.8-251.1 BPM vs.\ speechiness median 0.049 (clipping \& scaling needed)
+    \item \textbf{Skewness:} Instrumentalness median 0.838; listens median 694 vs.\ max 543,252
+    \item \textbf{Correlation \& PCA:} Acousticness opposes energy (-0.48); \textbf{55 PCs retain 90.24\% variance}
+  \end{itemize}
+  \vspace{4pt}
+  \centering
+  \includegraphics[width=0.93\textwidth]{eda_corr_and_pca.png}
+\end{frame}
+
+% SLIDE 5
+\begin{frame}{Project Process: Feature Cleaning and Representations}
+  \begin{block}{Feature Cleaning (156 to 155 Audio Descriptors)}
+    \small
+    \begin{itemize}
+      \item \textbf{8 EchoNest} descriptors + \textbf{148 Librosa} mean/std statistics across 11 acoustic families
+      \item 1\%-99\% percentile clip, zero-variance check (0 dropped), and high-correlation filter above 0.95 (1 dropped)
+    \end{itemize}
+  \end{block}
+  \vspace{4pt}
+  \begin{block}{Three Label-Free Feature Tables}
+    \centering
+    \small
+    \begin{tabular}{@{}l l l@{}}
+      \toprule
+      \textbf{Representation} & \textbf{Dimensions} & \textbf{Transformation and Target Model} \\
+      \midrule
+      Standardized & 13,129 by 155 & Z-score scaling (mean 0, std 1) for \textbf{Cosine KNN} \\
+      PCA-Reduced & 13,129 by 55 & Keeps 90.24\% variance, removes noise for \textbf{Ward AHC} \\
+      Min-Max Scaled & 13,129 by 155 & Rescales features to 0-1 for \textbf{Spectral Co-clustering} \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+\end{frame}
+
+% SLIDE 6
+\begin{frame}{Project Process: Cosine KNN and Ward AHC}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.42\textwidth}
+      \small
+      \textbf{Cosine KNN (155 Standardized Features)}
+      \begin{itemize}
+        \item Normalizes vectors and compares the query against all 13,129 songs
+      \end{itemize}
+      \vspace{6pt}
+      \textbf{Ward AHC (55 PCA Features)}
+      \begin{itemize}
+        \item Merges tracks bottom-up with minimal within-cluster variance growth
+        \item Prevents chaining into one giant group (balanced clusters of 350-1,961 tracks)
+        \item Ranks songs inside the query cluster, with nearest-centroid fallback
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{fig5_ahc_dendrogram.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 7
+\begin{frame}{Project Process: Spectral Co-Clustering}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.42\textwidth}
+      \small
+      \textbf{Track-by-Feature Bipartite Graph (0-1 Scaled)}
+      \begin{enumerate}
+        \item \textbf{Balance weights:} Normalize table entries by row and column totals
+        \item \textbf{Spectral embedding:} Use SVD to project tracks and features into one shared low-dimensional space
+        \item \textbf{Joint K-Means:} Group tracks and audio features together into paired co-clusters
+      \end{enumerate}
+      \vspace{4pt}
+      \begin{itemize}
+        \item \textbf{Retrieval:} Zero-centered Z-score Cosine ranking inside the query cluster
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{fig3_cocluster_heatmap.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 8
+\begin{frame}{Experiments: Protocol and Cluster Selection}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Artist-disjoint queries:}
+          \begin{itemize}
+            \item 886 validation (175 artists)
+            \item 849 test (169 artists, 0 overlap)
+          \end{itemize}
+        \item \textbf{Two modes:} \textit{Standard} vs.\ \textit{Artist-Excluded} Top-10
+        \item \textbf{Validation sweep:} 8, 12, 16, 24, 36, and 48 clusters
+        \item Both peak at \textbf{12 clusters} (Ward 60.43\%, Spectral 61.85\%)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{fig2_k_sensitivity.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 9
+\begin{frame}{Experiments: Complexity and Running Time}
+  \footnotesize
+  \centering
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}l l r r r r@{}}
+    \toprule
+    \textbf{Model} & \textbf{Training Scale} & \textbf{Avg Candidate Pool} & \textbf{Fit (s)} & \textbf{Query (ms)} & \textbf{Speedup (Break-Even)} \\
+    \midrule
+    Cosine KNN & Linear in tracks & 13,129.0 & \textbf{0.0153} & 0.1623 & 1.00x (-) \\
+    Ward AHC & Quadratic in tracks & 1,312.5 & 6.9720 & \textbf{0.0362} & \textbf{4.48x} (about 55,200) \\
+    Spectral Co-cl. & Linear in tracks & 1,153.8 & 2.0262 & 0.0451 & 3.60x (about 17,100) \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{8pt}
+  \raggedright
+  \small
+  \begin{itemize}
+    \item \textbf{Training:} Spectral fits \textbf{3.44x faster} than Ward because low-rank SVD avoids 86 million track-pair distances
+    \item \textbf{Queries:} \textbf{4.48x} (Ward) and \textbf{3.60x} (Spectral) faster than KNN; 0 fallback calls needed
+    \item \textbf{Break-even:} Offline fit cost pays back after about 17,100 queries (Spectral) and 55,200 queries (Ward)
+  \end{itemize}
+\end{frame}
+
+% SLIDE 10
+\begin{frame}{Evaluation: Core Test Results}
+  \footnotesize
+  \centering
+  \setlength{\tabcolsep}{6.5pt}
+  \begin{tabular}{@{}l r r r r r r@{}}
+    \toprule
+    \textbf{Model} & \textbf{DB} & \textbf{Purity} & \textbf{NMI} & \textbf{Genre P@10} & \textbf{Artist-Excl.\ P@10} & \textbf{Coverage@10} \\
+    \midrule
+    Cosine KNN (155-D) & - & - & - & \textbf{60.20\%} & 55.36\% & 37.55\% \\
+    Ward AHC (55-D) & 3.753 & \textbf{55.15\%} & \textbf{0.2080} & 59.60\% & \textbf{55.43\%} & \textbf{39.48\%} \\
+    Spectral (155-D) & \textbf{3.499} & 53.79\% & 0.2014 & 58.35\% & 54.92\% & 38.50\% \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{6pt}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Clusters:} Spectral tighter (DB 3.499); Ward higher genre purity (55.15\%)
+        \item \textbf{Artist-Excluded P@10:} Ward (\textbf{55.43\%}) matches KNN (55.36\%) with \textbf{39.48\%} coverage \& \textbf{4.48x} speed
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{fig1_test_model_comparison.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 11
+\begin{frame}{Evaluation: Feature Ablation and Genre Analysis}
+  \centering
+  \includegraphics[width=0.90\textwidth]{fig4_ablation_and_genres.png}
+  \vspace{3pt}
+  \raggedright
+  \footnotesize
+  \begin{itemize}
+    \item \textbf{+147 Librosa features:} Adds \textbf{+8.0 to +8.5 percentage points} in Artist-Excluded P@10 across all models
+    \item \textbf{By genre:} High on \textit{Old-Time} (96\%), \textit{Rock} (67\%), \textit{Electronic} (68\%); low on \textit{Pop} (19\%) \& rare test genres
+    \item \textbf{Co-clusters:} Clear audio traits (C09 Electronic: bright spectrum; C08 Rock: high energy; C05 Folk: high acousticness)
+  \end{itemize}
+\end{frame}
+
+% SLIDE 12
+\begin{frame}{Limitations, Perspectives, and Takeaways}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Limitations and Perspectives}
+        \small
+        \begin{itemize}
+          \item \textbf{Limits:} Fixed catalog; static mean/std; coarse genre proxy
+          \item \textbf{Perspectives:}
+            \begin{enumerate}
+              \item Fast nearest-centroid routing for new tracks
+              \item Search top-2 nearest clusters near borders
+              \item Scale Spectral Co-clustering to 100K+ tracks with CLAP audio embeddings
+              \item Combine audio co-clusters with user playlists
+            \end{enumerate}
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Model Takeaways}
+        \small
+        \begin{itemize}
+          \item \textbf{Cosine KNN:} Instant fit (0.015 s), 60.20\% Standard P@10
+          \item \textbf{Ward AHC:} \textbf{4.48x} faster queries, \textbf{55.43\%} Excl.\ P@10, \textbf{39.48\%} coverage
+          \item \textbf{Spectral Co-clustering:} \textbf{3.44x} faster fit, tightest clusters (DB 3.499), Track-by-Feature profiles
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
