@@ -43,8 +43,8 @@ def _display_label(row: pd.Series) -> str:
         return "Baseline: Cosine KNN (155-D)"
     k = int(row["n_clusters"])
     if m == "agglomerative":
-        return f"1-Way: AHC Ward (k={k}, PCA 55-D)"
-    return f"2-Way: Spectral Co-clustering (k={k})"
+        return f"Ward AHC (k={k}, PCA 55-D)"
+    return f"Spectral Co-clustering (k={k})"
 
 
 def plot_test_model_comparison(overall_df: pd.DataFrame, out_path: Path) -> Path:
@@ -83,9 +83,9 @@ def plot_test_model_comparison(overall_df: pd.DataFrame, out_path: Path) -> Path
     ax.grid(axis="x", alpha=0.25)
     ax.legend(
         handles=[
-            Patch(facecolor=MODEL_COLORS["cosine_knn"], label="Baseline Cosine KNN — Standard P@10"),
-            Patch(facecolor=MODEL_COLORS["agglomerative"], label="1-Way AHC Ward — Standard P@10"),
-            Patch(facecolor=MODEL_COLORS["spectral_coclustering"], label="2-Way Co-clustering — Standard P@10"),
+            Patch(facecolor=MODEL_COLORS["cosine_knn"], label="Baseline Cosine KNN - Standard P@10"),
+            Patch(facecolor=MODEL_COLORS["agglomerative"], label="Ward AHC - Standard P@10"),
+            Patch(facecolor=MODEL_COLORS["spectral_coclustering"], label="Spectral Co-clustering - Standard P@10"),
             Patch(facecolor="#3A3A3A", alpha=0.74, label="Artist-Excluded P@10"),
         ],
         loc="upper center",
@@ -112,8 +112,8 @@ def plot_k_sensitivity(
     """Fig 2: Validation sweep showing both clustering models converging at k=12."""
     fig, ax = plt.subplots(figsize=(8.2, 4.3))
     for name, df, color, marker, sel_k in (
-        ("1-Way AHC Ward (PCA 55-D)", val_clust.sort_values("n_clusters"), "#F58518", "o", best_ahc_k),
-        ("2-Way Spectral Co-clustering (MinMax 155-D)", val_bi.sort_values("n_clusters"), "#54A24B", "D", best_bi_k),
+        ("Ward AHC (PCA 55-D)", val_clust.sort_values("n_clusters"), "#F58518", "o", best_ahc_k),
+        ("Spectral Co-clustering (MinMax 155-D)", val_bi.sort_values("n_clusters"), "#54A24B", "D", best_bi_k),
     ):
         ax.plot(df["n_clusters"], df["artist_excl_genre_p10"], marker=marker, lw=2.1, ms=6.5, color=color, label=name)
         hit = df[df["n_clusters"] == sel_k]
@@ -198,7 +198,7 @@ def plot_ablation_and_genres(
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2), gridspec_kw={"width_ratios": [1.0, 1.35]})
 
     order = ["cosine_knn", "agglomerative", "spectral_coclustering"]
-    short_names = ["Cosine KNN", "1-Way AHC", "2-Way Co-clust"]
+    short_names = ["Cosine KNN", "Ward AHC", "Spectral Co-clust"]
     full_part = ablation_df[ablation_df["input_group"].str.startswith("Unified")].set_index("model").loc[order]
     echo_part = ablation_df[ablation_df["input_group"] == "EchoNest-8"].set_index("model").loc[order]
 
@@ -348,10 +348,10 @@ def plot_ahc_dendrogram(
             )
 
     ax.set_ylim(0.0, max_y * 1.10)
-    ax.set_xlabel("1-Way AHC Clusters at Cut Level (Dominant Genre, Track Count & Single-Label Purity)")
+    ax.set_xlabel("Ward AHC Clusters at Cut Level (Dominant Genre, Track Count & Single-Label Purity)")
     ax.set_ylabel("Ward Linkage Merge Distance (ΔSSE)")
     ax.set_title(
-        f"1-Way Hierarchical Clustering ({linkage_name.capitalize()}, k={k_clusters}): "
+        f"Hierarchical Clustering ({linkage_name.capitalize()}, k={k_clusters}): "
         f"Truncated Dendrogram ({X_arr.shape[1]}-D PCA)",
         fontweight="bold",
     )
