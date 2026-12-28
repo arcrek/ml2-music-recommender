@@ -37,19 +37,15 @@
         \begin{itemize}
           \item Cold-start tracks lack listening history
           \item Goal: retrieve \textbf{Top-10} tracks by audio similarity across 13,129 songs
-          \item Full Cosine KNN scans the entire catalog for every query
-          \item Clustering narrows search; co-clustering pairs tracks with audio features
         \end{itemize}
       \end{block}
     \end{column}
     \begin{column}{0.49\textwidth}
       \begin{block}{Contributions}
-        \begin{enumerate}
-          \item Join 4 FMA tables and recover 100\% multi-genre root labels
-          \item Clean 155 audio features into 3 matched tables (Z-score, PCA, Min-Max)
-          \item Compare \textbf{Cosine KNN}, \textbf{Ward AHC}, and \textbf{Spectral Co-clustering}
-          \item 3-layer evaluation with artist exclusion and feature ablation
-        \end{enumerate}
+        \begin{itemize}
+          \item Clean 155 audio features into PCA and Min-Max tables
+          \item Compare \textbf{Ward AHC} and \textbf{Spectral Co-clustering} against a Cosine KNN baseline
+        \end{itemize}
       \end{block}
     \end{column}
   \end{columns}
@@ -91,15 +87,14 @@
     \end{itemize}
   \end{block}
   \vspace{4pt}
-  \begin{block}{Three Label-Free Feature Tables}
+  \begin{block}{Two Feature Tables}
     \centering
     \small
     \begin{tabular}{@{}l l l@{}}
       \toprule
       \textbf{Representation} & \textbf{Dimensions} & \textbf{Transformation and Target Model} \\
       \midrule
-      Standardized & 13,129 by 155 & Z-score scaling (mean 0, std 1) for \textbf{Cosine KNN} \\
-      PCA-Reduced & 13,129 by 55 & Keeps 90.24\% variance, removes noise for \textbf{Ward AHC} \\
+      PCA-Reduced & 13,129 by 55 & Z-score + PCA (90.24\% variance) for \textbf{Ward AHC} \\
       Min-Max Scaled & 13,129 by 155 & Rescales features to 0-1 for \textbf{Spectral Co-clustering} \\
       \bottomrule
     \end{tabular}
@@ -107,20 +102,16 @@
 \end{frame}
 
 % SLIDE 6
-\begin{frame}{Project Process: Cosine KNN and Ward AHC}
+\begin{frame}{Project Process: Ward Hierarchical Clustering}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.42\textwidth}
       \small
-      \textbf{Cosine KNN (155 Standardized Features)}
-      \begin{itemize}
-        \item Normalizes vectors and compares the query against all 13,129 songs
-      \end{itemize}
-      \vspace{6pt}
       \textbf{Ward AHC (55 PCA Features)}
       \begin{itemize}
         \item Merges tracks bottom-up with minimal within-cluster variance growth
         \item Prevents chaining into one giant group (balanced clusters of 350-1,961 tracks)
-        \item Ranks songs inside the query cluster, with nearest-centroid fallback
+        \item Ranks songs by Cosine similarity inside the query cluster
+        \item Expands to nearest cluster centroids if fewer than 10 eligible songs remain
       \end{itemize}
     \end{column}
     \begin{column}{0.56\textwidth}
@@ -159,13 +150,7 @@
     \begin{column}{0.43\textwidth}
       \small
       \begin{itemize}
-        \item \textbf{Artist-disjoint queries:}
-          \begin{itemize}
-            \item 886 validation (175 artists)
-            \item 849 test (169 artists, 0 overlap)
-          \end{itemize}
-        \item \textbf{Two modes:} \textit{Standard} vs.\ \textit{Artist-Excluded} Top-10
-        \item \textbf{Validation sweep:} 8, 12, 16, 24, 36, and 48 clusters
+        \item \textbf{Test set:} 849 artist-disjoint queries
         \item Both peak at \textbf{12 clusters} (Ward 60.43\%, Spectral 61.85\%)
       \end{itemize}
     \end{column}
@@ -233,44 +218,25 @@
 \end{frame}
 
 % SLIDE 11
-\begin{frame}{Evaluation: Feature Ablation and Genre Analysis}
-  \centering
-  \includegraphics[width=0.90\textwidth]{fig4_ablation_and_genres.png}
-  \vspace{3pt}
-  \raggedright
-  \footnotesize
-  \begin{itemize}
-    \item \textbf{+147 Librosa features:} Adds \textbf{+8.0 to +8.5 percentage points} in Artist-Excluded P@10 across all models
-    \item \textbf{By genre:} High on \textit{Old-Time} (96\%), \textit{Rock} (67\%), \textit{Electronic} (68\%); low on \textit{Pop} (19\%) \& rare test genres
-    \item \textbf{Co-clusters:} Clear audio traits (C09 Electronic: bright spectrum; C08 Rock: high energy; C05 Folk: high acousticness)
-  \end{itemize}
-\end{frame}
-
-% SLIDE 12
-\begin{frame}{Limitations, Perspectives, and Takeaways}
+\begin{frame}{Conclusion and Limitations}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.49\textwidth}
-      \begin{block}{Limitations and Perspectives}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Conclusion}
         \small
         \begin{itemize}
-          \item \textbf{Limits:} Fixed catalog; static mean/std; coarse genre proxy
-          \item \textbf{Perspectives:}
-            \begin{enumerate}
-              \item Fast nearest-centroid routing for new tracks
-              \item Search top-2 nearest clusters near borders
-              \item Scale Spectral Co-clustering to 100K+ tracks with CLAP audio embeddings
-              \item Combine audio co-clusters with user playlists
-            \end{enumerate}
+          \item Clustering matches full KNN cross-artist accuracy (about 55.4\%) at \textbf{3.6x-4.5x} speed
+          \item \textbf{Ward AHC:} Fastest queries and widest catalog coverage
+          \item \textbf{Spectral Co-clustering:} \textbf{3.4x} faster training with Track-by-Feature profiles
         \end{itemize}
       \end{block}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Model Takeaways}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Limitations}
         \small
         \begin{itemize}
-          \item \textbf{Cosine KNN:} Instant fit (0.015 s), 60.20\% Standard P@10
-          \item \textbf{Ward AHC:} \textbf{4.48x} faster queries, \textbf{55.43\%} Excl.\ P@10, \textbf{39.48\%} coverage
-          \item \textbf{Spectral Co-clustering:} \textbf{3.44x} faster fit, tightest clusters (DB 3.499), Track-by-Feature profiles
+          \item Fixed catalog index across 13,129 tracks
+          \item Static track-level mean/std summaries lose song progression over time
+          \item Genre match is only a coarse proxy for listener preference
         \end{itemize}
       \end{block}
     \end{column}
