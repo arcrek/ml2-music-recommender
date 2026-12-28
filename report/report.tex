@@ -1,10 +1,109 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[a4paper,margin=2.05cm]{geometry}
-\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\newcommand{\vnchar}[1]{{\fontencoding{T5}\fontfamily{lmr}\selectfont\symbol{#1}}}
+\IfFileExists{t5enc.def}{%
+  \usepackage[T5,T1]{fontenc}%
+}{%
+  \usepackage[T1]{fontenc}%
+  \makeatletter
+  \DeclareFontEncoding{T5}{}{}%
+  \DeclareFontSubstitution{T5}{lmr}{m}{n}%
+  \makeatother
+  \DeclareUnicodeCharacter{0110}{\vnchar{30}}  \DeclareUnicodeCharacter{0111}{\vnchar{31}}
+  \DeclareUnicodeCharacter{1EF6}{\vnchar{26}}  \DeclareUnicodeCharacter{1EF7}{\vnchar{27}}
+  \DeclareUnicodeCharacter{1EF4}{\vnchar{28}}  \DeclareUnicodeCharacter{1EF5}{\vnchar{29}}
+  \DeclareUnicodeCharacter{1EA2}{\vnchar{131}} \DeclareUnicodeCharacter{1EA0}{\vnchar{132}}
+  \DeclareUnicodeCharacter{1EA6}{\vnchar{134}} \DeclareUnicodeCharacter{1EA4}{\vnchar{135}}
+  \DeclareUnicodeCharacter{1EAA}{\vnchar{136}} \DeclareUnicodeCharacter{1EA8}{\vnchar{137}}
+  \DeclareUnicodeCharacter{1EAC}{\vnchar{138}} \DeclareUnicodeCharacter{1EB0}{\vnchar{140}}
+  \DeclareUnicodeCharacter{1EAE}{\vnchar{141}} \DeclareUnicodeCharacter{1EB4}{\vnchar{142}}
+  \DeclareUnicodeCharacter{1EB2}{\vnchar{143}} \DeclareUnicodeCharacter{1EB6}{\vnchar{144}}
+  \DeclareUnicodeCharacter{1EBC}{\vnchar{147}} \DeclareUnicodeCharacter{1EBA}{\vnchar{148}}
+  \DeclareUnicodeCharacter{1EB8}{\vnchar{149}} \DeclareUnicodeCharacter{1EC0}{\vnchar{151}}
+  \DeclareUnicodeCharacter{1EBE}{\vnchar{152}} \DeclareUnicodeCharacter{1EC4}{\vnchar{153}}
+  \DeclareUnicodeCharacter{1EC2}{\vnchar{154}} \DeclareUnicodeCharacter{1EC6}{\vnchar{155}}
+  \DeclareUnicodeCharacter{0128}{\vnchar{158}} \DeclareUnicodeCharacter{1EC8}{\vnchar{159}}
+  \DeclareUnicodeCharacter{1EA3}{\vnchar{163}} \DeclareUnicodeCharacter{1EA1}{\vnchar{164}}
+  \DeclareUnicodeCharacter{1EA7}{\vnchar{166}} \DeclareUnicodeCharacter{1EA5}{\vnchar{167}}
+  \DeclareUnicodeCharacter{1EAB}{\vnchar{168}} \DeclareUnicodeCharacter{1EA9}{\vnchar{169}}
+  \DeclareUnicodeCharacter{1EAD}{\vnchar{170}} \DeclareUnicodeCharacter{1EB1}{\vnchar{172}}
+  \DeclareUnicodeCharacter{1EAF}{\vnchar{173}} \DeclareUnicodeCharacter{1EB5}{\vnchar{174}}
+  \DeclareUnicodeCharacter{1EB3}{\vnchar{175}} \DeclareUnicodeCharacter{1EB7}{\vnchar{176}}
+  \DeclareUnicodeCharacter{1EBD}{\vnchar{179}} \DeclareUnicodeCharacter{1EBB}{\vnchar{180}}
+  \DeclareUnicodeCharacter{1EB9}{\vnchar{181}} \DeclareUnicodeCharacter{1EC1}{\vnchar{183}}
+  \DeclareUnicodeCharacter{1EBF}{\vnchar{184}} \DeclareUnicodeCharacter{1EC5}{\vnchar{185}}
+  \DeclareUnicodeCharacter{1EC3}{\vnchar{186}} \DeclareUnicodeCharacter{1EC7}{\vnchar{187}}
+  \DeclareUnicodeCharacter{0129}{\vnchar{190}} \DeclareUnicodeCharacter{1EC9}{\vnchar{191}}
+  \DeclareUnicodeCharacter{1ECA}{\vnchar{192}} \DeclareUnicodeCharacter{1ECE}{\vnchar{196}}
+  \DeclareUnicodeCharacter{1ECC}{\vnchar{197}} \DeclareUnicodeCharacter{1ED2}{\vnchar{199}}
+  \DeclareUnicodeCharacter{1ED0}{\vnchar{200}} \DeclareUnicodeCharacter{1ED6}{\vnchar{201}}
+  \DeclareUnicodeCharacter{1ED4}{\vnchar{202}} \DeclareUnicodeCharacter{1ED8}{\vnchar{203}}
+  \DeclareUnicodeCharacter{01A0}{\vnchar{204}} \DeclareUnicodeCharacter{1EDC}{\vnchar{205}}
+  \DeclareUnicodeCharacter{1EDA}{\vnchar{206}} \DeclareUnicodeCharacter{1EE0}{\vnchar{207}}
+  \DeclareUnicodeCharacter{1EDE}{\vnchar{208}} \DeclareUnicodeCharacter{1EE2}{\vnchar{209}}
+  \DeclareUnicodeCharacter{0168}{\vnchar{212}} \DeclareUnicodeCharacter{1EE6}{\vnchar{213}}
+  \DeclareUnicodeCharacter{1EE4}{\vnchar{214}} \DeclareUnicodeCharacter{01AF}{\vnchar{215}}
+  \DeclareUnicodeCharacter{1EEA}{\vnchar{216}} \DeclareUnicodeCharacter{1EE8}{\vnchar{217}}
+  \DeclareUnicodeCharacter{1EEE}{\vnchar{218}} \DeclareUnicodeCharacter{1EEC}{\vnchar{219}}
+  \DeclareUnicodeCharacter{1EF0}{\vnchar{220}} \DeclareUnicodeCharacter{1EF2}{\vnchar{221}}
+  \DeclareUnicodeCharacter{1EF8}{\vnchar{223}} \DeclareUnicodeCharacter{1ECB}{\vnchar{224}}
+  \DeclareUnicodeCharacter{1ECF}{\vnchar{228}} \DeclareUnicodeCharacter{1ECD}{\vnchar{229}}
+  \DeclareUnicodeCharacter{1ED3}{\vnchar{231}} \DeclareUnicodeCharacter{1ED1}{\vnchar{232}}
+  \DeclareUnicodeCharacter{1ED7}{\vnchar{233}} \DeclareUnicodeCharacter{1ED5}{\vnchar{234}}
+  \DeclareUnicodeCharacter{1ED9}{\vnchar{235}} \DeclareUnicodeCharacter{01A1}{\vnchar{236}}
+  \DeclareUnicodeCharacter{1EDD}{\vnchar{237}} \DeclareUnicodeCharacter{1EDB}{\vnchar{238}}
+  \DeclareUnicodeCharacter{1EE1}{\vnchar{239}} \DeclareUnicodeCharacter{1EDF}{\vnchar{240}}
+  \DeclareUnicodeCharacter{1EE3}{\vnchar{241}} \DeclareUnicodeCharacter{0169}{\vnchar{244}}
+  \DeclareUnicodeCharacter{1EE7}{\vnchar{245}} \DeclareUnicodeCharacter{1EE5}{\vnchar{246}}
+  \DeclareUnicodeCharacter{01B0}{\vnchar{247}} \DeclareUnicodeCharacter{1EEB}{\vnchar{248}}
+  \DeclareUnicodeCharacter{1EE9}{\vnchar{249}} \DeclareUnicodeCharacter{1EEF}{\vnchar{250}}
+  \DeclareUnicodeCharacter{1EED}{\vnchar{251}} \DeclareUnicodeCharacter{1EF1}{\vnchar{252}}
+  \DeclareUnicodeCharacter{1EF3}{\vnchar{253}} \DeclareUnicodeCharacter{1EF9}{\vnchar{255}}
+}
+\input{glyphtounicode}
+  \pdfglyphtounicode{Yhookabove}{1EF6} \pdfglyphtounicode{yhookabove}{1EF7}
+  \pdfglyphtounicode{Ydotbelow}{1EF4} \pdfglyphtounicode{ydotbelow}{1EF5} \pdfglyphtounicode{Dcroat}{0110} \pdfglyphtounicode{dcroat}{0111}
+  \pdfglyphtounicode{Agrave}{00C0} \pdfglyphtounicode{Aacute}{00C1} \pdfglyphtounicode{Atilde}{00C3} \pdfglyphtounicode{Ahookabove}{1EA2}
+  \pdfglyphtounicode{Adotbelow}{1EA0} \pdfglyphtounicode{Acircumflex}{00C2} \pdfglyphtounicode{Acircumflexgrave}{1EA6} \pdfglyphtounicode{Acircumflexacute}{1EA4}
+  \pdfglyphtounicode{Acircumflextilde}{1EAA} \pdfglyphtounicode{Acircumflexhookabove}{1EA8} \pdfglyphtounicode{Acircumflexdotbelow}{1EAC} \pdfglyphtounicode{Abreve}{0102}
+  \pdfglyphtounicode{Abrevegrave}{1EB0} \pdfglyphtounicode{Abreveacute}{1EAE} \pdfglyphtounicode{Abrevetilde}{1EB4} \pdfglyphtounicode{Abrevehookabove}{1EB2}
+  \pdfglyphtounicode{Abrevedotbelow}{1EB6} \pdfglyphtounicode{Egrave}{00C8} \pdfglyphtounicode{Eacute}{00C9} \pdfglyphtounicode{Etilde}{1EBC}
+  \pdfglyphtounicode{Ehookabove}{1EBA} \pdfglyphtounicode{Edotbelow}{1EB8} \pdfglyphtounicode{Ecircumflex}{00CA} \pdfglyphtounicode{Ecircumflexgrave}{1EC0}
+  \pdfglyphtounicode{Ecircumflexacute}{1EBE} \pdfglyphtounicode{Ecircumflextilde}{1EC4} \pdfglyphtounicode{Ecircumflexhookabove}{1EC2} \pdfglyphtounicode{Ecircumflexdotbelow}{1EC6}
+  \pdfglyphtounicode{Igrave}{00CC} \pdfglyphtounicode{Iacute}{00CD} \pdfglyphtounicode{Itilde}{0128} \pdfglyphtounicode{Ihookabove}{1EC8}
+  \pdfglyphtounicode{agrave}{00E0} \pdfglyphtounicode{aacute}{00E1} \pdfglyphtounicode{atilde}{00E3} \pdfglyphtounicode{ahookabove}{1EA3}
+  \pdfglyphtounicode{adotbelow}{1EA1} \pdfglyphtounicode{acircumflex}{00E2} \pdfglyphtounicode{acircumflexgrave}{1EA7} \pdfglyphtounicode{acircumflexacute}{1EA5}
+  \pdfglyphtounicode{acircumflextilde}{1EAB} \pdfglyphtounicode{acircumflexhookabove}{1EA9} \pdfglyphtounicode{acircumflexdotbelow}{1EAD} \pdfglyphtounicode{abreve}{0103}
+  \pdfglyphtounicode{abrevegrave}{1EB1} \pdfglyphtounicode{abreveacute}{1EAF} \pdfglyphtounicode{abrevetilde}{1EB5} \pdfglyphtounicode{abrevehookabove}{1EB3}
+  \pdfglyphtounicode{abrevedotbelow}{1EB7} \pdfglyphtounicode{egrave}{00E8} \pdfglyphtounicode{eacute}{00E9} \pdfglyphtounicode{etilde}{1EBD}
+  \pdfglyphtounicode{ehookabove}{1EBB} \pdfglyphtounicode{edotbelow}{1EB9} \pdfglyphtounicode{ecircumflex}{00EA} \pdfglyphtounicode{ecircumflexgrave}{1EC1}
+  \pdfglyphtounicode{ecircumflexacute}{1EBF} \pdfglyphtounicode{ecircumflextilde}{1EC5} \pdfglyphtounicode{ecircumflexhookabove}{1EC3} \pdfglyphtounicode{ecircumflexdotbelow}{1EC7}
+  \pdfglyphtounicode{igrave}{00EC} \pdfglyphtounicode{iacute}{00ED} \pdfglyphtounicode{itilde}{0129} \pdfglyphtounicode{ihookabove}{1EC9}
+  \pdfglyphtounicode{Idotbelow}{1ECA} \pdfglyphtounicode{Ograve}{00D2} \pdfglyphtounicode{Oacute}{00D3} \pdfglyphtounicode{Otilde}{00D5}
+  \pdfglyphtounicode{Ohookabove}{1ECE} \pdfglyphtounicode{Odotbelow}{1ECC} \pdfglyphtounicode{Ocircumflex}{00D4} \pdfglyphtounicode{Ocircumflexgrave}{1ED2}
+  \pdfglyphtounicode{Ocircumflexacute}{1ED0} \pdfglyphtounicode{Ocircumflextilde}{1ED6} \pdfglyphtounicode{Ocircumflexhookabove}{1ED4} \pdfglyphtounicode{Ocircumflexdotbelow}{1ED8}
+  \pdfglyphtounicode{Ohorn}{01A0} \pdfglyphtounicode{Ohorngrave}{1EDC} \pdfglyphtounicode{Ohornacute}{1EDA} \pdfglyphtounicode{Ohorntilde}{1EE0}
+  \pdfglyphtounicode{Ohornhookabove}{1EDE} \pdfglyphtounicode{Ohorndotbelow}{1EE2} \pdfglyphtounicode{Ugrave}{00D9} \pdfglyphtounicode{Uacute}{00DA}
+  \pdfglyphtounicode{Utilde}{0168} \pdfglyphtounicode{Uhookabove}{1EE6} \pdfglyphtounicode{Udotbelow}{1EE4} \pdfglyphtounicode{Uhorn}{01AF}
+  \pdfglyphtounicode{Uhorngrave}{1EEA} \pdfglyphtounicode{Uhornacute}{1EE8} \pdfglyphtounicode{Uhorntilde}{1EEE} \pdfglyphtounicode{Uhornhookabove}{1EEC}
+  \pdfglyphtounicode{Uhorndotbelow}{1EF0} \pdfglyphtounicode{Ygrave}{1EF2} \pdfglyphtounicode{Yacute}{00DD} \pdfglyphtounicode{Ytilde}{1EF8}
+  \pdfglyphtounicode{idotbelow}{1ECB} \pdfglyphtounicode{ograve}{00F2} \pdfglyphtounicode{oacute}{00F3} \pdfglyphtounicode{otilde}{00F5}
+  \pdfglyphtounicode{ohookabove}{1ECF} \pdfglyphtounicode{odotbelow}{1ECD} \pdfglyphtounicode{ocircumflex}{00F4} \pdfglyphtounicode{ocircumflexgrave}{1ED3}
+  \pdfglyphtounicode{ocircumflexacute}{1ED1} \pdfglyphtounicode{ocircumflextilde}{1ED7} \pdfglyphtounicode{ocircumflexhookabove}{1ED5} \pdfglyphtounicode{ocircumflexdotbelow}{1ED9}
+  \pdfglyphtounicode{ohorn}{01A1} \pdfglyphtounicode{ohorngrave}{1EDD} \pdfglyphtounicode{ohornacute}{1EDB} \pdfglyphtounicode{ohorntilde}{1EE1}
+  \pdfglyphtounicode{ohornhookabove}{1EDF} \pdfglyphtounicode{ohorndotbelow}{1EE3} \pdfglyphtounicode{ugrave}{00F9} \pdfglyphtounicode{uacute}{00FA}
+  \pdfglyphtounicode{utilde}{0169} \pdfglyphtounicode{uhookabove}{1EE7} \pdfglyphtounicode{udotbelow}{1EE5} \pdfglyphtounicode{uhorn}{01B0}
+  \pdfglyphtounicode{uhorngrave}{1EEB} \pdfglyphtounicode{uhornacute}{1EE9} \pdfglyphtounicode{uhorntilde}{1EEF} \pdfglyphtounicode{uhornhookabove}{1EED}
+  \pdfglyphtounicode{uhorndotbelow}{1EF1} \pdfglyphtounicode{ygrave}{1EF3} \pdfglyphtounicode{yacute}{00FD} \pdfglyphtounicode{ytilde}{1EF9}
+\pdfgentounicode=1
 \usepackage{lmodern}
 \usepackage{microtype}
+\DeclareMicrotypeSet*[protrusion]{t1only}{encoding=T1}
+\DeclareMicrotypeSet*[expansion]{t1exp}{encoding=T1}
+\UseMicrotypeSet[protrusion]{t1only}
+\UseMicrotypeSet[expansion]{t1exp}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -32,25 +131,25 @@
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-8pt plus -1.5pt minus -1pt}{3pt}{\normalfont\normalsize\bfseries}}
 \makeatother
 
-\title{\vspace{-0.9cm}\textbf{\LARGE Clustering and Bi-clustering Approaches for Music Recommendation}\vspace{-0.3cm}}
-\author{}
-\date{\vspace{-0.7cm}}
+\title{\vspace{-1.05cm}\textbf{\LARGE Clustering and Bi-clustering Approaches for Music Recommendation}\vspace{-0.15cm}}
+\author{\large\textbf{Group 3}}
+\date{\vspace{-0.65cm}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-We build and evaluate content-based Top-10 music recommendation models on 13,129 tracks from the Free Music Archive (FMA) using only audio features. We focus on two clustering approaches - Agglomerative Hierarchical Clustering (AHC) with Ward linkage on 55-D PCA features and Spectral Co-clustering on 0-1 Min-Max features - benchmarked against an exact full-catalog Cosine K-Nearest Neighbors (KNN) baseline on 155 standardized audio descriptors. On 849 artist-disjoint test queries, both clustering methods peak at $k^* = 12$ clusters on validation and speed up queries by $3.6\times$ to $4.5\times$. When same-artist tracks are excluded, Ward AHC reaches 55.43\% multi-label genre precision at 10 (matching full KNN at 55.36\%) with the widest catalog coverage (39.48\%), while Spectral Co-clustering trains $3.4\times$ faster than AHC and pairs each song cluster with its signature audio features.
+We build and evaluate content-based Top-$K$ ($K = 10$) music recommendation models on 13,129 tracks from the Free Music Archive (FMA) using only audio features. We focus on two clustering approaches - Agglomerative Hierarchical Clustering (AHC) with Ward linkage on 55-D PCA features and Spectral Co-clustering on 0-1 Min-Max features - benchmarked against an unsupervised full-catalog Cosine $K$-Nearest Neighbors (KNN, $K = 10$) baseline on 155 standardized audio descriptors. On 849 artist-disjoint test queries, both clustering methods peak at $k^* = 12$ clusters on validation and speed up queries by $3.6\times$ to $4.5\times$. When same-artist tracks are excluded, Ward AHC reaches 55.43\% multi-label genre precision at 10 (matching full KNN at 55.36\%) with the widest catalog coverage (39.48\%), while Spectral Co-clustering trains $3.4\times$ faster than AHC and pairs each song cluster with its signature audio features.
 \end{abstract}
 
 % =========================================================================
 \section{Introduction, Motivation, and Contributions}
 % =========================================================================
 
-\textbf{Motivation.} Most music platforms rely on collaborative filtering over user listening history, which fails on new or independent cold-start tracks with few plays. Content-based recommendation solves this problem by matching audio descriptors extracted directly from the sound signal. Our goal is to retrieve Top-10 distinct tracks by audio similarity across a catalog of $N = 13{,}129$ FMA songs.
+\textbf{Motivation.} Most music platforms rely on collaborative filtering over user listening history, which fails on new or independent cold-start tracks with few plays. Content-based recommendation solves this problem by matching audio descriptors extracted directly from the sound signal. Our goal is to retrieve Top-$K$ ($K{=}10$) distinct tracks by audio similarity across $N = 13{,}129$ FMA songs.
 
-\textbf{Contributions.} (1) We clean 156 EchoNest and Librosa audio descriptors into 155 features and construct two label-free clustering tables: a 55-D PCA representation ($\mathbf{X}_{\text{pca}}$) and a 0-1 Min-Max representation ($\mathbf{X}_{\text{mm}}$). (2) We build and compare \textbf{Ward AHC} and \textbf{Spectral Co-clustering} against a full-catalog \textbf{Cosine KNN} baseline under one shared Cosine ranking procedure.
+\textbf{Contributions.} (1) We clean 156 EchoNest and Librosa descriptors into 155 features and build two label-free clustering tables: 55-D PCA ($\mathbf{X}_{\text{pca}}$) and 0-1 Min-Max ($\mathbf{X}_{\text{mm}}$). (2) We compare \textbf{Ward AHC} and \textbf{Spectral Co-clustering} ($k$ clusters) against an unsupervised full-catalog \textbf{Cosine KNN} baseline ($K{=}10$ neighbors) under one shared Cosine ranking procedure.
 
 % =========================================================================
 \section{Data Analysis}
@@ -122,12 +221,12 @@ The 156 raw audio features are cleaned in three sequential steps: (1) clipping e
 
 To satisfy the mathematical assumptions of each clustering method while keeping the underlying audio information identical and free of genre labels, we build two feature tables:
 \begin{itemize}
-  \item \textbf{PCA-reduced table $\mathbf{X}_{\text{pca}} \in \mathbb{R}^{13{,}129 \times 55}$:} Each cleaned column is standardized via Z-score $z_{ij} = (x_{ij} - \mu_j)/\sigma_j$ and projected onto 55 orthogonal principal components retaining 90.24\% of total variance, removing low-variance noise directions for \textbf{Ward AHC}.
+  \item \textbf{PCA-reduced table $\mathbf{X}_{\text{pca}} \in \mathbb{R}^{13{,}129 \times 55}$:} Each cleaned column is standardized via Z-score $z_{ij} = (x_{ij} - \mu_j)/\sigma_j$ ($\mathbf{X}_{\text{std}} \in \mathbb{R}^{13{,}129 \times 155}$) and projected onto 55 orthogonal principal components retaining 90.24\% of total variance, removing low-variance noise directions for \textbf{Ward AHC}.
   \item \textbf{Min-Max scaled table $\mathbf{X}_{\text{mm}} \in [0, 1]^{13{,}129 \times 155}$:} Each cleaned feature is rescaled to $[0, 1]$ to provide the non-negative edge weights required by \textbf{Spectral Co-clustering}.
 \end{itemize}
 
 \subsection{Clustering Models and Retrieval Process}
-Both clustering models partition the catalog offline and then retrieve Top-10 candidates inside the query song's cluster using Cosine similarity on unit L2-normalized vectors ($\hat{\mathbf{x}}_i = \mathbf{x}_i/\|\mathbf{x}_i\|_2$, $s(q, i) = \hat{\mathbf{q}}^\top\hat{\mathbf{x}}_i$):
+Throughout this report, uppercase $K = 10$ denotes the retrieved neighbor count per query (fixed across all models), whereas lowercase $k$ denotes the offline cluster count. Both clustering models partition the catalog into $k$ label-free clusters and retrieve Top-$K$ ($K = 10$) songs inside the query's cluster via Cosine similarity on unit L2-normalized vectors ($\hat{\mathbf{x}}_i = \mathbf{x}_i/\|\mathbf{x}_i\|_2$, $s(q, i) = \hat{\mathbf{q}}^\top\hat{\mathbf{x}}_i$):
 
 \textbf{1. Hierarchical Clustering - Ward AHC ($\mathbf{X}_{\text{pca}}$, 55-D):} This approach partitions track rows from the bottom up. Starting from $N$ single-song clusters, each iteration merges the pair of clusters $(A, B)$ that yields the smallest increase in total within-cluster sum of squared errors, $\Delta\text{SSE}(A, B) = \frac{|A||B|}{|A|+|B|}\|\boldsymbol{\mu}_A - \boldsymbol{\mu}_B\|_2^2$. Unlike average-linkage Cosine clustering (which chained into one giant cluster and tiny fragments in preliminary tests), Ward linkage penalizes large merges and produces balanced groups (350 to 1,961 tracks at $k = 12$; Figure~\ref{fig:dendrogram}). For recommendation, the system ranks songs only inside the query song's cluster using Cosine similarity in the 55-D PCA space.
 
@@ -153,7 +252,7 @@ Both clustering models partition the catalog offline and then retrieve Top-10 ca
 \section{Experiments: Protocol, Complexity, and Running Time}
 % =========================================================================
 
-\textbf{Experimental Protocol.} Final evaluation is conducted on a held-out test set of \textbf{849 artist-disjoint single-label queries}, searching across all 13,129 catalog tracks. As a reference baseline, we compare both clustering models against exhaustive full-catalog \textbf{Cosine KNN} on the 155 Z-score standardized features ($\mathbf{X}_{\text{std}}$). Before running the test pass, the cluster count $k$ is selected on the separate 886-query validation split across $k \in \{8, 12, 16, 24, 36, 48\}$: both Ward AHC (60.43\%) and Spectral Co-clustering (61.85\%) peak naturally at \textbf{$k^* = 12$} (Figure~\ref{fig:val_sweep}), matching FMA's 12 primary genres without supervision.
+\textbf{Experimental Protocol and Unsupervised KNN Baseline.} Final evaluation uses \textbf{849 artist-disjoint single-label test queries}, retrieving $K = 10$ tracks per query across all 13,129 songs. We benchmark both clustering models against full-catalog \textbf{Cosine KNN} ($K = 10$ neighbors) on the 155 Z-score features ($\mathbf{X}_{\text{std}}$). Crucially, Cosine KNN here is \emph{unsupervised similarity search}, not supervised KNN classification: it uses zero genre labels during fitting or retrieval, applying the same Cosine ranking across all $N$ tracks without partitioning (having no cluster count $k$ or cluster scores) to isolate the accuracy-speed effect of clustering. Only the clustering models tune $k \in \{8, 12, 16, 24, 36, 48\}$ on the 886-query validation split: both Ward AHC (60.43\%) and Spectral Co-clustering (61.85\%) peak naturally at \textbf{$k^* = 12$} clusters (Figure~\ref{fig:val_sweep}), matching FMA's 12 primary genres without supervision.
 
 \textbf{Complexity and Empirical Running Time.} Table~\ref{tab:complexity_runtime} compares theoretical complexity ($N=13{,}129$, $D=155$, $p=55$, $k=12$, $\ell=\lceil\log_2 k\rceil=4$, mean test cluster size $m_q$) and measured test timings:
 \begin{itemize}
@@ -163,14 +262,14 @@ Both clustering models partition the catalog offline and then retrieve Top-10 ca
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.70\textwidth]{fig2_k_sensitivity.png}
-  \caption{Validation sweep over $k \in \{8, 12, 16, 24, 36, 48\}$ on 886 artist-disjoint queries; both models peak at $k^* = 12$.}
+  \includegraphics[width=0.68\textwidth]{fig2_k_sensitivity.png}
+  \caption{Validation sweep over cluster count $k \in \{8, 12, 16, 24, 36, 48\}$ ($K{=}10$ neighbors; peak $k^*{=}12$).}
   \label{fig:val_sweep}
 \end{figure}
 
 \begin{table}[htbp]
   \centering
-  \caption{Theoretical complexity and empirical running time on the 849 test queries ($k^* = 12$).}
+  \caption{Theoretical complexity and empirical runtime on 849 test queries (Top-$K{=}10$; $k^*{=}12$ clusters).}
   \label{tab:complexity_runtime}
   \footnotesize
   \setlength{\tabcolsep}{3.4pt}
@@ -193,7 +292,7 @@ Both clustering models partition the catalog offline and then retrieve Top-10 ca
 We evaluate model quality using six core metrics across three complementary layers:
 \begin{enumerate}
   \item \textbf{Internal Cluster Quality} (on the shared $\mathbf{X}_{\text{pca}}$ space across all $N=13{,}129$ tracks): \textit{Davies-Bouldin Index} $\text{DB} = \frac{1}{k}\sum_{a=1}^{k}\max_{b\neq a}\frac{s_a + s_b}{\|\boldsymbol{\mu}_a - \boldsymbol{\mu}_b\|_2}$ ($\downarrow$), measuring the ratio of within-cluster scatter to between-cluster separation.
-  \item \textbf{External Cluster Quality} (on $N_{\text{lbl}}=9{,}355$ single-label tracks against the 12 genres $G$): \textit{Purity} $= \frac{1}{N_{\text{lbl}}}\sum_{c=1}^{k}\max_{g}|C_c \cap G_g|$ ($\uparrow$) and \textit{Normalized Mutual Information} $\text{NMI} = I(G;C)/\sqrt{H(G)H(C)}$ ($\uparrow$).
+  \item \textbf{External Cluster Quality} ($N_{\text{lbl}}{=}9{,}355$ labeled songs, $|G|{=}12$): \textit{Purity} $= \frac{1}{N_{\text{lbl}}}\sum_{c=1}^{k}\max_{g}|C_c \cap G_g|$ ($\uparrow$) and \textit{Normalized Mutual Information} $\text{NMI} = I(G;C)/\sqrt{H(G)H(C)}$ ($\uparrow$).
   \item \textbf{Recommendation Quality} (on $|Q|=849$ test queries, $K=10$): \textit{Multi-Label Genre P@10} $= \frac{1}{10|Q|}\sum_{q\in Q}\sum_{r\in R_{10}(q)}\mathbb{I}[g_{\text{top}}(q) \in G_{\text{roots}}(r)]$ ($\uparrow$, evaluated in both Standard and Artist-Excluded modes) and \textit{Catalog Coverage@10} $= |\bigcup_{q\in Q} R_{10}(q)| / N$ ($\uparrow$).
 \end{enumerate}
 
@@ -202,25 +301,25 @@ Table~\ref{tab:test_overall} and Figure~\ref{fig:test_comp} summarize the core t
 
 \begin{table}[htbp]
   \centering
-  \caption{Core three-layer test results on 849 artist-disjoint queries ($k^* = 12$).}
+  \caption{Core three-layer test results on 849 artist-disjoint queries (Top-$K{=}10$ neighbors; $k^*{=}12$ clusters).}
   \label{tab:test_overall}
   \footnotesize
-  \setlength{\tabcolsep}{3.3pt}
+  \setlength{\tabcolsep}{2.9pt}
   \begin{tabular}{@{}l r r r r r r@{}}
     \toprule
-    \textbf{Model (Space)} & \textbf{DB $\downarrow$} & \textbf{Purity $\uparrow$} & \textbf{NMI $\uparrow$} & \textbf{Genre P@10 $\uparrow$} & \textbf{Artist-Excl.\ P@10 $\uparrow$} & \textbf{Coverage@10 $\uparrow$} \\
+    \textbf{Model (Space, Param)} & \textbf{DB $\downarrow$} & \textbf{Purity $\uparrow$} & \textbf{NMI $\uparrow$} & \textbf{Genre P@10 $\uparrow$} & \textbf{Artist-Excl.\ P@10 $\uparrow$} & \textbf{Coverage@10 $\uparrow$} \\
     \midrule
-    Cosine KNN ($\mathbf{X}_{\text{std}}$, 155D) & - & - & - & \textbf{60.20\%} & 55.36\% & 37.55\% \\
-    Ward AHC ($\mathbf{X}_{\text{pca}}$, 55D) & 3.753 & \textbf{55.15\%} & \textbf{0.2080} & 59.60\% & \textbf{55.43\%} & \textbf{39.48\%} \\
-    Spectral Co-cl.\ ($\mathbf{X}_{\text{mm}}$, 155D) & \textbf{3.499} & 53.79\% & 0.2014 & 58.35\% & 54.92\% & 38.50\% \\
+    Cosine KNN ($\mathbf{X}_{\text{std}}$, $K{=}10$) & - & - & - & \textbf{60.20\%} & 55.36\% & 37.55\% \\
+    Ward AHC ($\mathbf{X}_{\text{pca}}$, $k^*{=}12$) & 3.753 & \textbf{55.15\%} & \textbf{0.2080} & 59.60\% & \textbf{55.43\%} & \textbf{39.48\%} \\
+    Spectral Co-cl.\ ($\mathbf{X}_{\text{mm}}$, $k^*{=}12$) & \textbf{3.499} & 53.79\% & 0.2014 & 58.35\% & 54.92\% & 38.50\% \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.84\textwidth]{fig1_test_model_comparison.png}
-  \caption{Test recommendation precision (Standard vs.\ Artist-Excluded P@10) and query latency across 849 queries.}
+  \includegraphics[width=0.80\textwidth]{fig1_test_model_comparison.png}
+  \caption{Test recommendation precision (Standard vs.\ Artist-Excluded P@10) and query latency (849 queries).}
   \label{fig:test_comp}
 \end{figure}
 
@@ -243,5 +342,30 @@ Table~\ref{tab:test_overall} and Figure~\ref{fig:test_comp} summarize the core t
   \item J.~H.~Ward~Jr., ``Hierarchical grouping to optimize an objective function,'' \textit{J.\ Amer.\ Statist.\ Assoc.}, vol.~58, no.~301, pp.~236-244, 1963.
   \item B.~McFee \textit{et al.}, ``librosa: Audio and music signal analysis in Python,'' in \textit{Proc.\ SciPy}, 2015, pp.~18-25.
 \end{enumerate}
+
+% =========================================================================
+\newpage
+\appendix
+\section{Group Members}
+% =========================================================================
+
+\vspace{4pt}
+\begin{center}
+  \normalsize
+  \setlength{\tabcolsep}{14pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}c l c@{}}
+    \toprule
+    \textbf{No.} & \textbf{Full Name} & \textbf{Student ID} \\
+    \midrule
+    1 & Nguyễn Tuấn Vinh & 2411040 \\
+    2 & Nguyễn Đăng Đạt & 2411117 \\
+    3 & Đỗ Minh Tấn & 2411032 \\
+    4 & Vũ Hoàng Phương & 2410808 \\
+    5 & Dương Minh Đức & 2411136 \\
+    6 & Nguyễn Anh Tuấn & 2411001 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
 
 \end{document}
